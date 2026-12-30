@@ -231,11 +231,11 @@ let current=-1;const picker=byId("mobilePicker");function openClip(){
  byId('desc').textContent=desc;
  byId('advice').textContent=['Для задания достаточно снять и опубликовать фото. Ретушь и дополнительные приложения — по желанию.','Если Вы монтируете свой первый ролик, начните со сборки фрагментов, затем переходите к субтитрам.','Для практики выберите одно фото и попробуйте оформить на нём короткую мысль.'][group];
  const back=document.querySelector('header a'),task=document.querySelector('footer a');
- back.href=group===1?'urok4.html#clips':'urok3.html#apps';
- back.textContent=group===1?'← К практикуму по съёмке видео':'← К конспекту о мобильной съёмке';
- task.hidden=group===2;
- task.href=group===1?'urok4.html#task':'urok3.html#task';
- task.textContent=group===1?'Вернуться к заданию по видео ↑':'Вернуться к заданию по фотографии ↑';
+ back.href=group===2?'urok5.html#demo':group===1?'urok4.html#clips':'urok3.html#apps';
+ back.textContent=group===2?'← К конспекту об историях':group===1?'← К практикуму по съёмке видео':'← К конспекту о мобильной съёмке';
+ task.hidden=false;
+ task.href=group===2?'urok5.html#task':group===1?'urok4.html#task':'urok3.html#task';
+ task.textContent=group===2?'Вернуться к заданию по историям ↑':group===1?'Вернуться к заданию по видео ↑':'Вернуться к заданию по фотографии ↑';
  const frame=document.createElement('iframe');frame.title=title;frame.src='https://drive.google.com/file/d/'+id+'/preview';frame.allowFullscreen=true;frame.allow='autoplay; fullscreen; picture-in-picture';byId('videoBox').replaceChildren(frame);
  byId('backup').href='https://drive.google.com/file/d/'+id+'/view';
  byId('prev').setAttribute('aria-disabled',i===start);byId('next').setAttribute('aria-disabled',i+1===end);
