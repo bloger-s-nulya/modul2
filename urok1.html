@@ -7,7 +7,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Урок 2.1 — Первый пост и первые подписчики</title>
+<title>Модуль 2. Урок 1 – Первый пост и первые подписчики</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -23,703 +23,347 @@
     --accent:        #C4F542;
     --accent-strong: #B8E83D;
     --accent-ink:    #0F1A00;
-    --font-display: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
-    --font-body:    'Manrope', ui-sans-serif, system-ui, sans-serif;
-    --font-mono:    'JetBrains Mono', ui-monospace, monospace;
-    --radius-sm: 10px;
-    --radius-md: 16px;
-    --radius-lg: 24px;
-    --radius-pill: 999px;
-    --shadow-sm: 0 1px 2px rgba(16,18,20,.04), 0 1px 1px rgba(16,18,20,.03);
-    --shadow-md: 0 4px 16px rgba(16,18,20,.06);
+    --font-display:  'Unbounded', ui-sans-serif, system-ui, sans-serif;
+    --font-body:     'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-mono:     'JetBrains Mono', ui-monospace, monospace;
+    --radius-sm:     10px;
+    --radius-md:     16px;
+    --radius-lg:     24px;
+    --radius-pill:   999px;
+    --shadow-sm:     0 1px 2px rgba(16,18,20,.04), 0 1px 1px rgba(16,18,20,.03);
   }
 
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    font-family: var(--font-body);
-    color: var(--ink);
-    background: var(--bg);
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .page { max-width: 740px; margin: 0 auto; padding: 56px 32px 100px; }
-
-  /* ——— Шапка урока ——— */
-  .lesson-header { margin-bottom: 48px; }
-  .breadcrumb {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--ink-3);
-    margin-bottom: 20px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .breadcrumb span { color: var(--line); }
-
-  .title-block {
-    display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start;
-    margin-bottom: 20px;
-  }
-  .stamp {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 8px 14px;
-    background: var(--accent); color: var(--accent-ink);
-    border-radius: var(--radius-sm);
-    font-family: var(--font-mono); font-size: 12px; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    margin-top: 10px; white-space: nowrap;
-  }
-  .lesson-title {
-    font-family: var(--font-display); font-weight: 600;
-    font-size: clamp(26px, 4vw, 38px); line-height: 1.1; letter-spacing: -0.02em;
-    margin: 0;
-  }
-
-  .meta-row {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
-  }
-  .chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 7px 14px;
-    background: var(--bg); border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    font-size: 13px; font-weight: 500; color: var(--ink-2);
-  }
-  .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
-
-  .lead-text {
-    font-family: var(--font-body); font-weight: 500;
-    font-size: 18px; line-height: 1.6; color: var(--ink);
-    margin: 24px 0 0; padding-top: 24px;
-    border-top: 1px solid var(--line);
-  }
-
-  /* ——— Секции ——— */
-  .section { margin-top: 48px; }
-  .section-eyebrow {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--ink-3);
-    margin-bottom: 6px;
-  }
-  .section-title {
-    font-family: var(--font-display); font-weight: 500;
-    font-size: 22px; line-height: 1.2; letter-spacing: -0.01em;
-    margin: 0 0 20px;
-  }
-
-  /* ——— Ключевой тезис ——— */
-  .key-point {
-    display: flex; gap: 16px;
-    background: var(--bg-soft);
-    border-radius: var(--radius-md);
-    padding: 20px 24px;
-    border-left: 3px solid var(--accent);
-    margin: 24px 0;
-  }
-  .key-point-label {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--ink-3);
-    white-space: nowrap; padding-top: 3px; flex-shrink: 0;
-  }
-  .key-point p { margin: 0; font-weight: 500; font-size: 16px; }
-
-  /* ——— Тело текста ——— */
-  .body-text { font-size: 16px; line-height: 1.7; color: var(--ink); margin: 16px 0; }
-  .body-text + .body-text { margin-top: 12px; }
-
-  .highlight {
-    background: var(--accent); color: var(--accent-ink);
-    padding: 2px 7px; border-radius: 5px; font-weight: 600;
-  }
-  .highlight-line {
-    display: inline;
-    background-image: linear-gradient(transparent 55%, var(--accent) 55%, var(--accent) 92%, transparent 92%);
-    padding: 0 2px; font-weight: 600;
-  }
-
-  /* ——— Шаги ——— */
-  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
-  .steps li {
-    counter-increment: step;
-    display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start;
-    padding: 18px 0; border-bottom: 1px solid var(--line);
-  }
-  .steps li:last-child { border-bottom: none; }
-  .steps li::before {
-    content: counter(step, decimal-leading-zero);
-    font-family: var(--font-mono); font-size: 13px; font-weight: 500;
-    color: var(--ink-3); padding-top: 2px;
-  }
-  .step-title { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
-  .step-desc { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
-
-  /* ——— Карточка ——— */
-  .card {
-    background: var(--bg); border: 1px solid var(--line);
-    border-radius: var(--radius-lg); padding: 28px;
-    box-shadow: var(--shadow-sm); margin: 20px 0;
-  }
-  .card-label {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px;
-  }
-
-  /* ——— Сетка тем ——— */
-  .topics-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    margin-top: 16px;
-  }
-  .topic-item {
-    display: flex; gap: 12px; align-items: flex-start;
-    padding: 14px 16px;
-    background: var(--bg-soft); border-radius: var(--radius-md);
-    border: 1px solid var(--line);
-  }
-  .topic-num {
-    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-    color: var(--accent-ink); background: var(--accent);
-    padding: 2px 7px; border-radius: 5px; flex-shrink: 0;
-    margin-top: 1px;
-  }
-  .topic-text { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--ink); }
-  .topic-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
-
-  /* ——— Вторая десятка (восстановленные темы) ——— */
-  .topics-reveal {
-    display: flex; align-items: center; gap: 14px;
-    margin: 28px 0 14px;
-    padding: 16px 20px;
-    background: var(--accent);
-    border-radius: var(--radius-md);
-  }
-  .topics-reveal-badge {
-    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-    letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--accent-ink); background: rgba(15,26,0,0.12);
-    padding: 5px 11px; border-radius: var(--radius-pill);
-    white-space: nowrap; flex-shrink: 0;
-  }
-  .topics-reveal p { margin: 0; font-size: 14px; font-weight: 600; color: var(--accent-ink); line-height: 1.4; }
-  .topic-item--new { background: #FBFEF3; border-color: var(--accent-strong); }
-
-  /* ——— Тёмный колл-аут ——— */
-  .callout-dark {
-    background: var(--ink); color: #fff;
-    border-radius: var(--radius-lg); padding: 28px 32px; margin: 28px 0;
-  }
-  .callout-dark h3 {
-    font-family: var(--font-display); font-weight: 500; margin: 0 0 10px; font-size: 20px;
-  }
-  .callout-dark p { margin: 0 0 8px; color: #CFD1D4; font-size: 15px; }
-  .callout-dark p:last-child { margin-bottom: 0; }
-
-  /* ——— Цитата ——— */
-  .quote-block {
-    font-family: var(--font-display); font-weight: 400;
-    font-size: 20px; line-height: 1.45; letter-spacing: -0.01em;
-    color: var(--ink);
-    border-left: 2px solid var(--ink);
-    padding: 4px 0 4px 20px;
-    margin: 28px 0;
-  }
-  .quote-author {
-    display: block; margin-top: 10px;
-    font-family: var(--font-body); font-size: 13px; font-weight: 500;
-    color: var(--ink-3); letter-spacing: 0.02em;
-  }
-
-  /* ——— Чек-лист ——— */
-  .checklist { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
-  .checklist li {
-    display: flex; gap: 14px; align-items: flex-start;
-    padding: 14px 18px;
-    background: var(--bg); border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-  }
-  .check-box {
-    flex: 0 0 22px; width: 22px; height: 22px; border-radius: 7px;
-    border: 1.5px solid var(--line); margin-top: 1px;
-  }
-  .task-title { font-weight: 600; font-size: 15px; }
-  .task-meta { font-size: 13px; color: var(--ink-3); margin-top: 3px; }
-
-  /* ——— Поле для заметок ——— */
-  .note-field {
-    background: var(--bg-soft); border: 1px dashed #C4C7CC;
-    border-radius: var(--radius-md); padding: 20px; margin-top: 20px;
-  }
-  .note-field-label {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px;
-  }
-  .note-field-lines {
-    background-image: repeating-linear-gradient(
-      transparent, transparent 27px, var(--line) 27px, var(--line) 28px
-    );
-    height: 112px;
-  }
-
-  /* ——— Разделитель ——— */
-  .divider {
-    display: flex; align-items: center; gap: 16px;
-    margin: 36px 0; color: var(--ink-3);
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .divider::before, .divider::after {
-    content: ''; flex: 1; height: 1px; background: var(--line);
-  }
-
-  /* ——— Итоги ——— */
-  .outcomes {
-    display: grid; gap: 10px; margin-top: 16px;
-  }
-  .outcome-item {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 14px 18px;
-    background: var(--bg-soft); border-radius: var(--radius-md);
-  }
-  .outcome-check {
-    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
-    background: var(--accent); position: relative; margin-top: 1px;
-  }
-  .outcome-check::after {
-    content: ''; position: absolute; left: 7px; top: 3px;
-    width: 6px; height: 10px;
-    border-right: 2px solid var(--accent-ink);
-    border-bottom: 2px solid var(--accent-ink);
-    transform: rotate(45deg);
-  }
-  .outcome-text { font-weight: 600; font-size: 15px; }
-
-  /* ——— Домашнее задание ——— */
-  .hw-block {
-    background: var(--ink); color: #fff;
-    border-radius: var(--radius-lg); padding: 32px; margin-top: 40px;
-  }
-  .hw-eyebrow {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
-  }
-  .hw-block h3 {
-    font-family: var(--font-display); font-weight: 500; font-size: 22px; margin: 0 0 20px;
-  }
-  .hw-items { display: grid; gap: 12px; }
-  .hw-item {
-    display: flex; gap: 14px; align-items: flex-start;
-    background: rgba(255,255,255,0.06); border-radius: var(--radius-md);
-    padding: 16px 18px;
-  }
-  .hw-star {
-    background: var(--accent); color: var(--accent-ink);
-    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-    padding: 3px 8px; border-radius: 5px; flex-shrink: 0; margin-top: 1px;
-  }
-  .hw-text { color: #E8EAED; font-size: 15px; line-height: 1.5; font-weight: 500; }
-
-  /* ——— Навигация ——— */
-  .nav-row {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line);
-    gap: 12px;
-  }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--font-body); font-weight: 600; font-size: 15px;
-    padding: 14px 24px; border-radius: var(--radius-pill);
-    border: 1px solid transparent; cursor: pointer; text-decoration: none;
-    transition: background .15s, transform .08s;
-  }
-  .btn-primary { background: var(--accent); color: var(--accent-ink); }
-  .btn-primary:hover { background: var(--accent-strong); }
-  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-  .btn-ghost:hover { background: var(--bg-soft); }
-
-  @media (max-width: 640px) {
-    .page { padding: 36px 20px 72px; }
-    .title-block { grid-template-columns: 1fr; gap: 10px; }
-    .stamp { justify-self: start; margin-top: 0; }
-    .topics-grid { grid-template-columns: 1fr; }
-    .nav-row { flex-direction: column; align-items: stretch; }
-    .nav-row .btn { justify-content: center; }
-  }
-</style>
-</head>
-<body>
-
-<div class="page">
-
-  <!-- ——— Шапка ——— -->
-  <header class="lesson-header">
-    <div class="breadcrumb">
-      Блогер с нуля 2026
-      <span>·</span>
-      Неделя 2
-      <span>·</span>
-      Модуль 2 — Первый контент и первые подписчики
-    </div>
-
-    <div class="title-block">
-      <span class="stamp">Урок 2.1</span>
-      <h1 class="lesson-title">Первый пост и первые подписчики</h1>
-    </div>
-
-    <div class="meta-row">
-      <span class="chip"><span class="chip-dot"></span> 15 минут чтения</span>
-      <span class="chip"><span class="chip-dot"></span> Спикер: Анастасия Дробот</span>
-      <span class="chip"><span class="chip-dot" style="background: var(--accent);"></span> Практика</span>
-    </div>
-
-    <p class="lead-text">Как не ждать идеального момента и, наконец, опубликовать первый пост. Что писать, как структурировать профиль и почему первые 20 публикаций — это не для охватов, а для вас.</p>
-  </header>
-
-  <!-- ——— 1. Главная мысль ——— -->
-  <section class="section">
-    <div class="section-eyebrow">01 · Главная мысль</div>
-    <h2 class="section-title">Готовность не придёт — начинайте сейчас</h2>
-
-    <p class="body-text">Всегда будет казаться, что сейчас не лучшее время: нет камеры, нет идеального текста, нет уверенности. Но никто из успешных блогеров не начинал идеально. Первые посты были кривыми, короткими, почти без просмотров.</p>
-
-    <div class="key-point">
-      <div class="key-point-label">Главное</div>
-      <p>Ключевое — не качество первых постов, а их <span class="highlight">наличие</span>. Именно оно стало отправной точкой у каждого блогера.</p>
-    </div>
-
-    <blockquote class="quote-block">
-      Ни один человек не написал своё лучшее сочинение в первом классе. И никто не установил рекорд по плаванию, впервые записавшись на занятие.
-      <span class="quote-author">— Историчка, спикер курса</span>
-    </blockquote>
-  </section>
-
-  <div class="divider">Закреп</div>
-
-  <!-- ——— 2. Закреплённый пост ——— -->
-  <section class="section" style="margin-top: 0;">
-    <div class="section-eyebrow">02 · Структура профиля</div>
-    <h2 class="section-title">Закреплённый пост-знакомство</h2>
-
-    <p class="body-text">Закрепленный пост — это первое, что видит случайный подписчик. Он устаревает, поэтому его нужно обновлять раз в несколько месяцев.</p>
-
-    <div class="card">
-      <div class="card-label">Структура поста-знакомства</div>
-      <ol class="steps">
-        <li>
-          <div>
-            <div class="step-title">Кто вы</div>
-            <div class="step-desc">Коротко о себе. Не резюме, а живой образ.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">О чём блог</div>
-            <div class="step-desc">Конкретно: что человек будет получать, если подпишется. Какие темы, какой формат.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Почему именно сейчас</div>
-            <div class="step-desc">Объясните точку старта. Это делает пост живым — люди любят начало истории. Например: «Записалась на курс по блогингу и решила делиться всеми заданиями здесь».</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Вопрос читателю</div>
-            <div class="step-desc">Один простой вопрос в конце — запускает первый комментарий. Например: «А вы когда последний раз делали что-то впервые?»</div>
-          </div>
-        </li>
-      </ol>
-    </div>
-
-    <div class="key-point">
-      <div class="key-point-label">Важно</div>
-      <p>Пост-знакомство — <span class="highlight-line">живой документ</span>. Меняется семейное положение, ниша, внешний вид, нагрузка. Обновляйте его регулярно.</p>
-    </div>
-  </section>
-
-  <div class="divider">Челлендж</div>
-
-  <!-- ——— 3. Первые 20 постов ——— -->
-  <section class="section" style="margin-top: 0;">
-    <div class="section-eyebrow">03 · Система</div>
-    <h2 class="section-title">Челлендж первых 20 постов</h2>
-
-    <p class="body-text">Многие начинают вести блог, пытаясь делать всё правильно: анализируют конкурентов, переписывают пост по 30 раз — и публикуют раз в месяц или не публикуют вообще.</p>
-
-    <div class="callout-dark">
-      <h3>Ловушка перфекционизма</h3>
-      <p>Она убивает блоги вернее любого алгоритма. Первые 20 постов — это учёба, не витрина.</p>
-      <p>Вы учитесь своему голосу, узнаёте, какие темы легко писать, познаёте потребности аудитории. Это черновик, который не жалко испортить.</p>
-    </div>
-
-    <div class="card" style="margin-top: 24px;">
-      <div class="card-label">Правила первых 20 постов</div>
-      <ol class="steps">
-        <li>
-          <div>
-            <div class="step-title">Редактировать не дольше 15 минут</div>
-            <div class="step-desc">Написали — перечитали один раз — опубликовали. Всё, работа закончена.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Пробовать разные форматы</div>
-            <div class="step-desc">История из жизни → совет/лайфхак → вопрос к аудитории → короткое видео → личное наблюдение. Не думайте, что лучше. Просто пробуйте всё разное.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Не смотреть на цифры</div>
-            <div class="step-desc">Первые 20 постов — не для анализа. Они для практики и для того, чтобы перебороть страх. Анализ будет на 3-й неделе курса.</div>
-          </div>
-        </li>
-      </ol>
-    </div>
-
-    <div class="key-point">
-      <div class="key-point-label">Почему 20</div>
-      <p>К 20-й публикации уходит страх, появляется ритм. И алгоритмы соцсетей начинают показывать вас новой аудитории — они смотрят на <span class="highlight">регулярность и объём</span>. Это входной билет на продвижение.</p>
-    </div>
-  </section>
-
-  <div class="divider">Темы</div>
-
-  <!-- ——— 4. Темы ——— -->
-  <section class="section" style="margin-top: 0;">
-    <div class="section-eyebrow">04 · Идеи для контента</div>
-    <h2 class="section-title">20 тем для первых постов</h2>
-
-    <p class="body-text">Берите и используйте прямо сейчас — по одной теме на каждый из первых 20 постов.</p>
-
-    <div class="topics-reveal">
-      <span class="topics-reveal-badge">20 тем</span>
-      <p>Готовый банк тем для первых постов. Не нужно ничего придумывать — просто выбирайте и публикуйте.</p>
-    </div>
-
-    <div class="topics-grid">
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">01</span>
-        <div>
-          <div class="topic-text">Знакомство</div>
-          <div class="topic-sub">Кто вы, о чём блог, почему начали — это ваш закреп</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">02</span>
-        <div>
-          <div class="topic-text">Ваша история</div>
-          <div class="topic-sub">Как вы пришли к теме блога? Что привело сюда?</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">03</span>
-        <div>
-          <div class="topic-text">Самое частое заблуждение</div>
-          <div class="topic-sub">Все думают X, но на самом деле всё иначе</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">04</span>
-        <div>
-          <div class="topic-text">Один совет</div>
-          <div class="topic-sub">Маленький и конкретный совет, который что-то изменил</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">05</span>
-        <div>
-          <div class="topic-text">День из жизни</div>
-          <div class="topic-sub">Честно, с изъянами — что реально происходит</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">06</span>
-        <div>
-          <div class="topic-text">Вопрос к аудитории</div>
-          <div class="topic-sub">Что вам интересно знать о ваших читателях?</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">07</span>
-        <div>
-          <div class="topic-text">Провал или ошибка</div>
-          <div class="topic-sub">Один из самых вовлекающих форматов — люди доверяют честности</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">08</span>
-        <div>
-          <div class="topic-text">Рекомендация</div>
-          <div class="topic-sub">Книги, приложения, привычки, которые реально работают</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">09</span>
-        <div>
-          <div class="topic-text">Лайфхак</div>
-          <div class="topic-sub">Одна простая вещь, которую можно сделать прямо сейчас</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">10</span>
-        <div>
-          <div class="topic-text">Личное наблюдение</div>
-          <div class="topic-sub">Что заметили на этой неделе — связанное с темой блога</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">11</span>
-        <div>
-          <div class="topic-text">Закулисье</div>
-          <div class="topic-sub">Покажите процесс изнутри — как всё устроено «за кадром»</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">12</span>
-        <div>
-          <div class="topic-text">Разбор мифа</div>
-          <div class="topic-sub">Популярное убеждение в вашей теме — и почему оно не работает</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">13</span>
-        <div>
-          <div class="topic-text">Подборка</div>
-          <div class="topic-sub">3–5 инструментов, книг или аккаунтов, которыми вы пользуетесь</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">14</span>
-        <div>
-          <div class="topic-text">До и после</div>
-          <div class="topic-sub">Ваш путь или трансформация — где были и где сейчас</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">15</span>
-        <div>
-          <div class="topic-text">Частый вопрос</div>
-          <div class="topic-sub">О чём вас спрашивают чаще всего — и развёрнутый ответ</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">16</span>
-        <div>
-          <div class="topic-text">Ваша позиция</div>
-          <div class="topic-sub">Смелое мнение по спорному вопросу в вашей нише</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">17</span>
-        <div>
-          <div class="topic-text">Пошаговая инструкция</div>
-          <div class="topic-sub">Как сделать что-то простое — по шагам, чтобы можно было повторить</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">18</span>
-        <div>
-          <div class="topic-text">Что бы я изменил</div>
-          <div class="topic-sub">Чему научились — и что сделали бы иначе, начиная заново</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">19</span>
-        <div>
-          <div class="topic-text">Благодарность</div>
-          <div class="topic-sub">Спасибо первым читателям или маленькая веха — это сближает</div>
-        </div>
-      </div>
-      <div class="topic-item topic-item--new">
-        <span class="topic-num">20</span>
-        <div>
-          <div class="topic-text">Планы и анонс</div>
-          <div class="topic-sub">Куда движется блог, что впереди — включите аудиторию в путь</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider">Рост</div>
-
-  <!-- ——— 5. Первые подписчики ——— -->
-  <section class="section" style="margin-top: 0;">
-    <div class="section-eyebrow">05 · Механика</div>
-    <h2 class="section-title">Как прийдут первые подписчики</h2>
-
-    <p class="body-text">Каждый популярный блогер когда-то опубликовал свой первый пост в пустоту. И кто-то случайный его прочитал. Так начинается каждый блог.</p>
-
-    <div class="card">
-      <div class="card-label">Три действия, которые работают сразу</div>
-      <ol class="steps">
-        <li>
-          <div>
-            <div class="step-title">Попросить поделиться</div>
-            <div class="step-desc">Функция «Поделиться» работает намного эффективнее, чем лайки. Перешлите пост поддерживающим друзьям.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Отвечать на каждый комментарий</div>
-            <div class="step-desc">Особенно на первые. Алгоритмы любят вовлечённость, а люди чувствуют, что вы живой автор.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Оставлять настоящие комментарии</div>
-            <div class="step-desc">Зайдите к 5–10 авторам вашей ниши. Не «отлично» и не эмодзи — а полноценная реакция на конкретный контент. Это приводит живой трафик на вашу страницу.</div>
-          </div>
-        </li>
-      </ol>
-    </div>
-
-    <div class="key-point">
-      <div class="key-point-label">Пример</div>
-      <p>Историчка оставила комментарий блогеру: «Я тоже Настя, тоже школьный учитель, тоже начала вести блог» — комментарий залайкали, и подписчики пошли сами.</p>
-    </div>
-  </section>
-
-  <div class="divider">Итоги урока</div>
-
-  <!-- ——— Итоги ——— -->
-  <section class="section" style="margin-top: 0;">
-    <div class="section-eyebrow">06 · Выводы</div>
-    <h2 class="section-title">Три вещи из этого урока</h2>
-
-    <div class="outcomes">
-      <div class="outcome-item">
-        <div class="outcome-check"></div>
-        <div class="outcome-text">Закреплённый пост — живой документ. Обновлять раз в несколько месяцев.</div>
-      </div>
-      <div class="outcome-item">
-        <div class="outcome-check"></div>
-        <div class="outcome-text">Первые 20 постов — практика, не перфекционизм. Быстро, разные форматы, без анализа цифр.</div>
-      </div>
-      <div class="outcome-item">
-        <div class="outcome-check"></div>
-        <div class="outcome-text">Темы уже есть. Список готов. Осталось только начать.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ——— Домашнее задание ——— -->
-  <div class="hw-block">
-    <div class="hw-eyebrow">Домашнее задание</div>
-    <h3>Два действия после урока</h3>
-    <div class="hw-items">
-      <div class="hw-item">
-        <span class="hw-star">01</span>
-        <div class="hw-text">Написать и опубликовать пост-знакомство по структуре из урока. Если он уже есть — обновить.</div>
-      </div>
-      <div class="hw-item">
-        <span class="hw-star">⭐</span>
-        <div class="hw-text">Опубликовать первый пост сегодня, даже если кажется, что вы ещё не готовы. Если пост опубликован — дело сделано. Вы уже обогнали всех, кто ждёт подходящего момента.</div>
-      </div>
-    </div>
-  </div>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
 
-</div>
+body{font: 18px/1.68 var(--font-body);color:var(--ink);overflow-wrap:anywhere}
+.wrap{max-width:880px;margin:auto}
+section,header,footer{padding:clamp(36px,5vw,68px) max(5vw,20px)}
+header,#task{background:var(--ink);color:white}
+header{background:radial-gradient(ellipse at 92% -55%,#47572a,transparent 63%),#171917}
+.label{display:block;font:600 13px/1.6 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+header .label,#task .label{color:var(--accent)}
+h1,h2{font:600 clamp(24px,3.5vw,36px)/1.29 var(--font-display);letter-spacing:-.035em;text-wrap:balance;margin-bottom:24px}
+h1 span{color:var(--accent);white-space:nowrap}
+h3,summary{font:700 21px/1.4 var(--font-body);text-wrap:pretty}
+p{margin:12px 0}p:last-child{margin-bottom:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover{ text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #5078d1;outline-offset:3px}
+nav{padding:12px;border-bottom:1px solid var(--line);background:white}
+nav .wrap{display:flex;flex-wrap:wrap;gap:2px;justify-content:space-between}
+nav a,.btn{padding:9px 8px;display:inline-block;text-decoration:none;font-weight:700;border-radius:var(--radius-sm)}
+nav a{font-size:17px}nav a:hover,.btn,nav a:last-child{color:var(--ink);background:var(--accent)}
+.btn{margin-top:20px;padding:12px 18px}
+.section-alt,footer{background:var(--bg-soft)}
+.section-title-hl{background:linear-gradient(transparent 76%,var(--accent) 76%,var(--accent) 95%,transparent 95%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{padding:20px;background:var(--bg-soft);border-radius:var(--radius-md);margin-top:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+article{background:white;border:1px solid var(--line);border-radius:var(--radius-md);padding:22px}
+article p+p,.row,details,label{border-top:1px solid #daddde;padding-top:16px}
+.row,details{padding:20px 0}
+.num{display:inline-block;margin-right:12px;font:500 15px/2 var(--font-mono);background:var(--accent);color:var(--ink);border-radius:9px;padding:1px 9px;vertical-align:2px}
+summary,label{cursor:pointer}
+label{display:flex;align-items:flex-start;gap:14px;padding:15px 0}
+input[type=checkbox]{flex:none;width:23px;height:23px;accent-color:#456209;margin-top:4px}
+progress{display:block;width:100%;height:12px;accent-color:#597715;margin:12px 0 24px}
+dt{font-weight:700;margin-top:18px}dd{margin-top:4px}
+#task h3{margin-top:24px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}body{font-size:17px}nav .wrap{justify-content:flex-start}nav a{padding:8px}article,.note{padding:17px}h3,summary{font-size:20px}}
+@media print{body{font-size:12pt}header,section,footer{padding:16pt 0}nav,.btn{display:none}article,.row,details,label,.note{break-inside:avoid}*{color:black!important;background:white!important}}
+.next{background:#f0f2f4;border-radius:12px;padding:14px 18px;margin-top:16px}.section-alt .next{background:white}#summary{padding-bottom:42px}
 
-</body>
-</html>
+h1 span{white-space:normal}
+section,article,.jump{scroll-margin-top:18px}
+h3{margin-top:22px}article h3,.note h3{margin-top:0}
+nav .wrap{justify-content:center;column-gap:8px}
+nav a{font-size:16px}
+.grid>*{min-width:0}
+.section-alt .note{background:white}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.pick{cursor:pointer;max-width:100%}
+button{border:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.actions>*{margin:0}
+.btn{font-weight:700;line-height:1.4}
+.btn:hover{background:#b8e83d}
+.alt{background:white;box-shadow:inset 0 0 0 1px #aab1ac}
+label:not(.check){display:block;padding:0;border:0;font-weight:700;margin:14px 0 6px}
+input:not([type=checkbox]),textarea,select{background:white;width:100%;border:1px solid #808680;padding:11px 13px;border-radius:10px;min-width:0;display:block;color:var(--ink);line-height:1.45}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#636965;opacity:1}
+/* Списки и словари модуля 1 */
+main dl{margin:20px 0;display:block}
+main dl dt{position:relative;padding:18px 0 0 27px;margin:0;font-weight:800;line-height:1.35;break-after:avoid;overflow-wrap:anywhere}
+main dl dt::before,main ul>li::before{content:"";position:absolute;left:2px;top:calc(18px + .675em - 6px);width:12px;height:12px;border-radius:50%;background:#d4f659;border:2px solid #252b20;box-sizing:border-box}
+main dl dd{margin:5px 0 0;padding:0 0 18px 27px;line-height:1.55}
+main dl dd+dt{border-top:1px solid #cbd0c8}
+main dl dt:first-child{padding-top:0}
+main dl dt:first-child::before{top:calc(.675em - 6px)}
+main dl dd:last-child{padding-bottom:0}
+main ul,main #answer ul{list-style:none;padding-left:0}
+main ul>li{position:relative;padding-left:27px;margin:12px 0;line-height:1.5}
+main ul>li::before{top:calc(.75em - 6px)}
+@media print{main dl dt::before,main ul>li::before{print-color-adjust:exact}}
+h1{font-size:clamp(25px,4vw,46px)}
+h1 span{display:block}h3{margin-bottom:10px}
+#hints{white-space:pre-line}.intro{max-width:740px}.small,footer{font-size:16px}
+.example{max-width:710px;margin:26px auto;background:white;border-radius:20px;padding:clamp(18px,4vw,36px);border:1px solid var(--line)}
+.author{display:flex;align-items:center;gap:14px;font-weight:800;margin-bottom:22px}
+.author svg{width:55px;flex:none;border-radius:50%}
+.example .author b{display:block;font:500 13px var(--font-mono);color:#576150;margin-top:4px}
+dialog{margin:auto;padding:24px;width:min(90%,600px);border:0;border-radius:16px}dialog::backdrop{background:#0007}
+#post{min-height:390px;line-height:1.6}
+.bankBar{background:#1a1c18;color:white;border-radius:16px;padding:18px 22px;margin:20px 0}
+.bankBar strong{color:var(--accent);font:500 20px var(--font-display)}
+.bankBar progress{accent-color:var(--accent);margin-bottom:10px}
+.bankBar .actions{margin-bottom:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border-radius:50px;background:white;padding:8px 12px;border:1px solid #aab1ac;font-size:16px;color:#191919;font-weight:700}
+.filters [aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+.topic{display:flex;flex-direction:column;gap:12px}
+.topic[hidden],[hidden]{display:none!important}
+.topic p,.topic h3{margin:0}.topic .idea{margin-top:auto}
+.topic .checks{display:flex;gap:8px 18px;flex-wrap:wrap;border-top:1px solid #daddde;padding-top:12px}
+.checks label{border:0;padding:0;gap:8px;font-size:16px}
+.topic.done{border:1px solid #86a541;background:#f7fce9}
+.topic label:not(.check){margin:0 0 4px;font-size:16px}
+.topic textarea{font-size:16px}
+#task label{border-color:#525552}#task a{color:var(--accent)}
+#task .btn{margin-top:0}.btn:disabled{opacity:.6}
+.note a{font-weight:700}
+@media(max-width:700px){.topic .checks{gap:12px;flex-direction:column}#post{min-height:260px}.bankBar{padding:16px}.num{margin-right:8px}.actions .btn{width:100%}}
+@media print{.filters,button{display:none} .topic[hidden]{display:block!important}}
+</style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<g id="anna">
+<path fill="#352324" d="M18 81Q1 72 15 38Q-2 13 19 5Q34-2 42 13Q85 3 85 51Q84 63 94 77Q71 98 18 81"/>
+<path fill="#69403a" d="M12 27Q7 9 25 10Q14 14 12 27M26 36Q24 16 55 14Q34 21 26 36"/>
+<path fill="#f6ac85" d="M38 56L37 75L15 86L9 116H97L90 85L63 75L62 56"/>
+<path fill="#ce725f" d="M38 62L62 57L62 70Q56 77 38 73"/>
+<path fill="#563b99" d="M-5 116Q-1 83 25 78L36 74Q49 93 64 75L78 79Q98 83 104 116Z"/>
+<path fill="#8662ce" d="M-4 114Q-4 88 23 80L33 114M101 114Q99 88 79 80L68 114"/>
+<g transform="rotate(-6 50 46)">
+<ellipse cx="25" cy="49" rx="6" ry="8" fill="#ec906f"/><ellipse cx="75" cy="49" rx="6" ry="8" fill="#ec906f"/>
+<path fill="#ffbe94" d="M25 36Q25 16 51 17Q76 19 75 42L73 54Q68 72 51 74Q32 72 27 54Z"/>
+<path fill="#352324" d="M23 46Q13 12 51 12Q85 10 78 46Q65 42 59 26Q48 41 23 46"/>
+<path fill="none" stroke="#432923" stroke-width="2.2" stroke-linecap="round" d="M33 44Q37 41 43 43M56 42Q62 39 67 43"/>
+<g fill="#362224"><ellipse cx="39" cy="49" rx="2" ry="2.8"/><ellipse cx="61" cy="48" rx="2" ry="2.8"/></g>
+<path stroke="#d47c61" stroke-width="1.5" fill="none" stroke-linecap="round" d="M49 48L47 55L51 56"/>
+<g fill="#f28b73" opacity=".68"><ellipse cx="35" cy="55" rx="5" ry="3"/><ellipse cx="65" cy="54" rx="5" ry="3"/></g>
+<path fill="#b8453e" d="M41 60Q49 62 59 59Q51 71 41 60"/><path stroke="white" stroke-width="1.7" fill="none" d="M44 61Q50 63 56 60"/>
+<g fill="#ffe180"><circle cx="24" cy="55" r="2"/><circle cx="76" cy="55" r="2"/></g></g></g>
+<g id="room"><path fill="#f2c580" d="M0 0h100v100H0z"/><path fill="#7cabc3" d="M8 0h29v54H8zM41 0h31v54H41z"/><path fill="#ae7051" d="M0 74h100v26H0z"/><path stroke="#226949" stroke-width="6" fill="none" d="M90 74L80 22M86 56L69 40M86 48L99 24M80 66L61 53"/><path fill="#f1ead7" d="M69 60h29L94 79H73z"/><path fill="#ed7043" d="M0 60h30v16H0z"/></g>
+<symbol id="far" viewBox="0 0 100 100"><use href="#room"/><use href="#anna" transform="translate(30 30) scale(.42)"/><path fill="#efcc99" d="M0 77H100V100H0z"/></symbol>
+<symbol id="busy" viewBox="0 0 100 100"><use href="#room"/><path stroke="#e95838" stroke-width="6" d="M0 8L100 94M0 90L80 0"/><use href="#anna" transform="translate(14 15) scale(.72)"/></symbol>
+<symbol id="full" viewBox="0 0 100 100"><rect width="100" height="100" fill="#bedbd4"/><path fill="#93b6a5" d="M0 80h100v20H0z"/><path stroke="#ffc39c" stroke-width="5" stroke-linecap="round" d="M42 35L32 53M58 35L67 53"/><path fill="#342d43" d="M41 47L59 47L65 87H58L50 60L43 87H36Z"/><path fill="white" d="M34 84H43V90H31ZM58 84H65L70 90H58Z"/><path fill="#563b99" d="M41 32H59V50H41Z"/><use href="#anna" transform="translate(37 7) scale(.26)"/></symbol>
+<symbol id="closeup" viewBox="0 0 100 100"><rect width="100" height="100" fill="#c1e4da"/><use href="#anna"/></symbol>
+<symbol id="accent" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffdb55"/><use href="#anna" transform="translate(4 4) scale(.92)"/></symbol>
+</defs></svg>
+<header id="top"><div class="wrap"><div class="label">FitStars · Блогер с нуля · Модуль 2 · Урок 1</div>
+<h1>Первый пост <span>и первые подписчики</span></h1>
+<p class="intro">В первом модуле Вы выбрали тему и площадку, оформили профиль. Теперь познакомимся с читателями. Даже если пока это только Ваши друзья.</p>
+<p><b>Анастасия Дробот</b></p></div></header>
+<nav aria-label="Содержание"><div class="wrap"><a href="#start">Старт</a><a href="#example">Знакомство</a><a href="#builder">Конструктор</a><a href="#pin">Закреп</a><a href="#challenge">20 публикаций</a><a href="#bank">Темы</a><a href="#readers">Читатели</a><a href="#faq">Вопросы</a><a href="#task">Задание</a></div></nav>
+<main><section id="start"><div class="wrap"><div class="label">01 / С чего начать</div>
+<h2><span class="section-title-hl">А если я ещё не готова?</span></h2>
+<p><strong>Можно начать вести блог, даже если Вы пока не чувствуете себя готовым автором.</strong> У многих блогеров первые посты были короткими, неловкими и почти без просмотров. Зато после первой публикации они уже знали, что попробуют во второй.</p>
+<p>Хочется сначала найти хороший свет, купить камеру, написать красивый текст. А вечером открываете заметки и в очередной раз переписываете первую строчку. Знакомо?</p>
+<p>Анастасия сравнивает первые публикации с сочинением в первом классе и первым занятием в бассейне. Вряд ли кто-то рассчитывает сразу написать свой лучший текст или поставить рекорд по плаванию. Блог тоже требует практики.</p>
+<aside class="note"><strong>Если бы в Ваш блог сегодня зашёл один человек, что Вы хотели бы ему рассказать?</strong> Начните с этого. Сегодня достаточно опубликовать одно знакомство и выбрать, о чём напишете дальше.</aside></div></section>
+<section id="example" class="section-alt"><div class="wrap"><div class="label">02 / Пост-знакомство</div>
+<h2>Зачем читателю пост-знакомство?</h2>
+<p>Представьте, что человек впервые попал в Ваш блог. В описании профиля он увидел тему. Теперь ему интересно, кто за ней стоит, что здесь происходит и <strong>зачем возвращаться к Вам завтра</strong>. Пост-знакомство помогает ответить на эти вопросы.</p>
+<p>Чтобы новому читателю было легко найти эту публикацию, автор оставляет её на видном месте. Такой пост называют <strong>закрепом</strong>. Он служит входной дверью в блог.</p>
+<h3>Если Вы уже ведёте блог</h3>
+<p>Откройте свой закреп. Узнаёте ли Вы в нём себя сегодняшних? Представьте магазин, где на витрине всё ещё висит коллекция двухлетней давности. Прохожему трудно догадаться, сколько нового внутри. Так бывает и с блогом.</p>
+<p>Раз в 3–4 месяца перечитывайте знакомство. Если изменилась тема, формат или Ваша жизненная ситуация, обновите его раньше. Начало нового этапа на курсе — хороший повод это сделать.</p>
+<h3>С чего начать текст</h3>
+<p>В ленте читатель может увидеть всего одну-две строки, прежде чем решит открыть публикацию целиком. Начните с вопроса, неожиданного признания или знакомой читателю ситуации.</p>
+<h3>Четыре вопроса для основной части</h3>
+<dl><dt>Кто Вы?</dt><dd>Покажите, чем Ваш опыт может быть полезен читателю. Вспомните два описания из урока о профиле. «Нутрициолог с десятилетним опытом» говорит о стаже. «Помогаю мамам в декрете питаться нормально без трёх часов готовки» помогает читательнице узнать свою ситуацию.</dd>
+<dt>О чём Ваш блог?</dt><dd>Что именно получит человек, если подпишется? Назовите темы и покажите, как будете о них рассказывать.</dd>
+<dt>Почему начинаете именно сейчас?</dt><dd>Вспомните, что подтолкнуло Вас попробовать. Например, «Я записалась на курс по блогингу и решила показывать здесь, как выполняю задания».</dd>
+<dt>Что хотите спросить у читателя?</dt><dd>Оставьте один простой вопрос, с которого может начаться разговор. Например, «А когда Вы в последний раз делали что-то впервые?»</dd></dl>
+<aside class="note"><div class="label">Учебный пример</div><h3>Как Анна превратила описание профиля в историю</h3>
+<p>В прошлом модуле Анна написала о своём блоге «Ищу 15 минут на спорт между работой и детьми». Посмотрите, как можно начать пост об этих 15 минутах.</p></aside>
+<div class="grid"><article><h3>Формальное знакомство</h3><p>Здравствуйте! Меня зовут Анна. Я мама двоих детей. Сегодня хочу немного рассказать о себе.</p></article>
+<article><h3>Знакомая ситуация</h3><p>Вчера я расстелила коврик, а через минуту по нему уже ехал игрушечный поезд. Так я вернулась к домашним тренировкам.</p></article></div>
+<p><strong>Какое начало Вам хочется дочитать?</strong> В первом варианте мы узнаём имя Анны и немного о её семье. Во втором сразу видим, как трудно найти время для себя, и хотим узнать, удалось ли ей всё-таки потренироваться.</p>
+<div class="example"><div class="author"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#accent"/></svg><div>Анна | Домашние тренировки<b>Пример поста-знакомства</b></div></div>
+<p>Вчера я расстелила коврик, а через минуту по нему уже ехал игрушечный поезд. Так я вернулась к домашним тренировкам.</p>
+<p>Я Анна. Работаю, воспитываю двоих детей и уже полгода жду, когда появится свободный час на спорт.</p>
+<p>Здесь буду показывать, как занимаюсь дома по 15 минут. Расскажу, что успеваю до работы и как меняю планы, когда у коврика появляются другие хозяева.</p>
+<p>Вчера впервые за долгое время я всё-таки закончила тренировку. Хочу записывать, что помогает мне возвращаться к занятиям, даже если приходится делать паузы.</p>
+<p>А на что Вы потратили бы свободные 15 минут сегодня?</p></div>
+<details><summary>Ещё один пример. Как представиться, если Вы только учитесь?</summary><p>За неделю я трижды испортила хлеб. Сегодня у меня впервые получилась хрустящая корочка!</p><p>Я Лена, учусь печь дома. Буду показывать разрезы буханок и записывать, что меняю в рецепте. Начинаю сейчас, пока ещё помню, какие слова в инструкциях мне пришлось искать в интернете.</p><p>А что у Вас вызвало больше всего вопросов, когда Вы впервые взялись за тесто?</p></details>
+<p class="next">В следующем уроке «Как писать посты. Типы и формулы» Вы разберёте и другие способы построить текст.</p></div></section>
+<section id="builder"><div class="wrap"><div class="label">03 / Практикум</div><h2><span class="section-title-hl">Соберите свой первый пост</span></h2>
+<p>Пишите сразу так, как сказали бы читателю. Можно начать с любого поля. При желании возьмите за основу ответы из первого модуля.</p>
+<div class="actions"><button class="btn alt" id="import">Подставить ответы из модуля 1</button></div>
+<p id="importStatus" role="status" class="small">Кнопка заполнит только пустые поля. Оба конспекта должны открываться в одном браузере на одном сайте.</p>
+<div id="hints" class="note" hidden></div>
+<div class="grid"><div><label for="opening"><span class="num">Старт</span>Как начнёте разговор?</label><textarea rows="2" id="opening" data-save placeholder="Вчера я расстелила коврик…"></textarea><label for="who"><span class="num">01</span>Кто Вы?</label><textarea rows="2" id="who" data-save placeholder="Я Анна. Работаю и воспитываю двоих детей."></textarea><label for="what"><span class="num">02</span>О чём Ваш блог?</label><textarea rows="2" id="what" data-save placeholder="Здесь буду показывать, как занимаюсь дома по 15 минут."></textarea><label for="why"><span class="num">03</span>Почему начинаете сейчас?</label><textarea rows="2" id="why" data-save placeholder="Вчера я впервые за полгода закончила тренировку."></textarea><label for="question"><span class="num">04</span>Что спросите у читателя?</label><textarea rows="2" id="question" data-save placeholder="На что Вы потратили бы свободные 15 минут?"></textarea></div>
+<div><label for="post">Ваш пост-знакомство</label><textarea rows="12" data-save id="post" placeholder="Здесь появится текст из Ваших ответов. Можно сразу писать и здесь."></textarea>
+<p id="sync" class="small" role="status"></p>
+<div class="actions"><button class="btn" id="copy">Скопировать пост</button><button class="btn alt" id="rebuild">Собрать заново из ответов</button></div><p id="copyStatus" role="status"></p>
+<p class="small">Прочитайте текст вслух. Уберите повторы и всё, чем пока не готовы делиться. Откройте свой блог и начните новую публикацию. Вставьте текст, проверьте, от чьего имени публикуете и кто увидит запись. Когда всё готово, нажмите кнопку публикации.</p></div></div>
+<aside class="note small"><span id="storage">Текст, собственные идеи и отметки сохраняются в этом браузере на устройстве. Конспект ничего не публикует.</span> Если устройством пользуются другие люди, после работы можно <a href="#reset">очистить данные этого урока</a>.</aside></div></section>
+<section id="pin" class="section-alt"><div class="wrap"><div class="label">04 / Подсказки по площадкам</div><h2>Как помочь новому читателю найти знакомство</h2>
+<p>Когда знакомство опубликовано, выберите свою площадку и проверьте, где новый читатель увидит Ваш пост или ролик.</p>
+<label for="platform">Где Вы ведёте блог?</label><select id="platform" data-save><option value="vk">ВКонтакте · личная страница</option><option value="club">ВКонтакте · сообщество</option><option value="max">MAX</option><option value="tg">Telegram</option><option value="zen">Дзен</option><option value="pin">Pinterest</option><option value="insta">Instagram*</option><option value="tt">TikTok</option><option value="ru">RUTUBE</option><option value="yt">YouTube</option></select>
+<div class="note" aria-live="polite"><div data-place="vk" ><h3>ВКонтакте · личная страница</h3><p>Откройте на своей странице опубликованную запись. Нажмите «…» в её меню и выберите «Закрепить». Вернитесь на страницу и проверьте, где теперь видно знакомство.</p><p class="small"><a href="https://kursy.ru/znaniya/drugoe/kak-zakrepit-zapis-na-stene-v-vkontakte/" target="_blank" rel="noopener noreferrer">Как закрепить запись ВКонтакте ↗</a></p></div><div data-place="club" hidden><h3>ВКонтакте · сообщество</h3><p>Откройте запись на стене сообщества. В меню «…» выберите «Закрепить». Если команды нет, проверьте, есть ли у Вас права на управление записями сообщества. Прочитайте начало поста от лица нового участника.</p><p class="small"><a href="https://kursy.ru/znaniya/drugoe/kak-zakrepit-zapis-na-stene-v-vkontakte/" target="_blank" rel="noopener noreferrer">Как закрепить запись ВКонтакте ↗</a></p></div><div data-place="max" hidden><h3>MAX</h3><p>Откройте свой канал. Вызовите меню опубликованного сообщения со знакомством и выберите «Закрепить». Если уже есть важный закреп, сначала решите, что должно оставаться на виду.</p><p class="small"><a href="https://ppc.world/articles/kak-sozdat-kanal-v-max-6-poleznyh-instrukciy-dlya-teh-kto-hochet-rabotat-v-messendzhere/" target="_blank" rel="noopener noreferrer">Руководство по каналам MAX ↗</a></p></div><div data-place="tg" hidden><h3>Telegram</h3><p>В канале откройте меню сообщения и выберите «Закрепить». В Telegram можно закрепить несколько сообщений. Для начала хватит знакомства. Когда появятся другие полезные посты, добавьте в него ссылки на них. Если комментарии закрыты, предложите отреагировать эмодзи, когда реакции доступны.</p><p class="small"><a href="https://telegram.org/blog/pinned-messages-locations-playlists/ru" target="_blank" rel="noopener noreferrer">Закреплённые сообщения в Telegram ↗</a></p></div><div data-place="zen" hidden><h3>Дзен</h3><p>Откройте Студию, найдите знакомство среди публикаций и проверьте доступные действия в меню материала. Если есть «Закрепить», выберите этот пункт. Посмотрите, как выглядит заголовок на странице канала.</p><p class="small"><a href="https://t.me/s/zenforcreators/1527" target="_blank" rel="noopener noreferrer">Дзен для авторов ↗</a></p></div><div data-place="pin" hidden><h3>Pinterest</h3><p>Сделайте пин-знакомство с короткой фразой о теме блога на обложке. Сохраните его на открытой доске «С чего начать». В описании профиля подскажите, как найти эту доску.</p><p class="small"><a href="https://help.pinterest.com/en/business/article/create-a-board" target="_blank" rel="noopener noreferrer">Справка Pinterest о досках ↗</a></p></div><div data-place="insta" hidden><h3>Instagram*</h3><p>В своём профиле откройте опубликованный пост или Reels. В меню «…» найдите команду закрепления в профиле. Проверьте, понятно ли по обложке, что это знакомство.</p><p class="small"><a href="https://about.fb.com/ja/news/2022/06/grid_pinning_on_profile/" target="_blank" rel="noopener noreferrer">О закреплении публикаций в Instagram* ↗</a></p></div><div data-place="tt" hidden><h3>TikTok</h3><p>Если публикация доступна, запишите короткое видеознакомство. В профиле откройте ролик и проверьте меню «…». Если доступна команда «Закрепить», выберите её. Обозначьте тему блога на обложке видео.</p><p class="small"><a href="https://socialboostexpert.com/ru/blog/kak-zakrepit-video-v-tiktok" target="_blank" rel="noopener noreferrer">Как закрепить видео в TikTok ↗</a></p></div><div data-place="ru" hidden><h3>RUTUBE</h3><p>Загрузите видеознакомство на канал. В Студии откройте настройки оформления канала и выберите его как видео для тех, кто ещё не подписался. Проверьте главную страницу канала.</p><p class="small"><a href="https://rutube.ru/info/channel/" target="_blank" rel="noopener noreferrer">Оформление канала RUTUBE ↗</a></p></div><div data-place="yt" hidden><h3>YouTube</h3><p>Загрузите видеознакомство. В Творческой студии YouTube откройте «Настройка канала», затем вкладку «Главная». Добавьте трейлер для тех, кто ещё не подписался, выберите ролик и опубликуйте изменения.</p><p class="small"><a href="https://support.google.com/youtube/answer/3219384?hl=ru" target="_blank" rel="noopener noreferrer">Справка YouTube о трейлере ↗</a></p></div></div>
+<p><strong>Если закрепить пост не получается,</strong> укажите в описании профиля, как найти знакомство. Если доступно поле ссылки, можно добавить туда адрес публикации. Откройте страницу ещё раз и проверьте, легко ли найти нужный материал.</p>
+</div></section>
+<section id="challenge"><div class="wrap"><div class="label">05 / Челлендж</div><h2><span class="section-title-hl">Зачем пробовать 20 публикаций?</span></h2>
+<p>Когда каждый пост кажется решающим, легко потратить вечер на выбор заголовка и так ничего не опубликовать. Анастасия предлагает отвести первые 20 публикаций на практику. За это время Вы сможете попробовать разные темы, услышать свой голос в тексте и понять, в каком ритме Вам удобно писать.</p>
+<div class="row"><b><span class="num">01</span>Ограничьте время на правки</b><p>Попробуйте выделить 15 минут на редактирование. Это ориентир. Перечитайте пост, проверьте факты и убедитесь, что готовы показать его другим.</p></div>
+<div class="row"><b><span class="num">02</span>Меняйте формат</b><p>После знакомства расскажите историю, дайте один совет, задайте вопрос, снимите короткое видео или поделитесь наблюдением. Замечайте, что даётся Вам легче.</p></div>
+<div class="row"><b><span class="num">03</span>Не оценивайте каждый пост по первым цифрам</b><p>Первые публикации помогают заметить, на какие темы Вам легко писать и о чём спрашивают читатели. Попробуйте после публикации ответить на вопрос <strong>«Что мне хочется повторить в следующий раз?»</strong> По первым просмотрам ещё трудно судить о том, насколько удачно Вы выбрали тему.</p></div>
+<aside class="note"><h3>Что важно знать об охватах</h3><p>Двадцатая публикация сама по себе не гарантирует новых показов или подписчиков. Срока «все 20 за неделю» у задания нет. Пост-знакомство можно засчитать первым.</p><p>Как оценивать результаты, разберём в модуле 3, на уроке 2 «Что важно в блоге: учимся понимать аналитику».</p></aside></div></section>
+<section id="bank" class="section-alt"><div class="wrap"><div class="label">06 / Банк тем</div><h2>О чём написать дальше?</h2>
+<p>Для следующей публикации возьмите то, что уже есть в Вашей жизни. Вспомните свою первую попытку, частый вопрос или маленькое открытие. В списке ниже 20 тем из урока. Под каждой — учебный пример для блога Анны. Замените его своей историей в поле для идеи. Публиковать по порядку необязательно.</p>
+<p>Отметьте «Выбрано», чтобы вернуться к задумке позже. После публикации поставьте отметку «Опубликовано». Отметка «Опубликовано» заменяет «Выбрано». Один пункт соответствует одной публикации. Любую тему можно заменить своей.</p>
+<div class="bankBar" id="counts"><strong id="total" role="status">0 из 20 опубликовано</strong><progress max="20" value="0" id="meter" aria-label="Опубликовано из двадцати"></progress><div class="filters"><button data-filter="0" aria-pressed="true">Все</button><button data-filter="1" aria-pressed="false">Выбрано</button><button data-filter="2" aria-pressed="false">Опубликовано</button><button data-filter="3" aria-pressed="false">Свободные темы</button></div></div>
+<p id="empty" hidden>Пока таких отметок нет. Нажмите «Все» и выберите тему.</p>
+<div class="grid"><article class="topic" id="topic0"><h3><span class="num">01</span>Знакомство</h3><p>Как игрушечный поезд оказался на моём коврике и почему я всё-таки начала заниматься</p><div class="idea"><label for="idea0">Моя идея</label><textarea rows="2" data-save id="idea0" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Знакомство"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick0" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done0" data-save>Опубликовано</label></div></article><article class="topic" id="topic1"><h3><span class="num">02</span>Ваша история</h3><p>Почему я сделала перерыв в тренировках и что вернуло меня к ним</p><div class="idea"><label for="idea1">Моя идея</label><textarea rows="2" data-save id="idea1" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Ваша история"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick1" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done1" data-save>Опубликовано</label></div></article><article class="topic" id="topic2"><h3><span class="num">03</span>Заблуждение в начале пути</h3><p>Я думала, что для занятий дома придётся купить целый набор инвентаря</p><div class="idea"><label for="idea2">Моя идея</label><textarea rows="2" data-save id="idea2" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Заблуждение в начале пути"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick2" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done2" data-save>Опубликовано</label></div></article><article class="topic" id="topic3"><h3><span class="num">04</span>Один совет</h3><p>Как мне помогла простая договорённость с семьёй о 15 минутах тишины</p><div class="idea"><label for="idea3">Моя идея</label><textarea rows="2" data-save id="idea3" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Один совет"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick3" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done3" data-save>Опубликовано</label></div></article><article class="topic" id="topic4"><h3><span class="num">05</span>День из жизни</h3><p>В какой момент обычного вторника у меня нашлось время на себя</p><div class="idea"><label for="idea4">Моя идея</label><textarea rows="2" data-save id="idea4" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. День из жизни"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick4" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done4" data-save>Опубликовано</label></div></article><article class="topic" id="topic5"><h3><span class="num">06</span>Вопрос читателям</h3><p>Когда Вам проще выделить четверть часа для себя — утром или вечером?</p><div class="idea"><label for="idea5">Моя идея</label><textarea rows="2" data-save id="idea5" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Вопрос читателям"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick5" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done5" data-save>Опубликовано</label></div></article><article class="topic" id="topic6"><h3><span class="num">07</span>Ошибка</h3><p>Как я расписала занятия на каждый день и сдалась уже в среду</p><div class="idea"><label for="idea6">Моя идея</label><textarea rows="2" data-save id="idea6" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Ошибка"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick6" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done6" data-save>Опубликовано</label></div></article><article class="topic" id="topic7"><h3><span class="num">08</span>Рекомендация</h3><p>Почему я оставила в телефоне только один таймер для тренировок</p><div class="idea"><label for="idea7">Моя идея</label><textarea rows="2" data-save id="idea7" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Рекомендация"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick7" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done7" data-save>Опубликовано</label></div></article><article class="topic" id="topic8"><h3><span class="num">09</span>Маленькая хитрость</h3><p>Как я перестала тратить полтренировки на поиски формы</p><div class="idea"><label for="idea8">Моя идея</label><textarea rows="2" data-save id="idea8" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Маленькая хитрость"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick8" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done8" data-save>Опубликовано</label></div></article><article class="topic" id="topic9"><h3><span class="num">10</span>Наблюдение</h3><p>Что я заметила, когда стала отмечать дни занятий в календаре</p><div class="idea"><label for="idea9">Моя идея</label><textarea rows="2" data-save id="idea9" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Наблюдение"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick9" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done9" data-save>Опубликовано</label></div></article><article class="topic" id="topic10"><h3><span class="num">11</span>За кадром</h3><p>Как я снимаю видео в комнате, где одновременно строят железную дорогу</p><div class="idea"><label for="idea10">Моя идея</label><textarea rows="2" data-save id="idea10" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. За кадром"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick10" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done10" data-save>Опубликовано</label></div></article><article class="topic" id="topic11"><h3><span class="num">12</span>Разбор мифа</h3><p>«Дома всегда проще найти время». Что показывает мой дневник за неделю?</p><div class="idea"><label for="idea11">Моя идея</label><textarea rows="2" data-save id="idea11" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Разбор мифа"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick11" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done11" data-save>Опубликовано</label></div></article><article class="topic" id="topic12"><h3><span class="num">13</span>Подборка</h3><p>Три коротких занятия, к которым я возвращаюсь в загруженные дни</p><div class="idea"><label for="idea12">Моя идея</label><textarea rows="2" data-save id="idea12" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Подборка"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick12" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done12" data-save>Опубликовано</label></div></article><article class="topic" id="topic13"><h3><span class="num">14</span>До и после</h3><p>Как менялось место для занятий дома за первый месяц</p><div class="idea"><label for="idea13">Моя идея</label><textarea rows="2" data-save id="idea13" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. До и после"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick13" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done13" data-save>Опубликовано</label></div></article><article class="topic" id="topic14"><h3><span class="num">15</span>Частый вопрос</h3><p>Что я делаю, если ребёнок прерывает тренировку?</p><div class="idea"><label for="idea14">Моя идея</label><textarea rows="2" data-save id="idea14" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Частый вопрос"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick14" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done14" data-save>Опубликовано</label></div></article><article class="topic" id="topic15"><h3><span class="num">16</span>Ваша позиция</h3><p>Почему я перестала наверстывать пропущенные занятия в выходные</p><div class="idea"><label for="idea15">Моя идея</label><textarea rows="2" data-save id="idea15" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Ваша позиция"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick15" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done15" data-save>Опубликовано</label></div></article><article class="topic" id="topic16"><h3><span class="num">17</span>Пошаговая инструкция</h3><p>Как я за пять минут готовлю комнату к занятию</p><div class="idea"><label for="idea16">Моя идея</label><textarea rows="2" data-save id="idea16" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Пошаговая инструкция"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick16" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done16" data-save>Опубликовано</label></div></article><article class="topic" id="topic17"><h3><span class="num">18</span>Что бы я изменила</h3><p>С чего я начала бы сегодня, если бы снова вернулась после перерыва</p><div class="idea"><label for="idea17">Моя идея</label><textarea rows="2" data-save id="idea17" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Что бы я изменила"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick17" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done17" data-save>Опубликовано</label></div></article><article class="topic" id="topic18"><h3><span class="num">19</span>Благодарность</h3><p>Как совет читательницы помог мне освободить вечер</p><div class="idea"><label for="idea18">Моя идея</label><textarea rows="2" data-save id="idea18" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Благодарность"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick18" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done18" data-save>Опубликовано</label></div></article><article class="topic" id="topic19"><h3><span class="num">20</span>Планы</h3><p>На следующей неделе попробую заниматься до завтрака. Что Вам интересно узнать?</p><div class="idea"><label for="idea19">Моя идея</label><textarea rows="2" data-save id="idea19" placeholder="О чём я хочу рассказать…" aria-label="Моя идея. Планы"></textarea></div><div class="checks"><label class="check"><input type="checkbox" id="pick19" data-save>Выбрано</label><label class="check"><input type="checkbox" id="done19" data-save>Опубликовано</label></div></article></div>
+<div class="actions"><a class="btn alt" href="#counts">К счётчику ↑</a><button class="btn" id="copyPlan">Скопировать мой список</button></div><p id="planStatus" role="status"></p>
+<p class="small">В список попадут отмеченные темы и Ваши идеи. Больше о том, как распределить их по дням, узнаете в первом уроке модуля 3 о контент-плане.</p></div></section>
+<section id="readers"><div class="wrap"><div class="label">07 / Первые подписчики</div><h2>Кому показать первый пост?</h2>
+<p>Опубликовать текст в пустом блоге бывает неловко. Попробуйте начать разговор с теми, кому Ваша история может быть близка.</p>
+<dl><dt>Попросите поделиться постом</dt><dd>Когда друг пересылает Ваш пост, с ним знакомятся люди, которым интересна эта тема. Можно начать с одного человека. Ориентир из урока — 10–15 близких людей, которым интересна тема. Напишите каждому лично.<p>Например, «Я написала, как пытаюсь вернуть спорт в обычные будни. Ты недавно об этом рассказывала. Посмотришь, узнаёшь ли себя? Если знаешь кого-то, кому это пригодится, можешь переслать».</p></dd>
+<dt>Ответьте на первые комментарии</dt><dd>Постарайтесь ответить каждому, кто откликнулся. Так человек увидит, что Вы его услышали, и сможет продолжить разговор.<p>Допустим, Вам написали «Я тоже всё время откладываю». Можно ответить «Понимаю Вас! Я долго ждала свободного часа. А что Вам чаще всего мешает начать?»</p></dd>
+<dt>Откликайтесь на публикации других авторов</dt><dd>Отзовитесь на конкретную мысль. Так читателям будет понятно, чем Вас зацепила публикация и что Вы знаете о теме. Загляните к 5–10 авторам по своей теме. Найдите пост, который хочется обсудить.</dd></dl>
+<aside class="note"><h3>Как это было у Анастасии</h3><p>Однажды Анастасия написала под публикацией другого автора, что её тоже зовут Настя, она тоже школьный учитель и недавно начала вести блог. Читатели заметили комментарий, и некоторые из них подписались на неё.</p></aside>
+<p><b>Пример комментария</b></p><p>«Вы пишете, что готовите форму с вечера. У меня на сборы иногда уходит половина свободного времени. А что помогает Вам начать, если утром планы поменялись?»</p>
+<p><strong>Что Вы можете добавить к разговору?</strong> Иногда это вопрос, иногда — короткая история из Вашего опыта. Не оставляйте одинаковые приглашения подписаться под чужими постами. Даже хороший комментарий может остаться без ответа.</p>
+<p class="next">Другие способы привлечь читателей разберём в модуле 4 «Инструменты роста блога».</p></div></section>
+<section id="faq" class="section-alt"><div class="wrap"><div class="label">08 / Частые вопросы</div><h2>А если…</h2>
+<details><summary>У меня пока ноль подписчиков. Для кого писать?</summary><p>Представьте знакомого человека, которому интересна Ваша тема. Объясните ему, что собираетесь попробовать и чем поделитесь. Когда первый читатель зайдёт в профиль, ему уже будет что прочитать.</p></details><details><summary>Я давно веду блог. Обязательно знакомиться заново?</summary><p>Перечитайте прежний пост глазами нового читателя. Если он по-прежнему точен, поделитесь им ещё раз и добавьте пару слов о том, чем живёт блог сейчас. Если тема изменилась, обновите знакомство.</p></details><details><summary>Мне нечего рассказать о себе. С чего начать?</summary><p>Закончите фразу «Ещё месяц назад мне было интересно, как…». Расскажите, что уже попробовали и какой вопрос у Вас остался.</p></details><details><summary>Я боюсь реакции знакомых. Как решиться?</summary><p>Сначала покажите черновик человеку, рядом с которым Вам спокойно. Попросите его ответить на один вопрос — о чём, по его мнению, будет Ваш блог? Перед публикацией проверьте, кто увидит запись.</p></details><details><summary>Я опубликовала пост, и никто не отреагировал. Что делать?</summary><p>Проверьте, видна ли запись читателям и можно ли на неё ответить. Покажите знакомство одному человеку, которому близка тема. Если ответа нет, переходите к следующей задумке. Первая публикация уже засчитывается.</p></details><details><summary>Я не хочу рассказывать о личной жизни. Что написать?</summary><p>Оставьте за кадром семью, работу и всё, что Вы хотите сохранить для себя. Можно представиться через интерес. Например, «Я Ольга. Проверяю, какие комнатные растения приживаются на северном окне».</p></details><details><summary>Я хочу вести видеоблог. Как использовать этот урок?</summary><p>Проговорите ответы из конструктора в камеру. Подготовленный текст можно опубликовать отдельно для итогового задания. Если площадка принимает только видео, заранее уточните у куратора, подойдёт ли описание под роликом. Съёмку на телефон и практику записи видео разберём в уроках 3 и 4 этого модуля.</p></details></div></section>
+<section id="summary"><div class="wrap"><div class="label">Итоги урока</div><h2>Что стоит запомнить</h2>
+<dl><dt>По знакомству должно быть понятно, зачем Вас читать</dt><dd>Когда блог меняется, вернитесь к закрепу и расскажите, что ждёт читателя сейчас.</dd>
+<dt>Первые 20 публикаций дают практику</dt><dd>Пробуйте разные форматы. Главный вопрос на сегодня — «Я опубликовал свой первый пост?»</dd>
+<dt>Материал для следующего поста уже есть</dt><dd>Возьмите одну историю, совет, наблюдение или вопрос к читателям. Этого достаточно, чтобы продолжить.</dd></dl></div></section>
+<section id="task"><div class="wrap"><div class="label">09 / Домашнее задание</div><h2>Два действия после урока</h2>
+<p>Опубликуйте знакомство на своей площадке и по возможности закрепите его. Если пост уже есть, проверьте, что в нём стоит обновить. Начните серию из 20 публикаций. Знакомство можно засчитать первым постом. Выберите тему для второго.<br><br>Если хотите вести счёт в конспекте, в банке тем нажмите «Все» и отметьте «Опубликовано» в карточке 01 «Знакомство». Это по желанию.</p>
+<label class="check"><input type="checkbox" id="taskPost" data-save>Я написал(а) и опубликовал(а) пост-знакомство</label>
+<label class="check"><input type="checkbox" id="taskSeries" data-save>Я запустил(а) свой челлендж первых 20 постов</label>
+<p class="small">Это Ваши отметки для самопроверки. В GetCourse отметьте выполненные пункты отдельно.</p>
+<h3>Сохраните для итогового задания</h3>
+<p><strong>Скопируйте ссылку на опубликованный текстовый пост или сделайте скриншот.</strong> Подойдёт знакомство или другая текстовая публикация из этого модуля. Позже Вы добавите фото или видео и пару слов о том, что далось легко и что вызвало трудности.</p>
+<p><a href="#builder">Вернуться к тексту</a> · <a href="#counts">Выбрать следующую тему</a> · <a href="#top">К началу ↑</a></p></div></section></main>
+<footer id="reset"><div class="wrap"><p>Очистка удалит текст поста, идеи и отметки этого урока из браузера. Ответы первого модуля сохранятся.</p><button class="btn alt" id="clear">Очистить данные урока 2.1</button><p id="clearStatus" role="status"></p><p>* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в Российской Федерации.</p></div></footer>
+<dialog id="manual"><h3>Скопируйте текст вручную</h3><label for="export">Текст для копирования</label><textarea readonly id="export" rows="9"></textarea><button class="btn" id="close">Закрыть</button></dialog>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],say=(id,s)=>$(id).textContent=s,v=id=>$(id).value.trim();
+const fields=all('[data-save]'),parts=['opening','who','what','why','question'],join=()=>parts.map(v).filter(Boolean).join('\n\n'),key='fitstars-m2-lesson1-v1';
+const cards=all('.topic'),filters=all('[data-filter]');
+let manual=false,filter=0;
+function warning(){say('storage','Браузер не смог сохранить данные. Скопируйте пост и список до закрытия страницы.')}
+function save(){
+ try{
+ const result={manual};
+ for(const f of fields)result[f.id]=f.type==='checkbox'?f.checked:f.value;
+ localStorage.setItem(key,JSON.stringify(result))
+ }catch{warning()}
+}
+try{
+ const data=JSON.parse(localStorage.getItem(key)||'{}');
+ for(const f of fields){
+ if(f.type==='checkbox')f.checked=data[f.id]===true;
+ else if(typeof data[f.id]==='string')f.value=data[f.id]
+ }
+ manual=data.manual===true
+}catch{warning()}
+function post(){
+ if(!manual)$('post').value=join();
+ say('sync',manual?'Сейчас Вы правите готовый текст. Новые ответы попадут в него только после нажатия «Собрать заново из ответов».':'Пока Вы заполняете поля, текст собирается автоматически. Его можно поправить вручную.')
+}
+function platform(){
+ if(!v('platform'))$('platform').selectedIndex=0;
+ for(const el of all('[data-place]'))el.hidden=el.dataset.place!==v('platform')
+}
+function state(i){return $('done'+i).checked?2:$('pick'+i).checked?1:3}
+function bank(){
+ let count=0,visible=0;
+ cards.forEach((card,i)=>{
+ const s=state(i);
+ if(s===2)count++;
+ card.hidden=filter!==0&&filter!==s;
+ card.classList.toggle('done',s===2);
+ if(!card.hidden)visible++;
+ });
+ say('total','Опубликовано '+count+' из 20');
+ $('meter').value=count;
+ $('empty').hidden=visible>0;
+ filters.forEach((el,i)=>el.setAttribute('aria-pressed',String(filter===i)));
+}
+filters.forEach((el,i)=>el.onclick=()=>{filter=i;bank()});
+fields.forEach(f=>f.addEventListener(f.type==='checkbox'||f.tagName==='SELECT'?'change':'input',()=>{
+ say('clearStatus','');
+ if(f.id==='post'||parts.includes(f.id)){
+ if(f.id==='post')manual=f.value!==join();
+ post();say('copyStatus','')
+ }
+ if(f.id==='platform')platform();
+ if(f.closest('.topic')){
+ say('planStatus','');
+ if(f.type==='checkbox'){
+ const i=f.id.slice(4);
+ if(f.checked)$( (f.id.startsWith('pick')?'done':'pick')+i ).checked=false;
+ bank()
+ }
+ }
+ save()
+}));
+$('import').onclick=()=>{
+ let p,summary,line,reader,help;
+ try{
+ p=JSON.parse(localStorage.getItem('fitstars-profile-m1-5-v1')||'{}')||{};
+ const read=id=>(localStorage.getItem('fitstars-worksheet-topic-'+id)||'').trim();
+ summary=p.theme||read('summary');line=p.line||read('line');reader=p.reader||read('reader');help=p.help||read('help')
+ }catch{say('importStatus','Не удалось прочитать ответы. Заполните поля вручную.');return}
+ const intro=[p.displayName,p.fact].filter(Boolean).join('. ');
+ const about=line||p.about||[reader,help].filter(Boolean).join('\n')||summary||p.description;
+ const hints=[p.description,reader,help,summary].filter((s,i,arr)=>s&&s!==about&&arr.indexOf(s)===i&&!String(about).includes(s));
+ let n=0;
+ for(const [id,s] of [['who',intro],['what',about]])if(s&&!v(id)){$(id).value=s;n++}
+ $('hints').hidden=!hints.length;
+ say('hints',hints.length?'Из первого модуля для ориентира\n'+hints.join('\n'):'');
+ say('importStatus',n?'Заполнено полей — '+n+'. Проверьте имя и расскажите о блоге своими словами. Ваши заполненные поля сохранены.':intro||about?'Подходящие поля уже заполнены. Ваш текст сохранён.':'Сохранённых ответов на этом сайте нет. Можно заполнить всё вручную.');
+ post();say('copyStatus','');save()
+};
+$('rebuild').onclick=()=>{
+ if(!join()){say('sync','Заполните хотя бы одно поле с ответом. Готовый текст сохранён.');return}
+ if(manual&&v('post')&&!confirm('Заменить отредактированный текст поста текстом из ответов?'))return;
+ manual=false;post();say('copyStatus','');save()
+};
+async function copy(s,id){
+ try{await navigator.clipboard.writeText(s);say(id,'Скопировано.')}
+ catch{$('export').value=s;$('manual').showModal();$('export').focus();$('export').select()}
+}
+$('copy').onclick=()=>v('post')?copy(v('post'),'copyStatus'):say('copyStatus','Сначала напишите хотя бы одну строку поста.');
+$('copyPlan').onclick=()=>{
+ const list=[];
+ cards.forEach((c,i)=>{
+ const s=state(i),idea=v('idea'+i);
+ if(s===3&&!idea)return;
+ const title=c.querySelector('h3').lastChild.textContent;
+ list.push((i+1)+'. '+title+' — '+['','выбрано','опубликовано','идея'][s]+'\n'+(idea||c.querySelector('p').textContent))
+ });
+ if(!list.length)return say('planStatus','Сначала выберите тему или запишите идею.');
+ copy($('total').textContent+'\n\n'+list.join('\n\n'),'planStatus')
+};
+$('close').onclick=()=>$('manual').close();
+$('manual').onclose=()=>{$('export').value=''};
+$('clear').onclick=()=>{
+ if(!confirm('Очистить пост, идеи и отметки урока 2.1? Это действие нельзя отменить.'))return;
+ for(const f of fields)if(f.type==='checkbox')f.checked=false;else f.value='';
+ filter=0;manual=false;$('hints').hidden=true;
+ for(const id of ['importStatus','copyStatus','planStatus','hints'])say(id,'');
+ post();platform();bank();
+ try{localStorage.removeItem(key);say('clearStatus','Данные урока 2.1 очищены.')}catch{say('clearStatus','Поля очищены. Удаление сохранённых данных не подтверждено.')}
+};
+post();platform();bank()
+})();
+</script></body></html>
