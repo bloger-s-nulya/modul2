@@ -7,7 +7,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Модуль 2. Урок 2. Как писать посты</title>
+<title>Модуль 2. Урок 2 – Как писать посты: типы и формулы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -35,1506 +35,409 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  body {
-    font-family: var(--font-body);
-    color: var(--ink);
-    background: var(--bg);
-    font-size: 16px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
 
-  /* ——— ШАПКА ——— */
-  .hero {
-    background: var(--bg-soft);
-    border-bottom: 1px solid var(--line);
-    padding: 56px 32px 48px;
-  }
-  .hero-inner { max-width: 880px; margin: 0 auto; }
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 20px;
-    display: block;
-  }
-  .title-block {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 18px;
-    align-items: start;
-    margin-bottom: 24px;
-  }
-  .stamp {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 14px;
-    background: var(--accent);
-    color: var(--accent-ink);
-    border-radius: var(--radius-sm);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    margin-top: 10px;
-  }
-  .title-text {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(26px, 3.5vw, 38px);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-  .hero-lead {
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 1.6;
-    color: var(--ink-2);
-    max-width: 620px;
-  }
-  .meta-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 20px;
-  }
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 14px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-2);
-  }
-  .chip-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--ink-3);
-    flex-shrink: 0;
-  }
-  .chip-dot.accent { background: var(--accent); }
-
-  /* ——— НАВИГАЦИЯ ПО ТИПАМ ——— */
-  .nav-bar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-    padding: 0 32px;
-  }
-  .nav-inner {
-    max-width: 880px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px;
-    scrollbar-width: none;
-  }
-  .nav-inner::-webkit-scrollbar { display: none; }
-  .nav-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 12px 12px;
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink-2);
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    white-space: nowrap;
-    transition: color .15s, border-color .15s, background .15s;
-    border-radius: 8px 8px 0 0;
-  }
-  .nav-btn:hover { color: var(--ink); background: var(--bg-muted); }
-  .nav-btn.active { color: var(--ink); border-bottom-color: var(--accent); background: transparent; }
-  .nav-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px; height: 18px;
-    border-radius: 50%;
-    background: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--accent-ink);
-    transition: background .15s, color .15s;
-  }
-  .nav-btn.active .nav-num {
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
-
-  /* ——— ОСНОВНАЯ СЕТКА ——— */
-  .page-wrap {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 0 32px 100px;
-  }
-
-  /* ——— СЕКЦИИ ——— */
-  .section {
-    padding-top: 60px;
-  }
-
-  /* ——— ЧЕРЕДУЮЩИЙСЯ ФОН СЕКЦИЙ ——— */
-  .section-alt {
-    margin: 48px -32px 0;
-    padding: 48px 32px 8px;
-    background: var(--bg-soft);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .section-alt + .section {
-    padding-top: 60px;
-  }
-  @media (max-width: 640px) {
-    .section-alt {
-      margin: 48px -20px 0;
-      padding: 40px 20px 8px;
-    }
-  }
-  .section-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-  .section-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--ink-3);
-    flex-shrink: 0;
-    letter-spacing: 0;
-  }
-  .section-title {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 26px;
-    letter-spacing: -0.01em;
-    margin-bottom: 4px;
-    line-height: 1.2;
-  }
-  .section-title-hl {
-    background-image: linear-gradient(transparent 52%, var(--accent) 52%, var(--accent) 94%, transparent 94%);
-    padding: 0 3px;
-  }
-  .section-hr {
-    height: 1px;
-    background: var(--line);
-    border: none;
-    margin: 20px 0 28px;
-  }
-
-  /* ——— ТИПЫ ПОСТОВ — КАРТОЧКИ-ВКЛАДКИ ——— */
-  .type-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 28px;
-  }
-  .type-tab {
-    padding: 16px 14px;
-    background: var(--bg-soft);
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    transition: border-color .15s, background .15s;
-    text-align: left;
-  }
-  .type-tab:hover { border-color: var(--ink-3); }
-  .type-tab.active {
-    border-color: var(--ink);
-    background: var(--bg);
-  }
-  .type-tab-num {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--ink-3);
-    letter-spacing: 0.06em;
-    display: block;
-    margin-bottom: 6px;
-  }
-  .type-tab-name {
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 1.3;
-    display: block;
-  }
-  .type-tab-goal {
-    font-size: 12px;
-    color: var(--ink-3);
-    margin-top: 4px;
-    display: block;
-    line-height: 1.4;
-  }
-  .type-tab.active .type-tab-num { color: var(--ink-2); }
-
-  .type-panel { display: none; }
-  .type-panel.active { display: block; }
-
-  /* ——— КАРТОЧКИ ——— */
-  .card {
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 24px 28px;
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 16px;
-  }
-  .card-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 12px;
-  }
-  .card h3 {
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 18px;
-    margin-bottom: 10px;
-    line-height: 1.3;
-  }
-  .card p, .card li { color: var(--ink-2); font-size: 15px; line-height: 1.65; }
-
-  /* ——— КЛЮЧЕВОЙ ТЕЗИС ——— */
-  .key-point {
-    display: flex;
-    gap: 16px;
-    background: var(--bg-soft);
-    border-radius: var(--radius-md);
-    padding: 18px 22px;
-    border-left: 3px solid var(--accent);
-    margin-bottom: 16px;
-  }
-  .key-point-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    white-space: nowrap;
-    padding-top: 3px;
-    flex-shrink: 0;
-  }
-  .key-point p { margin: 0; font-weight: 600; font-size: 15px; line-height: 1.55; color: var(--ink); }
-
-  /* ——— ФОРМУЛА ——— */
-  .formula {
-    background: var(--ink);
-    color: #fff;
-    border-radius: var(--radius-md);
-    padding: 20px 24px;
-    margin-bottom: 16px;
-  }
-  .formula-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #8A8E94;
-    margin-bottom: 10px;
-  }
-  .formula-steps {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .formula-step {
-    background: rgba(255,255,255,0.1);
-    padding: 6px 12px;
-    border-radius: 8px;
-    white-space: nowrap;
-  }
-  .formula-arrow {
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 16px;
-  }
-
-  /* ——— СРАВНЕНИЕ ПОСТОВ ——— */
-  .compare-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .compare-card {
-    border-radius: var(--radius-md);
-    padding: 20px;
-    font-size: 14px;
-    line-height: 1.6;
-  }
-  .compare-bad {
-    background: #FFF5F5;
-    border: 1px solid #FCCACA;
-  }
-  .compare-good {
-    background: #F5FEE0;
-    border: 1px solid #D4F097;
-  }
-  .compare-header {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    font-weight: 600;
-  }
-  .compare-bad .compare-header { color: #C03030; }
-  .compare-good .compare-header { color: #4A8000; }
-  .compare-card p { color: #444; margin-bottom: 8px; }
-  .compare-card p:last-child { margin-bottom: 0; }
-
-  /* ——— СПИСОК ЗАГОЛОВКОВ ——— */
-  .headlines-list {
-    list-style: none;
-    display: grid;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-  .headlines-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 16px;
-    background: var(--bg-soft);
-    border-radius: var(--radius-sm);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink);
-    border: 1px solid var(--line);
-  }
-  .headlines-list li::before {
-    content: '—';
-    font-family: var(--font-mono);
-    color: var(--accent-strong);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  /* ——— ШАГИ ФОРМУЛЫ ——— */
-  .steps-list {
-    list-style: none;
-    counter-reset: step;
-    display: grid;
-    gap: 0;
-  }
-  .steps-list li {
-    counter-increment: step;
-    display: grid;
-    grid-template-columns: 40px 1fr;
-    gap: 14px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-    align-items: start;
-  }
-  .steps-list li:last-child { border-bottom: none; }
-  .steps-list li::before {
-    content: counter(step, decimal-leading-zero);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink-3);
-    padding-top: 2px;
-  }
-  .step-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
-  .step-desc { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
-
-  /* ——— ПРЕДУПРЕЖДЕНИЕ ——— */
-  .callout-warn {
-    background: #FFFBEB;
-    border: 1px solid #F0D080;
-    border-left: 3px solid #E0A000;
-    border-radius: var(--radius-md);
-    padding: 16px 20px;
-    font-size: 14px;
-    color: #5A4500;
-    margin-bottom: 16px;
-    line-height: 1.6;
-  }
-  .callout-warn strong { color: #3A2E00; }
-
-  /* ——— СЕКЦИЯ СЕКРЕТОВ ——— */
-  .secrets-grid {
-    display: grid;
-    gap: 12px;
-  }
-  .secret-item {
-    display: grid;
-    grid-template-columns: 36px 1fr;
-    gap: 14px;
-    padding: 16px 20px;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    align-items: start;
-  }
-  .secret-num {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--accent-ink);
-    background: var(--accent);
-    border-radius: 8px;
-    width: 28px; height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-  .secret-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-  .secret-desc { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
-
-  /* ——— СЕРВИСЫ ——— */
-  .services-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .service-card {
-    padding: 18px 20px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-  }
-  .service-name {
-    font-weight: 700;
-    font-size: 15px;
-    margin-bottom: 6px;
-  }
-  .service-tag {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: var(--radius-pill);
-    font-size: 11px;
-    font-weight: 600;
-    margin-bottom: 10px;
-    font-family: var(--font-mono);
-  }
-  .tag-free { background: #E8F8D0; color: #3A6000; }
-  .tag-paid { background: #FFF0D0; color: #7A4000; }
-  .tag-freemium { background: #EEF0FF; color: #3A3080; }
-  .service-desc { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
-
-  /* ——— ЧЕКЛИСТ РЕДАКТОРА ——— */
-  .checklist-group { margin-bottom: 24px; }
-  .checklist-group-title {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 10px;
-  }
-  .checklist-items { list-style: none; display: grid; gap: 8px; }
-  .checklist-item {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 12px 16px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    transition: background .12s;
-  }
-  .checklist-item:hover { background: var(--bg-soft); }
-  .checklist-item.checked { background: #F5FEE0; border-color: #C8F090; }
-  .check-box {
-    flex-shrink: 0;
-    width: 20px; height: 20px;
-    border-radius: 6px;
-    border: 1.5px solid var(--ink-3);
-    margin-top: 1px;
-    position: relative;
-    transition: background .12s, border-color .12s;
-  }
-  .checklist-item.checked .check-box {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-  .checklist-item.checked .check-box::after {
-    content: '';
-    position: absolute;
-    left: 5px; top: 1px;
-    width: 6px; height: 10px;
-    border-right: 2px solid var(--accent-ink);
-    border-bottom: 2px solid var(--accent-ink);
-    transform: rotate(45deg);
-  }
-  .check-text { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--ink); }
-  .checklist-item.checked .check-text { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--ink-3); }
-
-  .checklist-progress {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  .progress-bar-wrap {
-    flex: 1;
-    height: 6px;
-    background: var(--bg-muted);
-    border-radius: var(--radius-pill);
-    overflow: hidden;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: var(--radius-pill);
-    transition: width .3s ease;
-    width: 0%;
-  }
-  .progress-label {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-3);
-    white-space: nowrap;
-  }
-
-  /* ——— ЗАДАНИЕ ——— */
-  .task-dark {
-    background: var(--ink);
-    color: #fff;
-    border-radius: var(--radius-lg);
-    padding: 32px;
-    margin-top: 24px;
-  }
-  .task-dark h3 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 22px;
-    margin-bottom: 16px;
-    letter-spacing: -0.01em;
-  }
-  .task-dark p { color: #CCC; font-size: 15px; line-height: 1.65; margin-bottom: 12px; }
-  .task-dark p:last-of-type { margin-bottom: 20px; }
-  .task-steps {
-    list-style: none;
-    display: grid;
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-  .task-steps li {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    font-size: 14px;
-    color: #CCC;
-    line-height: 1.55;
-  }
-  .task-step-num {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent);
-    font-weight: 600;
-    flex-shrink: 0;
-    padding-top: 2px;
-  }
-  .btn-accent {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 24px;
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 14px;
-    border-radius: var(--radius-pill);
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background .15s;
-  }
-  .btn-accent:hover { background: var(--accent-strong); }
-
-  /* ——— HIGHLIGHT ——— */
-  .hl {
-    background: var(--accent);
-    color: var(--accent-ink);
-    padding: 1px 7px;
-    border-radius: 5px;
-    font-weight: 600;
-  }
-  .hl-line {
-    display: inline;
-    background-image: linear-gradient(transparent 55%, var(--accent) 55%, var(--accent) 92%, transparent 92%);
-    padding: 0 2px;
-    font-weight: 600;
-  }
-
-  /* ——— ГЛОССАРИЙ ——— */
-  .glossary { display: grid; gap: 10px; }
-  .glossary-item {
-    padding: 16px 20px;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-  }
-  .glossary-term {
-    font-weight: 700;
-    font-size: 15px;
-    margin-bottom: 6px;
-    color: var(--ink);
-  }
-  .glossary-def {
-    font-size: 14px;
-    color: var(--ink-2);
-    line-height: 1.6;
-  }
-
-  /* ——— ДИВАИДЕР ——— */
-  .divider {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin: 24px 0;
-    color: var(--ink-3);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .divider::before, .divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-  }
-
-  .section-alt .card,
-  .section-alt .service-card {
-    background: var(--bg);
-  }
-  .section-alt .secret-item {
-    background: var(--bg);
-  }
-  .section-alt .glossary-item {
-    background: var(--bg);
-  }
-  .section-alt .checklist-item {
-    background: var(--bg);
-  }
-
-  .service-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 10px;
-    font-size: 12px;
-    font-weight: 600;
-    font-family: var(--font-mono);
-    color: var(--ink-2);
-    text-decoration: none;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    padding: 4px 11px;
-    transition: border-color .15s, color .15s;
-  }
-  .service-link:hover {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
-
-  /* ——— АДАПТИВ ——— */
-  @media (max-width: 640px) {
-    .hero { padding: 36px 20px 32px; }
-    .page-wrap { padding: 0 20px 80px; }
-    .nav-bar { padding: 0 20px; }
-    .type-tabs { grid-template-columns: 1fr 1fr; }
-    .compare-grid { grid-template-columns: 1fr; }
-    .services-grid { grid-template-columns: 1fr; }
-    .title-block { grid-template-columns: 1fr; gap: 12px; }
-    .stamp { margin-top: 0; }
-    .formula-steps { flex-direction: column; align-items: flex-start; }
-  }
-</style>
-</head>
-<body>
-
-<!-- ——— ШАПКА ——— -->
-<header class="hero">
-  <div class="hero-inner">
-    <span class="eyebrow">Fitstars · Блогер с нуля</span>
-    <div class="title-block">
-      <span class="stamp">Модуль 2 / Урок 2</span>
-      <span class="title-text">Как писать посты: 4 типа и формулы, которые работают</span>
-    </div>
-    <p class="hero-lead">Разбираем, как перестать писать «поток» и начать создавать тексты с конкретной целью. Один тип — одна задача — одна структура.</p>
-    <div class="meta-chips">
-      <span class="chip"><span class="chip-dot accent"></span>Олеся Кнутова — Главный редактор FitStars Медиа</span>
-      <span class="chip"><span class="chip-dot"></span>4 типа постов</span>
-      <span class="chip"><span class="chip-dot"></span>Формулы и чек-листы</span>
-      <span class="chip"><span class="chip-dot"></span>Сервисы для редактуры</span>
-    </div>
-  </div>
-</header>
-
-<!-- ——— НАВИГАЦИЯ ——— -->
-<nav class="nav-bar">
-  <div class="nav-inner">
-    <button class="nav-btn active" onclick="navTo('intro')">
-      <span class="nav-num">1</span> Зачем это важно
-    </button>
-    <button class="nav-btn" onclick="navTo('types')">
-      <span class="nav-num">2</span> 4 типа постов
-    </button>
-    <button class="nav-btn" onclick="navTo('secrets')">
-      <span class="nav-num">3</span> Секреты текста
-    </button>
-    <button class="nav-btn" onclick="navTo('services')">
-      <span class="nav-num">4</span> Сервисы
-    </button>
-    <button class="nav-btn" onclick="navTo('checklist')">
-      <span class="nav-num">5</span> Чек-лист
-    </button>
-    <button class="nav-btn" onclick="navTo('glossary')">
-      <span class="nav-num">6</span> Глоссарий
-    </button>
-  </div>
-</nav>
-
-<!-- ——— ОСНОВНОЙ КОНТЕНТ ——— -->
-<div class="page-wrap">
-
-  <!-- СЕКЦИЯ 1: ЗАЧЕМ -->
-  <section class="section" id="intro">
-    <div class="section-label"><span class="section-num">01</span>Зачем это важно</div>
-    <h2 class="section-title"><span class="section-title-hl">Почему нельзя просто «писать красиво»</span></h2>
-    <hr class="section-hr">
-
-    <div class="key-point">
-      <div class="key-point-label">Главное</div>
-      <p>Текст без цели — это поток. Поток не читают.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Что происходит без понимания типа поста</div>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0;">
-        <li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line);">
-          <span style="color: var(--accent-strong); font-family: var(--font-mono); font-size: 15px; font-weight: 700; flex-shrink: 0; padding-top: 1px;">—</span>
-          <span style="font-size: 15px; color: var(--ink-2); line-height: 1.65;">Читатель теряет внимание уже после второго абзаца — нет структуры, нет ритма.</span>
-        </li>
-        <li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line);">
-          <span style="color: var(--accent-strong); font-family: var(--font-mono); font-size: 15px; font-weight: 700; flex-shrink: 0; padding-top: 1px;">—</span>
-          <span style="font-size: 15px; color: var(--ink-2); line-height: 1.65;">Нет отклика: читатель не понимает, что ему делать после прочтения.</span>
-        </li>
-        <li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0;">
-          <span style="color: var(--accent-strong); font-family: var(--font-mono); font-size: 15px; font-weight: 700; flex-shrink: 0; padding-top: 1px;">—</span>
-          <span style="font-size: 15px; color: var(--ink-2); line-height: 1.65;">Автор сам не знает, зачем написал текст и что хочет получить в результате.</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Главная ошибка начинающих</div>
-      <h3>Мешанина типов в одном посте</h3>
-      <p>Личное + польза + немного продажи + призыв к действию. Кажется, что это «богатый» текст. На самом деле это <span class="hl-line">размазанный текст без фокуса</span>, из которого непонятно, что вы хотели сказать.</p>
-    </div>
-
-    <div class="formula">
-      <div class="formula-label">Формула хорошего поста</div>
-      <div class="formula-steps">
-        <span class="formula-step">1 тип</span>
-        <span class="formula-arrow">→</span>
-        <span class="formula-step">1 задача</span>
-        <span class="formula-arrow">→</span>
-        <span class="formula-step">1 структура</span>
-        <span class="formula-arrow">→</span>
-        <span class="formula-step" style="background: rgba(196,245,66,0.2); color: var(--accent);">результат</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- СЕКЦИЯ 2: 4 ТИПА -->
-  <section class="section" id="types">
-    <div class="section-label"><span class="section-num">02</span>4 типа постов</div>
-    <h2 class="section-title"><span class="section-title-hl">4 типа постов и как их писать</span></h2>
-    <hr class="section-hr">
-
-    <div class="type-tabs">
-      <button class="type-tab active" onclick="showType(0)">
-        <span class="type-tab-num">01</span>
-        <span class="type-tab-name">Вовлекающий</span>
-        <span class="type-tab-goal">Спровоцировать реакцию</span>
-      </button>
-      <button class="type-tab" onclick="showType(1)">
-        <span class="type-tab-num">02</span>
-        <span class="type-tab-name">Полезный</span>
-        <span class="type-tab-goal">Дать конкретное решение</span>
-      </button>
-      <button class="type-tab" onclick="showType(2)">
-        <span class="type-tab-num">03</span>
-        <span class="type-tab-name">Личный</span>
-        <span class="type-tab-goal">Создать доверие</span>
-      </button>
-      <button class="type-tab" onclick="showType(3)">
-        <span class="type-tab-num">04</span>
-        <span class="type-tab-name">Продающий</span>
-        <span class="type-tab-goal">Привести к покупке</span>
-      </button>
-    </div>
-
-    <!-- ТИП 1: ВОВЛЕКАЮЩИЙ -->
-    <div class="type-panel active" id="panel-0">
-      <div class="key-point" style="margin-bottom: 16px;">
-        <div class="key-point-label">Цель</div>
-        <p>Спровоцировать читателя на действие: лайк, комментарий, реакцию, вступление в обсуждение.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-label">На что опирается</div>
-        <ul class="steps-list">
-          <li>
-            <div>
-              <div class="step-title">Эмоции и триггеры</div>
-              <div class="step-desc">Сильные чувства: узнавание, спор, сопереживание, провокация. Всё, что заставляет не промолчать.</div>
-            </div>
-          </li>
-          <li>
-            <div>
-              <div class="step-title">Боль, обида, неудобная правда</div>
-              <div class="step-desc">«У меня тоже такое было» — вот что заставляет читателя остановиться и дочитать до конца.</div>
-            </div>
-          </li>
-          <li>
-            <div>
-              <div class="step-title">Узнаваемые ситуации</div>
-              <div class="step-desc">Читатель должен увидеть себя в тексте. Конкретные детали работают лучше общих слов.</div>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Примеры заголовков</div>
-        <ul class="headlines-list">
-          <li>А вы тоже это делаете?</li>
-          <li>Почему это опасно?</li>
-          <li>Вы не поверите, но это случилось, когда я похудела</li>
-          <li>Я стала мыть волосы раз в неделю, и вот что произошло</li>
-        </ul>
-      </div>
-
-      <div class="divider">Как пишем — примеры</div>
-
-      <div class="compare-grid">
-        <div class="compare-card compare-bad">
-          <div class="compare-header">Слабый вариант</div>
-          <p><strong>«Я начала заниматься спортом»</strong></p>
-          <p>Всем привет! Сегодня я расскажу, как начала заниматься спортом. Купила абонемент в зал, хожу туда уже месяц. Поначалу было тяжело, но я втянулась. Теперь чувствую себя лучше. Рекомендую. А как ваши дела со спортом?</p>
-          <p style="color:#C03030; font-size:12px; font-weight:600; margin-top:8px;">Нет интриги, нет поворота, нет узнавания.</p>
-        </div>
-        <div class="compare-card compare-good">
-          <div class="compare-header">Сильный вариант</div>
-          <p><strong>«Я перестала скрывать это и наконец похудела»</strong></p>
-          <p>Раньше я ненавидела фотографироваться. «Только если смайликом закрыть лицо». А потом перестала себе врать. Правда: ела на ночь, гуглила диеты и ничего не делала...</p>
-          <p style="color:#4A8000; font-size:12px; font-weight:600; margin-top:8px;">Боль → кульминация → решение → вопрос.</p>
-        </div>
-      </div>
-
-      <div class="formula">
-        <div class="formula-label">Формула вовлекающего поста</div>
-        <div class="formula-steps">
-          <span class="formula-step">Зацепка / боль</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Узнавание</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Поворот</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Вопрос к читателю</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ТИП 2: ПОЛЕЗНЫЙ -->
-    <div class="type-panel" id="panel-1">
-      <div class="key-point" style="margin-bottom: 16px;">
-        <div class="key-point-label">Цель</div>
-        <p>Показать, что вы знаете, как решить конкретную проблему, и поделиться этим решением.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Ключевое правило</div>
-        <h3>Польза — это конкретная точка действия, не философия</h3>
-        <p>«Важно правильно питаться» — это не польза. «Три продукта, которые вы можете убрать из рациона прямо сейчас» — вот польза. Читатель должен понять, что именно сделать.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-label">На что опирается</div>
-        <ul class="steps-list">
-          <li>
-            <div>
-              <div class="step-title">Практический опыт автора</div>
-              <div class="step-desc">«Я пробовала сама» убедительнее, чем «исследования показывают».</div>
-            </div>
-          </li>
-          <li>
-            <div>
-              <div class="step-title">Конкретные советы и инструкции</div>
-              <div class="step-desc">Списки, шаги, числа, ограничения. Читатель сохраняет такой пост, чтобы вернуться.</div>
-            </div>
-          </li>
-          <li>
-            <div>
-              <div class="step-title">Знакомая боль в начале</div>
-              <div class="step-desc">Полезный пост начинается с проблемы, которую аудитория уже знает. Иначе зачем читать дальше?</div>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Примеры заголовков</div>
-        <ul class="headlines-list">
-          <li>Траты, которые совершают все ЗОЖники — и я тоже</li>
-          <li>Как я пережила панические атаки: чек-лист, который реально работает</li>
-          <li>Секрет, который позволит тратить на готовку полтора часа в неделю</li>
-        </ul>
-      </div>
-
-      <div class="callout-warn">
-        <strong>Важно о медицинских советах.</strong> Всё, что касается здоровья, — тонкая тема. Если пишете о питании, психологии, болезнях — будьте осторожны с категоричными утверждениями. Ваш опыт ценен, но он не универсальный рецепт.
-      </div>
-
-      <div class="divider">Как пишем — примеры</div>
-
-      <div class="compare-grid">
-        <div class="compare-card compare-bad">
-          <div class="compare-header">Слабый вариант</div>
-          <p><strong>«Как правильно питаться»</strong></p>
-          <p>Здоровое питание — это важно. Нужно есть овощи, фрукты и меньше сладкого. Избегайте вредных продуктов. Пейте воду. Рекомендуется 5–6 приёмов пищи. Это поможет вам стать здоровее.</p>
-          <p style="color:#C03030; font-size:12px; font-weight:600; margin-top:8px;">Очевидно, банально, ноль конкретики.</p>
-        </div>
-        <div class="compare-card compare-good">
-          <div class="compare-header">Сильный вариант</div>
-          <p><strong>«3 продукта, которые я выкинула из рациона»</strong></p>
-          <p>Год назад я тратила на еду 18 000 в месяц и не понимала почему. Потом посчитала. Три позиции съедали треть бюджета... Вот что я убрала первым — и не заметила разницы на тарелке.</p>
-          <p style="color:#4A8000; font-size:12px; font-weight:600; margin-top:8px;">Число, личный опыт, конкретный список.</p>
-        </div>
-      </div>
-
-      <div class="formula">
-        <div class="formula-label">Формула полезного поста</div>
-        <div class="formula-steps">
-          <span class="formula-step">Боль / вопрос</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Мой опыт</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Конкретное решение</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Применить прямо сейчас</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ТИП 3: ЛИЧНЫЙ -->
-    <div class="type-panel" id="panel-2">
-      <div class="key-point" style="margin-bottom: 16px;">
-        <div class="key-point-label">Цель</div>
-        <p>Создать эмоциональный контакт с читателем. Показать человека за блогом — со своими сомнениями, провалами и настоящими ценностями.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Чем отличается от других типов</div>
-        <h3>Личный пост — маленькое произведение</h3>
-        <p>Здесь нет инструкций и нет явной продажи. Только история. Но именно такие посты читают медленно, сохраняют и пересылают — потому что в них видят себя.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Структура личного поста</div>
-        <ul class="steps-list">
-          <li>
-            <div>
-              <div class="step-title">Ситуация</div>
-              <div class="step-desc">Конкретный момент, сцена, место. Не «однажды летом», а «июль 2023, я сижу в кафе и открываю статистику канала».</div>
-            </div>
-          </li>
-          <li>
-            <div>
-              <div class="step-title">Проблема / конфликт</div>
-              <div class="step-desc">Что пошло не так, что удивило, испугало, разозлило. Без конфликта нет истории.</div>
-            </div>
-          </li>
-          <li>
-            <div>
-              <div class="step-title">Поворот</div>
-              <div class="step-desc">Что изменилось? Что вы поняли? Это не обязательно хеппи-энд — это момент честности.</div>
-            </div>
-          </li>
-          <li>
-            <div>
-              <div class="step-title">Вывод или мысль для читателя</div>
-              <div class="step-desc">Зачем вы это рассказали? Что читатель может унести с собой? Не мораль, а точка.</div>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Что делает личный пост сильным</div>
-        <ul class="headlines-list" style="margin-bottom:0;">
-          <li>Конкретные детали вместо общих слов — имена, даты, числа, ощущения</li>
-          <li>Честность важнее красоты — написать «я облажалась» убедительнее, чем «я столкнулась с трудностями»</li>
-          <li>Короткие абзацы, ритм меняется — медленные и быстрые фрагменты чередуются</li>
-          <li>Один главный смысл — не надо объяснять всё сразу</li>
-        </ul>
-      </div>
-
-      <div class="divider">Как пишем — примеры</div>
-
-      <div class="compare-grid">
-        <div class="compare-card compare-bad">
-          <div class="compare-header">Слабый вариант</div>
-          <p><strong>«Как я начала вести блог»</strong></p>
-          <p>Всем привет! Сегодня я хочу рассказать, как начала вести блог. Мне всегда нравилось писать, и я решила попробовать. Сначала было сложно, но потом стало получаться. Сейчас у меня уже 10 тысяч подписчиков. Если хотите тоже начать, пишите в комментарии.</p>
-          <p style="color:#C03030; font-size:12px; font-weight:600; margin-top:8px;">Нет сцены, нет конфликта, нет эмоции. Просто факты.</p>
-        </div>
-        <div class="compare-card compare-good">
-          <div class="compare-header">Сильный вариант</div>
-          <p><strong>«Мой блог, мой провал. 5 уроков, которые изменили всё»</strong></p>
-          <p>Я сидела на кухне ночью и удаляла пост — уже десятый за неделю. «Кому это вообще нужно?» — спрашивала я у экрана. Что пошло не так? Я боялась быть неидеальной и писала «как надо», а не как есть. Сравнивала себя с теми, у кого 100 тысяч. Ждала мгновенного результата... Люди почувствовали перемену и начали писать: «Спасибо, что озвучиваете наши мысли». А у вас было такое, когда хотелось всё бросить?</p>
-          <p style="color:#4A8000; font-size:12px; font-weight:600; margin-top:8px;">Конкретная сцена → конфликт → поворот → вопрос.</p>
-        </div>
-      </div>
-
-      <div class="formula">
-        <div class="formula-label">Формула личного поста</div>
-        <div class="formula-steps">
-          <span class="formula-step">Конкретная сцена</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Конфликт</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Поворот</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Честный вывод</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ТИП 4: ПРОДАЮЩИЙ -->
-    <div class="type-panel" id="panel-3">
-      <div class="key-point" style="margin-bottom: 16px;">
-        <div class="key-point-label">Цель</div>
-        <p>Привести читателя к конкретному действию: купить, записаться, перейти по ссылке.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Главное правило продающего текста</div>
-        <h3>Сначала ценность, потом предложение</h3>
-        <p>Продающий пост не начинается с «Купите мой курс». Он начинается с боли или результата. Читатель должен сначала почувствовать, что это про него — и только тогда увидеть предложение.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Структура продающего поста</div>
-        <ul class="steps-list">
-          <li>
-            <div>
-              <div class="step-title">Боль или мечта</div>
-              <div class="step-desc">«Вы хотите X, но каждый раз останавливаетесь на Y». Читатель узнаёт себя — и продолжает читать.</div>
-            </div>
-          </li>
-          <li>
-            <div>
-              <div class="step-title">Ваше решение</div>
-              <div class="step-desc">Что именно вы предлагаете и почему именно это работает. Конкретика, не общие слова.</div>
-            </div>
-          </li>
-          <li>
-            <div>
-              <div class="step-title">Доказательства</div>
-              <div class="step-desc">Результаты, цифры, отзывы, ваш личный опыт. Не просто «это работает», а «вот как».</div>
-            </div>
-          </li>
-          <li>
-            <div>
-              <div class="step-title">Чёткий призыв к действию</div>
-              <div class="step-desc">Одно действие, одна ссылка, один следующий шаг. Не «узнайте больше», а «запишитесь до пятницы».</div>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="callout-warn">
-        <strong>Сколько продающих постов — норма?</strong> Не больше одного из пяти публикаций. Если продавать чаще, аудитория начинает игнорировать всё подряд — и полезное, и личное.
-      </div>
-
-      <div class="divider">Как пишем — примеры</div>
-
-      <div class="compare-grid">
-        <div class="compare-card compare-bad">
-          <div class="compare-header">Слабый вариант</div>
-          <p><strong>«Купите наш курс по английскому языку»</strong></p>
-          <p>Наш курс по английскому языку самый лучший. У нас крутые преподаватели, удобная платформа. Вы научитесь говорить за три месяца. Стоит 10 тысяч рублей. Переходите по ссылке и покупайте.</p>
-          <p style="color:#C03030; font-size:12px; font-weight:600; margin-top:8px;">Нет боли, нет истории, нет доверия. Чистое «впаривание».</p>
-        </div>
-        <div class="compare-card compare-good">
-          <div class="compare-header">Сильный вариант</div>
-          <p><strong>«Как я потратила 50 тысяч на курсы английского и так и не заговорила»</strong></p>
-          <p>Я учила английский 5 лет. Слова знала, грамматику зубрила, но сказать «how are you» без паники не могла. Пока не нашла способ, который сработал с первого занятия. Оказалось, всё это время меня учили по устаревшим методикам. Сейчас я свободно болтаю с коллегами из США. Курс стоит 10 тысяч — но только до завтра, скидка 30%. Нажимайте «Записаться» и через месяц скажете мне спасибо.</p>
-          <p style="color:#4A8000; font-size:12px; font-weight:600; margin-top:8px;">Боль → история → решение → оффер с дедлайном.</p>
-        </div>
-      </div>
-
-      <div class="formula">
-        <div class="formula-label">Формула продающего поста (AIDA)</div>
-        <div class="formula-steps">
-          <span class="formula-step">Attention — зацепка</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Interest — ценность</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Desire — доверие</span>
-          <span class="formula-arrow">→</span>
-          <span class="formula-step">Action — призыв</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- СЕКЦИЯ 3: СЕКРЕТЫ -->
-  <section class="section section-alt" id="secrets">
-    <div class="section-label"><span class="section-num">03</span>Секреты текста</div>
-    <h2 class="section-title"><span class="section-title-hl">Секреты дорогого текста</span></h2>
-    <hr class="section-hr">
-
-    <div class="key-point" style="margin-bottom: 24px;">
-      <div class="key-point-label">Важно</div>
-      <p>Хороший текст читается легко — но это не значит, что его легко писать. Детали ниже работают тихо, но именно они создают ощущение «качественного автора».</p>
-    </div>
-
-    <div class="secrets-grid">
-      <div class="secret-item">
-        <div class="secret-num">01</div>
-        <div>
-          <div class="secret-title">Начало — крючок</div>
-          <div class="secret-desc">Первые две строки — то, что читатель видит в ленте до кнопки «ещё». Здесь должна быть боль, вопрос, неожиданное утверждение или цифра. Банальное начало = пролистали.</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">02</div>
-        <div>
-          <div class="secret-title">Ритм и абзацы</div>
-          <div class="secret-desc">Чередуйте короткие и длинные предложения. Разбивайте текст на абзацы — даже большой пост не читают «монолитом». Один абзац = одна мысль.</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">03</div>
-        <div>
-          <div class="secret-title">Маркированные и нумерованные списки</div>
-          <div class="secret-desc">Структурируют текст, дают визуальный воздух. Особенно в полезных постах — читатель сканирует и сохраняет именно то, что понятно оформлено.</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">04</div>
-        <div>
-          <div class="secret-title">Правильные кавычки и тире</div>
-          <div class="secret-desc">Кавычки-ёлочки «вот так», не "лапки" в обычном тексте. Тире — знак при пробелах: «личный пост — маленькое произведение». Дефис — часть слова: «ярко-розовый».</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">05</div>
-        <div>
-          <div class="secret-title">Буква Ё</div>
-          <div class="secret-desc">Минимум там, где без неё путаница: «все всё поняли» — без точек над «ё» непонятно, кто что понял. Ставьте всегда, где есть разница в смысле.</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">06</div>
-        <div>
-          <div class="secret-title">Эмодзи как стиль</div>
-          <div class="secret-desc">Свой постоянный набор эмодзи — это узнаваемость. Один-два в заголовке работают как визуальный маркер автора. Главное — не менять их каждую неделю.</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">07</div>
-        <div>
-          <div class="secret-title">Пробелы и пунктуация</div>
-          <div class="secret-desc">Пробел ставится после знака препинания, не до него. «слово, следующее» — правильно. «слово ,следующее» — нет. Детально, но именно это делает текст опрятным.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- СЕКЦИЯ 4: СЕРВИСЫ -->
-  <section class="section" id="services">
-    <div class="section-label"><span class="section-num">04</span>Сервисы</div>
-    <h2 class="section-title"><span class="section-title-hl">Сервисы, которые помогают писать лучше</span></h2>
-    <hr class="section-hr">
-
-    <p style="color: var(--ink-2); font-size: 15px; line-height: 1.65; margin-bottom: 24px;">Усталость и нехватка времени бьют по качеству текста. Эти сервисы помогают проверить то, что глаз уже не видит.</p>
-
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-name">Главред</div>
-        <span class="service-tag tag-free">Бесплатно · без регистрации</span>
-        <div class="service-desc">Проверяет чистоту текста: подсвечивает канцеляриты, штампы, лишние местоимения. Ориентируйтесь на балл выше 7,5. Не воспринимайте как истину в последней инстанции — он не понимает смысла, только слова.</div>
-        <a class="service-link" href="https://glvrd.ru" target="_blank">↗ glvrd.ru</a>
-      </div>
-      <div class="service-card">
-        <div class="service-name">Text.ru</div>
-        <span class="service-tag tag-freemium">Частично бесплатно</span>
-        <div class="service-desc">Проверка уникальности — пригодится, если адаптируете чужие данные под себя. Также показывает «воду» и заспамленность. Полный функционал требует регистрации.</div>
-        <a class="service-link" href="https://text.ru" target="_blank">↗ text.ru</a>
-      </div>
-      <div class="service-card">
-        <div class="service-name">Словарь синонимов</div>
-        <span class="service-tag tag-free">Бесплатно</span>
-        <div class="service-desc">Помощник в тех моментах, когда одно слово повторяется три раза подряд. Ищите синоним, который не меняет смысл.</div>
-        <a class="service-link" href="https://synonymonline.ru" target="_blank">↗ synonymonline.ru</a>
-      </div>
-      <div class="service-card">
-        <div class="service-name">Грамота.ру</div>
-        <span class="service-tag tag-free">Бесплатно</span>
-        <div class="service-desc">Правильное написание конкретного слова и правила русского языка. Проверяйте то, в чём сомневаетесь — интуиция иногда подводит.</div>
-        <a class="service-link" href="https://gramota.ru" target="_blank">↗ gramota.ru</a>
-      </div>
-      <div class="service-card">
-        <div class="service-name">Орфограммка</div>
-        <span class="service-tag tag-paid">Платно</span>
-        <div class="service-desc">Находит орфографические, пунктуационные ошибки и опечатки. Подскажет, где нужно длинное тире, где «ё». Рекомендуется, если вы знаете за собой частые ошибки. Сравните с бесплатными альтернативами перед покупкой.</div>
-        <a class="service-link" href="https://orfogrammka.ru" target="_blank">↗ orfogrammka.ru</a>
-      </div>
-    </div>
-
-    <div class="callout-warn">
-      <strong>Как пользоваться сервисами правильно.</strong> Сервисы анализируют слова и фразы отдельно, не понимая смысла целиком. Если правило подсветило фразу, а без неё текст теряет смысл — оставьте. Инструмент помогает, но решение всегда за вами.
-    </div>
-  </section>
-
-  <!-- СЕКЦИЯ 5: ЧЕКЛИСТ -->
-  <section class="section section-alt" id="checklist">
-    <div class="section-label"><span class="section-num">05</span>Чек-лист</div>
-    <h2 class="section-title"><span class="section-title-hl">Чек-лист: проверьте пост перед публикацией</span></h2>
-    <hr class="section-hr">
-
-    <div class="checklist-progress">
-      <div class="progress-bar-wrap">
-        <div class="progress-bar-fill" id="progress-fill"></div>
-      </div>
-      <span class="progress-label" id="progress-label">0 / 12</span>
-    </div>
-
-    <div class="checklist-group">
-      <div class="checklist-group-title">Структура и тип</div>
-      <ul class="checklist-items" id="checklist-items">
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Я понимаю, какой это тип поста — вовлекающий, полезный, личный или продающий</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">В посте одна задача, не несколько одновременно</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Первые две строки цепляют: вопрос, парадокс, боль или неожиданный факт</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Понятно, что читатель должен сделать после прочтения</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="checklist-group">
-      <div class="checklist-group-title">Ритм и читаемость</div>
-      <ul class="checklist-items">
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Текст разбит на абзацы — нет «монолита»</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Есть синтаксическое разнообразие: короткие и длинные предложения чередуются</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Нет канцеляритов и клише: «следует отметить», «важно подчеркнуть», «таким образом»</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Есть хотя бы один конкретный пример, число или шаг</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="checklist-group">
-      <div class="checklist-group-title">Оформление</div>
-      <ul class="checklist-items">
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Кавычки-ёлочки «вот так», не "лапки" без необходимости</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Тире стоит правильно: длинное при пробелах, дефис — в составных словах</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Буква «ё» стоит там, где без неё путаница в смысле</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Пробелы стоят после знаков препинания, не до них</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- СЕКЦИЯ 6: ГЛОССАРИЙ -->
-  <section class="section section-alt" id="glossary">
-    <div class="section-label"><span class="section-num">06</span>Глоссарий</div>
-    <h2 class="section-title"><span class="section-title-hl">Глоссарий урока</span></h2>
-    <hr class="section-hr">
-
-    <div class="glossary">
-      <div class="glossary-item">
-        <div class="glossary-term">Тип поста</div>
-        <div class="glossary-def">Классификация публикации по цели: вовлекающий, полезный, личный или продающий. Каждый тип имеет свою задачу, структуру и метрику успеха. Смешивать типы в одном посте — главная ошибка начинающих авторов.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Вовлечённость</div>
-        <div class="glossary-def">Реакции аудитории на пост: комментарии, лайки, репосты, сохранения. Один из ключевых показателей того, попал ли текст в цель.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Крючок (hook)</div>
-        <div class="glossary-def">Первые одна-две строки поста — то, что читатель видит до кнопки «ещё». Задача крючка: остановить скроллинг и заставить читать дальше. Работает через вопрос, боль, парадокс или неожиданный факт.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Призыв к действию (CTA)</div>
-        <div class="glossary-def">Конкретное предложение читателю сделать следующий шаг: написать комментарий, перейти по ссылке, сохранить пост. В каждом посте должен быть один чёткий CTA — не несколько одновременно.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Мешанина типов</div>
-        <div class="glossary-def">Ошибка, при которой в одном посте одновременно присутствуют элементы разных типов: личная история + полезный совет + продажа. Приводит к размытому тексту без фокуса, который не даёт читателю понять, зачем он это читает.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Уникальность текста</div>
-        <div class="glossary-def">Степень оригинальности текста по сравнению с другими публикациями в интернете. Проверяется сервисами вроде text.ru. Важна при адаптации чужих данных и исследований — даже перефразированный текст нужно проверять.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Канцелярит</div>
-        <div class="glossary-def">Тяжёлый бюрократический язык, который делает текст скучным и формальным: «следует отметить», «осуществление деятельности», «в рамках данного контекста». Проверяется сервисом «Главред».</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ЗАДАНИЕ -->
-  <section class="section section-alt" id="task">
-    <div class="task-dark">
-      <h3>Практическое задание</h3>
-      <p>Выберите два типа постов — личный и полезный, или продающий. Берите тот, который кажется сложнее: именно его и напишите.</p>
-      <ul class="task-steps">
-        <li>
-          <span class="task-step-num">01</span>
-          <span>Напишите пост на черновике, опираясь на формулу из урока</span>
-        </li>
-        <li>
-          <span class="task-step-num">02</span>
-          <span>Проверьте по чек-листу: есть ли структура, начало, ритм и один смысл</span>
-        </li>
-        <li>
-          <span class="task-step-num">03</span>
-          <span>Пройдитесь по секретам дорогого текста: кавычки, тире, абзацы</span>
-        </li>
-        <li>
-          <span class="task-step-num">04</span>
-          <span>Запланируйте публикацию и определите: какой реакции вы ждёте?</span>
-        </li>
-      </ul>
-      <a class="btn-accent" onclick="navTo('checklist')" style="cursor:pointer;">
-        Открыть чек-лист ↑
-      </a>
-    </div>
-  </section>
-
-</div>
-
+body{font: 18px/1.68 var(--font-body);color:var(--ink);overflow-wrap:anywhere}
+.wrap{max-width:880px;margin:auto}
+section,header,footer{padding:clamp(36px,5vw,68px) max(5vw,20px)}
+header,#task{background:var(--ink);color:white}
+header{background:radial-gradient(ellipse at 92% -55%,#47572a,transparent 63%),#171917}
+.label{display:block;font:600 13px/1.6 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+header .label,#task .label{color:var(--accent)}
+h1,h2{font:600 clamp(24px,3.5vw,36px)/1.29 var(--font-display);letter-spacing:-.035em;text-wrap:balance;margin-bottom:24px}
+h1 span{color:var(--accent);white-space:nowrap}
+h3,summary{font:700 21px/1.4 var(--font-body);text-wrap:pretty}
+p{margin:12px 0}p:last-child{margin-bottom:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover{ text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #5078d1;outline-offset:3px}
+nav{padding:12px;border-bottom:1px solid var(--line);background:white}
+nav .wrap{display:flex;flex-wrap:wrap;gap:2px;justify-content:space-between}
+nav a,.btn{padding:9px 8px;display:inline-block;text-decoration:none;font-weight:700;border-radius:var(--radius-sm)}
+nav a{font-size:17px}nav a:hover,.btn,nav a:last-child{color:var(--ink);background:var(--accent)}
+.btn{margin-top:20px;padding:12px 18px}
+.section-alt,footer{background:var(--bg-soft)}
+.section-title-hl{background:linear-gradient(transparent 76%,var(--accent) 76%,var(--accent) 95%,transparent 95%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{padding:20px;background:var(--bg-soft);border-radius:var(--radius-md);margin-top:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+article{background:white;border:1px solid var(--line);border-radius:var(--radius-md);padding:22px}
+article p+p,.row,details,label{border-top:1px solid #daddde;padding-top:16px}
+.row,details{padding:20px 0}
+.num{display:inline-block;margin-right:12px;font:500 15px/2 var(--font-mono);background:var(--accent);color:var(--ink);border-radius:9px;padding:1px 9px;vertical-align:2px}
+summary,label{cursor:pointer}
+label{display:flex;align-items:flex-start;gap:14px;padding:15px 0}
+input[type=checkbox]{flex:none;width:23px;height:23px;accent-color:#456209;margin-top:4px}
+progress{display:block;width:100%;height:12px;accent-color:#597715;margin:12px 0 24px}
+dt{font-weight:700;margin-top:18px}dd{margin-top:4px}
+#task h3{margin-top:24px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}body{font-size:17px}nav .wrap{justify-content:flex-start}nav a{padding:8px}article,.note{padding:17px}h3,summary{font-size:20px}}
+@media print{body{font-size:12pt}header,section,footer{padding:16pt 0}nav,.btn{display:none}article,.row,details,label,.note{break-inside:avoid}*{color:black!important;background:white!important}}
+.next{background:#f0f2f4;border-radius:12px;padding:14px 18px;margin-top:16px}.section-alt .next{background:white}#summary{padding-bottom:42px}
+
+h1 span{white-space:normal}
+section,article,.jump{scroll-margin-top:18px}
+h3{margin-top:22px}article h3,.note h3{margin-top:0}
+nav .wrap{justify-content:center;column-gap:8px}
+nav a{font-size:16px}
+.grid>*{min-width:0}
+.section-alt .note{background:white}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.pick{cursor:pointer;max-width:100%}
+button{border:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.actions>*{margin:0}
+.btn{font-weight:700;line-height:1.4}
+.btn:hover{background:#b8e83d}
+.alt{background:white;box-shadow:inset 0 0 0 1px #aab1ac}
+label:not(.check){display:block;padding:0;border:0;font-weight:700;margin:14px 0 6px}
+input:not([type=checkbox]),textarea,select{background:white;width:100%;border:1px solid #808680;padding:11px 13px;border-radius:10px;min-width:0;display:block;color:var(--ink);line-height:1.45}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#636965;opacity:1}
+/* Списки и словари модуля 1 */
+main dl{margin:20px 0;display:block}
+main dl dt{position:relative;padding:18px 0 0 27px;margin:0;font-weight:800;line-height:1.35;break-after:avoid;overflow-wrap:anywhere}
+main dl dt::before,main ul>li::before{content:"";position:absolute;left:2px;top:calc(18px + .675em - 6px);width:12px;height:12px;border-radius:50%;background:#d4f659;border:2px solid #252b20;box-sizing:border-box}
+main dl dd{margin:5px 0 0;padding:0 0 18px 27px;line-height:1.55}
+main dl dd+dt{border-top:1px solid #cbd0c8}
+main dl dt:first-child{padding-top:0}
+main dl dt:first-child::before{top:calc(.675em - 6px)}
+main dl dd:last-child{padding-bottom:0}
+main ul,main #answer ul{list-style:none;padding-left:0}
+main ul>li{position:relative;padding-left:27px;margin:12px 0;line-height:1.5}
+main ul>li::before{top:calc(.75em - 6px)}
+@media print{main dl dt::before,main ul>li::before{print-color-adjust:exact}}
+h1{font-size:clamp(25px,4vw,46px)}
+h1 span{display:block}h3{margin-bottom:10px}
+#hints{white-space:pre-line}.intro{max-width:740px}.small,footer{font-size:16px}
+.example{max-width:710px;margin:26px auto;background:white;border-radius:20px;padding:clamp(18px,4vw,36px);border:1px solid var(--line)}
+.author{display:flex;align-items:center;gap:14px;font-weight:800;margin-bottom:22px}
+.author svg{width:55px;flex:none;border-radius:50%}
+.example .author b{display:block;font:500 13px var(--font-mono);color:#576150;margin-top:4px}
+dialog{margin:auto;padding:24px;width:min(90%,600px);border:0;border-radius:16px}dialog::backdrop{background:#0007}
+#post{min-height:390px;line-height:1.6}
+
+[hidden]{display:none!important}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0}
+.tabs button{background:white;border:1px solid #b9bdb6;padding:13px 10px;font-size:16px;line-height:1.35;border-radius:13px;text-align:left;font-weight:800;color:var(--ink)}
+.tabs button span{display:block;font:500 14px/1.5 var(--font-mono);margin-bottom:5px}
+.tabs button[aria-pressed=true]{background:var(--accent);border-color:#83a032}
+.tabs button:hover{border-color:#56720e}
+h4{font-size:19px;margin:22px 0 8px}
+.step{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:2px;margin:14px 0}
+.step p{margin:2px 0}
+.formula{background:#20241d;color:white;border-radius:16px;padding:20px 22px;margin:24px 0;line-height:1.55}
+.formula b{color:var(--accent)}.formula i{font-style:normal;color:var(--accent);padding:0 5px}
+.prose{max-width:750px}.good{border:2px solid #a5c451}.good .label{color:#456209}
+article p+p{border:0;padding:0}.example h3{margin-top:0}
+article .label,.example .label{font-size:12px;margin-bottom:12px}
+aside strong,.example strong{font-weight:800}
+main ol{padding-left:24px}main ol li{margin:12px 0}main ol li::marker{font-weight:800;color:#4e6714}
+.further{border-left:4px solid #b8e83d;padding-left:18px;margin:26px 0 0}
+.hint{font-size:16px;color:#46503d}
+#task .check{border-color:#606459}
+#task a{color:var(--accent)}#task .btn{color:var(--ink)}
+#task h3{color:var(--accent)}
+#builder .grid{align-items:start}
+#builder .note{background:#edf6d9}
+#builder .label,#checklist .label{margin-bottom:12px}
+#builder textarea{min-height:100px}
+#builder #post{min-height:420px}
+#builder .grid label{margin-top:0}
+#fields .q{margin-bottom:19px}
+#fields textarea{margin-top:6px}
+#fields .num{margin-right:9px}
+#source{max-width:100%}
+#topic{min-height:70px!important}
+#checklist .check{gap:14px}
+#checklist progress{height:13px;margin:10px 0 16px}
+#checklist .note{background:#eff8da}
+#checklist .note label{border-color:#c6d5ac}
+#checklist .note h3{margin:0 0 12px}
+.notes{background:#edf6d9;border-radius:14px;padding:18px 20px;margin-top:20px}
+.notes a,.note a{font-weight:700}
+.service h3{margin-top:0}
+.edit{padding:18px 0;border-top:1px solid #daddde}
+.edit h3{margin:0}
+.edit .grid{margin-top:12px}
+.edit article{padding:16px 18px}
+.edit .label{margin:0 0 6px}
+#secrets p:last-child{margin-bottom:0}
+blockquote{white-space:pre-line;margin:10px 0}
+footer button{color:#20241d}
+@media(max-width:720px){.tabs{grid-template-columns:1fr 1fr}.tabs button{font-size:clamp(14px,4vw,16px);padding:10px 8px}.grid{grid-template-columns:1fr}#builder #post{min-height:280px}.actions .btn{width:100%}.formula{padding:16px}#fields .q{margin-bottom:15px}.actions{margin:16px 0}.example{padding:17px}#task .check{font-size:16px}}
+@media print{.panel[hidden],.sample[hidden]{display:block!important}.tabs,.actions,button{display:none}.panel,.sample{break-before:page}}
+
+nav{padding:12px 24px}
+nav .wrap{max-width:1080px;display:block}
+#sections{display:flex;gap:4px;justify-content:space-between;align-items:center;flex-wrap:nowrap}
+#sections a{white-space:nowrap;flex-shrink:0}
+.navToggle{display:none}
+@media(max-width:1030px){
+nav{padding:10px max(5vw,20px)}
+nav .wrap{max-width:880px}
+.navToggle{display:flex;align-items:center;justify-content:space-between;font-weight:800;width:100%;background:white;padding:5px 0;min-height:46px;line-height:1.4}
+.navToggle span:last-child{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:24px;line-height:1;padding-bottom:6px;background:var(--accent)}
+.navToggle[aria-expanded=true] span:last-child{transform:rotate(180deg)}
+#sections{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;border-top:1px solid var(--line);padding:10px 0 3px;margin-top:7px}
+#sections a{white-space:normal}
+.navToggle[aria-expanded=false]+#sections{display:none}
+}
+@media(max-width:340px){#sections{grid-template-columns:1fr}}
+</style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<g id="anna">
+<path fill="#352324" d="M18 81Q1 72 15 38Q-2 13 19 5Q34-2 42 13Q85 3 85 51Q84 63 94 77Q71 98 18 81"/>
+<path fill="#69403a" d="M12 27Q7 9 25 10Q14 14 12 27M26 36Q24 16 55 14Q34 21 26 36"/>
+<path fill="#f6ac85" d="M38 56L37 75L15 86L9 116H97L90 85L63 75L62 56"/>
+<path fill="#ce725f" d="M38 62L62 57L62 70Q56 77 38 73"/>
+<path fill="#563b99" d="M-5 116Q-1 83 25 78L36 74Q49 93 64 75L78 79Q98 83 104 116Z"/>
+<path fill="#8662ce" d="M-4 114Q-4 88 23 80L33 114M101 114Q99 88 79 80L68 114"/>
+<g transform="rotate(-6 50 46)">
+<ellipse cx="25" cy="49" rx="6" ry="8" fill="#ec906f"/><ellipse cx="75" cy="49" rx="6" ry="8" fill="#ec906f"/>
+<path fill="#ffbe94" d="M25 36Q25 16 51 17Q76 19 75 42L73 54Q68 72 51 74Q32 72 27 54Z"/>
+<path fill="#352324" d="M23 46Q13 12 51 12Q85 10 78 46Q65 42 59 26Q48 41 23 46"/>
+<path fill="none" stroke="#432923" stroke-width="2.2" stroke-linecap="round" d="M33 44Q37 41 43 43M56 42Q62 39 67 43"/>
+<g fill="#362224"><ellipse cx="39" cy="49" rx="2" ry="2.8"/><ellipse cx="61" cy="48" rx="2" ry="2.8"/></g>
+<path stroke="#d47c61" stroke-width="1.5" fill="none" stroke-linecap="round" d="M49 48L47 55L51 56"/>
+<g fill="#f28b73" opacity=".68"><ellipse cx="35" cy="55" rx="5" ry="3"/><ellipse cx="65" cy="54" rx="5" ry="3"/></g>
+<path fill="#b8453e" d="M41 60Q49 62 59 59Q51 71 41 60"/><path stroke="white" stroke-width="1.7" fill="none" d="M44 61Q50 63 56 60"/>
+<g fill="#ffe180"><circle cx="24" cy="55" r="2"/><circle cx="76" cy="55" r="2"/></g></g></g>
+<g id="room"><path fill="#f2c580" d="M0 0h100v100H0z"/><path fill="#7cabc3" d="M8 0h29v54H8zM41 0h31v54H41z"/><path fill="#ae7051" d="M0 74h100v26H0z"/><path stroke="#226949" stroke-width="6" fill="none" d="M90 74L80 22M86 56L69 40M86 48L99 24M80 66L61 53"/><path fill="#f1ead7" d="M69 60h29L94 79H73z"/><path fill="#ed7043" d="M0 60h30v16H0z"/></g>
+<symbol id="far" viewBox="0 0 100 100"><use href="#room"/><use href="#anna" transform="translate(30 30) scale(.42)"/><path fill="#efcc99" d="M0 77H100V100H0z"/></symbol>
+<symbol id="busy" viewBox="0 0 100 100"><use href="#room"/><path stroke="#e95838" stroke-width="6" d="M0 8L100 94M0 90L80 0"/><use href="#anna" transform="translate(14 15) scale(.72)"/></symbol>
+<symbol id="full" viewBox="0 0 100 100"><rect width="100" height="100" fill="#bedbd4"/><path fill="#93b6a5" d="M0 80h100v20H0z"/><path stroke="#ffc39c" stroke-width="5" stroke-linecap="round" d="M42 35L32 53M58 35L67 53"/><path fill="#342d43" d="M41 47L59 47L65 87H58L50 60L43 87H36Z"/><path fill="white" d="M34 84H43V90H31ZM58 84H65L70 90H58Z"/><path fill="#563b99" d="M41 32H59V50H41Z"/><use href="#anna" transform="translate(37 7) scale(.26)"/></symbol>
+<symbol id="closeup" viewBox="0 0 100 100"><rect width="100" height="100" fill="#c1e4da"/><use href="#anna"/></symbol>
+<symbol id="accent" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffdb55"/><use href="#anna" transform="translate(4 4) scale(.92)"/></symbol>
+</defs></svg>
+<header id="top"><div class="wrap"><div class="label">FitStars · Блогер с нуля · Модуль 2 · Урок 2</div>
+<h1>Как писать посты<span>Типы и формулы</span></h1>
+<p class="intro">Пост-знакомство готов. О чём писать дальше? Возьмите одну тему из прошлого урока и решите, какого отклика Вы ждёте от читателя. От этого будет зависеть, как Вы построите текст.</p><p><b>Олеся Кнутова</b></p></div></header>
+<nav aria-label="Содержание"><div class="wrap"><button class="navToggle" type="button" aria-expanded="false" aria-controls="sections"><span>Содержание урока</span><span aria-hidden="true">⌄</span></button><div id="sections"><a href="#intro">Цель</a><a href="#types">4 типа</a><a href="#samples">Примеры</a><a href="#secrets">Редактура</a><a href="#services">Сервисы</a><a href="#builder">Конструктор</a><a href="#checklist">Чек-лист</a><a href="#faq">Вопросы</a><a href="#glossary">Словарь</a><a href="#task">Задание</a></div></div></nav>
+<main><section id="intro"><div class="wrap"><div class="label">01 / Цель поста</div>
+<h2><span class="section-title-hl">Что должно произойти после чтения?</span></h2>
+<p>Бывает, что текст написан красиво, а читатель дошёл до конца и так и не понял, зачем ему всё это рассказали. Олеся предлагает ещё до первой строки спросить себя <strong>«Что я хочу, чтобы человек почувствовал, понял или сделал?»</strong></p>
+<p>Когда автор одновременно просит совета, даёт инструкцию, предлагает купить курс и приглашает в обсуждение, читателю трудно выбрать, на что откликнуться. Сам автор тоже не знает, по чему оценить результат.</p>
+<div class="formula"><b>Один тип поста</b> <i>→</i> одна главная задача <i>→</i> подходящая структура <i>→</i> понятный отклик</div>
+<p>В одном тексте можно рассказать личную историю и дать совет. Важно, к чему Вы ведёте читателя. Если он захочет попробовать предложенный способ, перед Вами полезный пост. Если захочет рассказать, как было у него, акцент смещается к вовлечению.</p>
+<aside class="note"><strong>Как выбрать тип?</strong> Закончите фразу «Когда человек дочитает мой пост, мне хотелось бы, чтобы он…». Чередуйте задачи от публикации к публикации. Сегодня можно спросить о трудности, а в следующий раз показать, как Вы сами с ней справились.</aside></div></section>
+<section id="types" class="section-alt"><div class="wrap"><div class="label">02 / Разбор урока</div><h2>Четыре типа постов</h2>
+<dl><dt>Вовлекающий</dt><dd>Начать разговор. Что читателю захочется обсудить?</dd><dt>Полезный</dt><dd>Помочь решить задачу. Что человек сможет сделать после чтения?</dd><dt>Личный</dt><dd>Познакомить с автором. Что читатель поймёт обо мне?</dd><dt>Продающий</dt><dd>Предложить следующий шаг. Кому и чем поможет моё предложение?</dd></dl>
+<p>Выберите тип, чтобы прочитать объяснение и разобрать формулу. В каждой паре примеров сначала идут фрагменты исходного конспекта. Продолжение мы написали для практики.</p>
+<div class="tabs" role="group" aria-label="Тип поста для разбора"><button type="button" aria-controls="panel-0" data-type="0" aria-pressed="true"><span>01</span>Вовлекающий</button><button type="button" aria-controls="panel-1" data-type="1" aria-pressed="false"><span>02</span>Полезный</button><button type="button" aria-controls="panel-2" data-type="2" aria-pressed="false"><span>03</span>Личный</button><button type="button" aria-controls="panel-3" data-type="3" aria-pressed="false"><span>04</span>Продающий</button></div><div class="panel" id="panel-0"><h3>Вовлекающий пост. Начать разговор</h3><p>Олеся предлагает начать с того, что вызовет отклик. Человек узнаёт себя в чужой истории, удивляется повороту или хочет возразить. Так у него появляется собственный ответ. Для начала разговора подойдёт и маленькая бытовая подробность.</p><p>Чтобы вызвать узнавание, вспомните момент, когда Вы подумали «Опять со мной это случилось!». Опишите его так, чтобы читатель мог мысленно оказаться рядом. В конце спросите об одном конкретном эпизоде из его жизни.</p>
+<div class="formula"><b>Формула</b><br>Зацепка <i>→</i> Узнавание <i>→</i> Поворот <i>→</i> Вопрос</div>
+<div class="step"><span class="num">01</span><div><b>Зацепка</b><p>Назовите конкретную трудность или задайте вопрос.</p></div></div><div class="step"><span class="num">02</span><div><b>Узнавание</b><p>Опишите привычную сцену и свои ощущения.</p></div></div><div class="step"><span class="num">03</span><div><b>Поворот</b><p>Покажите, что пошло иначе, чем Вы ожидали.</p></div></div><div class="step"><span class="num">04</span><div><b>Вопрос</b><p>Дайте читателю повод рассказать свою историю.</p></div></div>
+
+<details><summary>Примеры заголовков из конспекта</summary><ul><li>А вы тоже это делаете? Почему это опасно?</li><li>Вы не поверите, но это случилось, когда я похудела</li><li>Я стала мыть волосы раз в неделю, и вот что произошло</li></ul><p>Проверьте, раскрывает ли текст интригу. Если первая фраза обещает неожиданность, покажите, что именно произошло.</p></details>
+<h3>Сравните два варианта</h3>
+<div class="grid"><article><div class="label">Слабый вариант</div><p><strong>«Я начала заниматься спортом»</strong></p>
+          <p>Всем привет! Сегодня я расскажу, как начала заниматься спортом. Купила абонемент в зал, хожу туда уже месяц. Поначалу было тяжело, но я втянулась. Теперь чувствую себя лучше. Рекомендую. А как ваши дела со спортом?</p><p class="hint">Автор перечисляет события. Вопрос «А как ваши дела со спортом?» настолько широкий, что трудно решить, о чём рассказать.</p></article><article class="good"><div class="label">Сильный вариант · Начало</div><p><strong>«Я перестала скрывать это и наконец похудела»</strong></p>
+          <p>Раньше я ненавидела фотографироваться. «Только если смайликом закрыть лицо». А потом перестала себе врать. Правда: ела на ночь, гуглила диеты и ничего не делала...</p></article></div>
+<div class="example"><div class="label">Учебное продолжение сильного варианта</div><p>Однажды подруга прислала мне фото с её дня рождения. За столом все смеются, а на моём месте огромный жёлтый кружок. Я сама попросила её так сделать. И вдруг мне стало обидно, что на снимке меня как будто вообще не было.</p>
+<p>Я написала ей то, что прежде никому не говорила. «Мне тяжело смотреть на свои фотографии. Но я очень хочу остаться на этой. Пришли, пожалуйста, оригинал».</p>
+<p>За следующие месяцы я немного похудела. А любимым так и остался тот снимок, сделанный ещё до перемен. Теперь, когда на него смотрю, я вспоминаю, над чем мы тогда смеялись.</p>
+<p>А у Вас есть фотография, которую Вы сначала хотели удалить, а теперь бережёте? Что на ней?</p><div class="further"><strong>Как устроен этот текст</strong><p>В начале героиня просит спрятать лицо. Поворот происходит, когда она сама просит прислать оригинал. Вопрос в конце возвращает к фотографии и приглашает поделиться воспоминанием. Для обсуждения не нужно рассказывать о своём весе.</p></div></div>
+
+<div class="actions"><button class="btn alt" data-next="1">Дальше · Полезный пост ↑</button><a class="btn" href="#samples">Сравнить на одной теме ↓</a></div></div><div class="panel" id="panel-1" hidden><h3>Полезный пост. Помочь решить задачу</h3><p>Польза становится заметной, когда у читателя появляется понятный следующий шаг. Общий совет «планируйте заранее» оставляет вопрос «А как?». Объясните, что именно Вы попробовали, что мешало и какое действие помогло.</p><p>Проверьте каждое обещание в заголовке. Если Вы обещали три способа, читатель должен найти в тексте все три и понять, как их повторить. Личный опыт показывает, как Вы пришли к решению. Для утверждений о здоровье нужны надёжные источники. Не переносите свой опыт на всех.</p>
+<div class="formula"><b>Формула</b><br>Вопрос <i>→</i> Мой опыт <i>→</i> Решение <i>→</i> Первый шаг</div>
+<div class="step"><span class="num">01</span><div><b>Вопрос</b><p>Обозначьте понятную читателю проблему.</p></div></div><div class="step"><span class="num">02</span><div><b>Мой опыт</b><p>Расскажите о попытке и о том, что мешало.</p></div></div><div class="step"><span class="num">03</span><div><b>Решение</b><p>Дайте действия в том порядке, в котором их можно повторить.</p></div></div><div class="step"><span class="num">04</span><div><b>Первый шаг</b><p>Предложите простой способ применить совет.</p></div></div>
+
+<details><summary>Примеры заголовков из конспекта</summary><ul><li>Траты, которые совершают все ЗОЖники — и я тоже</li><li>Как я пережила панические атаки: чек-лист, который реально работает</li><li>Секрет, который позволит тратить на готовку полтора часа в неделю</li></ul><p>Разбираем приём в заголовке. В тексте о здоровье обозначьте рамки личного опыта. Формулировка «Что помогло мне» точнее обещания, что способ сработает у всех.</p></details>
+<h3>Сравните два варианта</h3>
+<div class="grid"><article><div class="label">Слабый вариант</div><p><strong>«Как правильно питаться»</strong></p>
+          <p>Здоровое питание — это важно. Нужно есть овощи, фрукты и меньше сладкого. Избегайте вредных продуктов. Пейте воду. Рекомендуется 5–6 приёмов пищи. Это поможет вам стать здоровее.</p><p class="hint">Заголовок слишком широкий. Общие советы и одинаковый для всех режим питания не объясняют, как решить конкретную задачу.</p></article><article class="good"><div class="label">Сильный вариант · Начало</div><p><strong>«3 продукта, которые я выкинула из рациона»</strong></p>
+          <p>Год назад я тратила на еду 18 000 в месяц и не понимала почему. Потом посчитала. Три позиции съедали треть бюджета... Вот что я убрала первым — и не заметила разницы на тарелке.</p></article></div>
+<div class="example"><div class="label">Учебное продолжение сильного варианта</div><p>Я разложила чеки на кухонном столе. Вот какие покупки за месяц потянули на 6 000 рублей.</p>
+<ol><li><b>Готовые фруктовые нарезки — 2 400 рублей.</b> Первым делом перестала брать их по дороге на работу. Яблоки и груши у меня и так лежали дома.</li><li><b>Салаты в порционных коробках — 2 100 рублей.</b> Попробовала откладывать часть вечернего салата на завтра.</li><li><b>Бутылочки холодного чая — 1 500 рублей.</b> Стала заваривать его вечером и утром брать с собой.</li></ol>
+<p>Все 6 000 рублей в кошельке, конечно, не остались. Фрукты, овощи и чай тоже стоят денег. Чтобы увидеть реальную разницу, в следующем месяце я сравнила расходы вместе с заменами.</p>
+<p>Откройте историю покупок за неделю. Найдите одну вещь, которую регулярно покупаете по пути, хотя она уже есть дома. С неё проще всего начать.</p><div class="further"><strong>Как устроен этот текст</strong><p>Заголовок обещает три позиции, и читатель видит все три. Обратите внимание на точность — сумма покупок и экономия различаются. Для такого текста можно уточнить заголовок «Три покупки, на которые у меня уходила треть бюджета на еду».</p></div></div>
+
+<div class="actions"><button class="btn alt" data-next="2">Дальше · Личный пост ↑</button><a class="btn" href="#samples">Сравнить на одной теме ↓</a></div></div><div class="panel" id="panel-2" hidden><h3>Личный пост. Познакомить с автором</h3><p>Олеся сравнивает личный пост с маленьким произведением. Через конкретное событие читатель видит человека за блогом. Вспомните, что Вы почувствовали, в чём сомневались и почему именно этот момент запомнился.</p><p>Сцену оживляют детали — место, время, случайная фраза. Чередуйте короткие и длинные предложения. История может закончиться открытием, которое далось Вам непросто. Счастливый финал и совет читателю здесь необязательны.</p>
+<div class="formula"><b>Формула</b><br>Сцена <i>→</i> Конфликт <i>→</i> Поворот <i>→</i> Честный вывод</div>
+<div class="step"><span class="num">01</span><div><b>Сцена</b><p>Поместите читателя в конкретный момент.</p></div></div><div class="step"><span class="num">02</span><div><b>Конфликт</b><p>Покажите разницу между ожиданием и тем, что случилось.</p></div></div><div class="step"><span class="num">03</span><div><b>Поворот</b><p>Найдите момент, когда изменилось Ваше отношение.</p></div></div><div class="step"><span class="num">04</span><div><b>Честный вывод</b><p>Закончите одной важной для Вас мыслью.</p></div></div>
+
+
+<h3>Сравните два варианта</h3>
+<div class="grid"><article><div class="label">Слабый вариант</div><p><strong>«Как я начала вести блог»</strong></p>
+          <p>Всем привет! Сегодня я хочу рассказать, как начала вести блог. Мне всегда нравилось писать, и я решила попробовать. Сначала было сложно, но потом стало получаться. Сейчас у меня уже 10 тысяч подписчиков. Если хотите тоже начать, пишите в комментарии.</p><p class="hint">Фраза «сначала было сложно» скрывает самую интересную часть истории. Читатель так и не узнаёт, в чём была трудность.</p></article><article class="good"><div class="label">Сильный вариант · Начало</div><p><strong>«Мой блог, мой провал. 5 уроков, которые изменили всё»</strong></p>
+          <p>Я сидела на кухне ночью и удаляла пост — уже десятый за неделю. «Кому это вообще нужно?» — спрашивала я у экрана. Что пошло не так? Я боялась быть неидеальной и писала «как надо», а не как есть. Сравнивала себя с теми, у кого 100 тысяч. Ждала мгновенного результата...</p></article></div>
+<div class="example"><div class="label">Учебное продолжение сильного варианта</div><p>В ту ночь я всё-таки вернула текст из корзины. Потом завела заметку «Что я делаю, когда хочется всё удалить». За месяц в ней набралось пять пунктов.</p>
+<ol><li><b>Начинаю с места, где всё случилось.</b> В ту ночь это была моя кухня.</li><li><b>Пишу одному человеку.</b> Представляю подругу, которая вчера призналась, что тоже боится публиковаться.</li><li><b>Оставляю в тексте свои слова.</b> Вместо «столкнулась с трудностями» пишу «мне было стыдно нажать кнопку».</li><li><b>Не заглядываю в статистику за ужином.</b> Иначе настроение всей семьи зависит от трёх лайков.</li><li><b>Даю посту переночевать.</b> Утром обычно хочется поправить пару слов. Удалять уже жалко.</li></ol>
+<p>Неделю спустя под той самой записью появился комментарий «Я думала, я одна так делаю». Впервые мне хотелось запомнить слова одного читателя больше, чем число просмотров.</p><p>А у Вас было такое, когда хотелось всё бросить? Что помогло остаться?</p><div class="further"><strong>Как устроен этот текст</strong><p>У истории есть место, конфликт и перемена. Пять пунктов показывают, как изменилось поведение автора. Главный вывод прозвучал в сцене с комментарием.</p></div></div>
+
+<div class="actions"><button class="btn alt" data-next="3">Дальше · Продающий пост ↑</button><a class="btn" href="#samples">Сравнить на одной теме ↓</a></div></div><div class="panel" id="panel-3" hidden><h3>Продающий пост. Предложить следующий шаг</h3><p>Сначала покажите, почему человеку может быть нужно Ваше предложение. Когда читатель узнаёт свою задачу, ему проще понять смысл продукта. Дальше объясните, что он получит, чем это подтверждается и как сделать следующий шаг.</p><p>В конспекте для этого используется формула AIDA. Доверие укрепляют проверяемые детали — образец работы, понятные условия, реальные результаты или отзыв, которым разрешили поделиться. В финале оставьте одно действие.</p>
+<div class="formula"><b>AIDA</b><br>Внимание <i>→</i> Интерес <i>→</i> Желание <i>→</i> Действие</div>
+<div class="step"><span class="num">01</span><div><b>Attention · Внимание</b><p>Начните с задачи или желания читателя.</p></div></div><div class="step"><span class="num">02</span><div><b>Interest · Интерес</b><p>Покажите, как именно работает предложение.</p></div></div><div class="step"><span class="num">03</span><div><b>Desire · Желание</b><p>Помогите представить результат. Подкрепите его примером.</p></div></div><div class="step"><span class="num">04</span><div><b>Action · Действие</b><p>Объясните, как купить, записаться или запросить подробности.</p></div></div>
+<p>В уроке есть ориентир — одна продающая публикация на пять постов. Учитывайте, как часто у Вас появляется действительно полезное предложение и зачем люди читают Ваш блог.</p>
+
+<h3>Сравните два варианта</h3>
+<div class="grid"><article><div class="label">Слабый вариант</div><p><strong>«Купите наш курс по английскому языку»</strong></p>
+          <p>Наш курс по английскому языку самый лучший. У нас крутые преподаватели, удобная платформа. Вы научитесь говорить за три месяца. Стоит 10 тысяч рублей. Переходите по ссылке и покупайте.</p><p class="hint">Слова «самый лучший» трудно проверить. Чтобы понять ценность курса, читателю важно узнать, как проходят занятия и чему на них можно научиться.</p></article><article class="good"><div class="label">Сильный вариант · Начало</div><p><strong>«Как я потратила 50 тысяч на курсы английского и так и не заговорила»</strong></p>
+          <p>Я учила английский 5 лет. Слова знала, грамматику зубрила, но сказать «how are you» без паники не могла.</p></article></div>
+<div class="example"><div class="label">Учебное продолжение сильного варианта</div><p>На новом занятии преподаватель попросила меня перенести встречу с коллегой. Я выпалила заготовленную фразу и замолчала. «А в среду в три?» — переспросила она по-английски. Вот к этому я была совершенно не готова.</p>
+<p>Мы разобрали, как переспросить, выиграть несколько секунд и предложить своё время. Потом повторили разговор. На этот раз у коллеги оказалась занята вся среда. Пришлось договариваться о четверге.</p>
+<p>Теперь я веду разговорный клуб для тех, кто знает правила и теряется, когда собеседник отвечает неожиданно. На каждой встрече мы берём одну рабочую ситуацию, разыгрываем её в парах, разбираем сложные места и пробуем ещё раз с новым условием.</p>
+<p>На пробной встрече будем переносить созвон. Занятие проходит онлайн, длится 45 минут и стоит 500 рублей. Чтобы записаться, напишите мне слово «Созвон».</p><div class="further"><strong>Как устроен этот текст</strong><p>Сначала читатель узнаёт свой страх. Диалог даёт почувствовать, как устроено занятие. В конце есть формат, цена и один способ записи. В исходном варианте была скидка «только до завтра». Здесь показано, как объяснить ценность через сам процесс.</p></div></div>
+<aside class="notes"><h3>Перед размещением</h3><p>В примере условия клуба и цена вымышлены. Если Ваша публикация относится к рекламе, проверьте, разрешено ли размещать её на выбранной площадке и какие требования к маркировке применимы. Подробнее об этом поговорим в модуле 5 «Монетизация блога по правилам и финал курса».</p><p class="small">Закон «О рекламе» · <a href="https://www.consultant.ru/document/cons_doc_LAW_58968/f67f81c57fdcdacc2643d19d59369f7e185e1156/" target="_blank" rel="noopener noreferrer">ограничения</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_58968/2c4537e4796f6ff8b2736ed1b0d4fef08e14458e/" target="_blank" rel="noopener noreferrer">интернет-реклама</a></p></aside>
+<div class="actions"><a class="btn" href="#samples">Сравнить на одной теме ↓</a></div></div></div></section>
+<section id="samples"><div class="wrap"><div class="label">03 / Дополнительные примеры</div><h2><span class="section-title-hl">Одна тема — четыре разных поста</span></h2>
+<p>Помните Анну из первого модуля? Она ищет 15 минут на домашние тренировки. Переключайте типы и сравнивайте первую и последнюю фразы. <strong>Что меняется, когда у автора другая цель?</strong></p>
+<div class="tabs" role="group" aria-label="Учебные посты на одну тему"><button type="button" aria-controls="sample-0" data-type="0" aria-pressed="true"><span>01</span>Вовлекающий</button><button type="button" aria-controls="sample-1" data-type="1" aria-pressed="false"><span>02</span>Полезный</button><button type="button" aria-controls="sample-2" data-type="2" aria-pressed="false"><span>03</span>Личный</button><button type="button" aria-controls="sample-3" data-type="3" aria-pressed="false"><span>04</span>Продающий</button></div><div class="sample" id="sample-0">
+
+<div class="example"><div class="author"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#accent"/></svg><div>Анна | Домашние тренировки<b>Вовлекающий пост</b></div></div><h3>У Вас тоже коврик для тренировок занят с самого утра?</h3><p>Стоит мне расстелить коврик, как на нём появляется железная дорога. Вчера сын даже принёс табличку «Станция Спортивная».</p><p>Обычно я жду, пока поезд уедет. К этому моменту нужно собираться на работу.</p><p>А вчера я попросила машиниста объявить остановку на 15 минут. Сын поставил таймер и всё это время следил, чтобы поезд не отправился раньше.</p><p>А как Вы договариваетесь с домашними, когда хотите побыть в одиночестве хотя бы четверть часа?</p></div>
+<aside class="note"><b>Начать разговор</b><p>Коврик и поезд помогают узнать знакомую ситуацию. В середине ребёнок из помехи превращается в помощника. Для ответа достаточно вспомнить один семейный уговор.</p></aside></div><div class="sample" id="sample-1" hidden>
+
+<div class="example"><div class="author"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#accent"/></svg><div>Анна | Домашние тренировки<b>Полезный пост</b></div></div><h3>Как я освободила 15 минут на тренировку перед работой</h3><p>До выхода из дома остаётся двадцать минут. Хватит ли их на занятие?</p><p>Я думала, что нет. Однажды включила таймер и увидела, что первые десять минут уходят на поиски формы и выбор видео.</p><p>Теперь я делаю три вещи с вечера.<br>1. Кладу форму рядом с ковриком.<br>2. Сохраняю одно видео на 15 минут.<br>3. Ставлю напоминание за 20 минут до выхода.</p><p>Если утром Вам тоже трудно начать, выберите сегодня вечером одно короткое видео. Завтра посмотрите, сколько времени удалось сэкономить.</p></div>
+<aside class="note"><b>Помочь решить задачу</b><p>Вопрос задаёт ситуацию, таймер помогает найти причину, три действия можно повторить. В конце предложено начать с самого простого шага.</p></aside></div><div class="sample" id="sample-2" hidden>
+
+<div class="example"><div class="author"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#accent"/></svg><div>Анна | Домашние тренировки<b>Личный пост</b></div></div><h3>Вчера я впервые оставила коврик посреди комнаты</h3><p>Вечером я собирала игрушки и по привычке потянулась свернуть коврик. На нём ещё стояла моя кружка.</p><p>Утром я успела позаниматься всего шесть минут из запланированных пятнадцати. Мне было досадно. Я опять мысленно записала этот день в пропущенные.</p><p>Тут дочка спросила, будем ли мы завтра снова заниматься вместе. Оказывается, для неё эти шесть минут были настоящей тренировкой.</p><p>Я так привыкла считать только то, что сделала до конца, что чуть не пропустила собственное возвращение к спорту. Коврик я оставила до утра.</p></div>
+<aside class="note"><b>Познакомить с автором</b><p>Сначала мы видим комнату. Затем узнаём, почему Анна расстроена. Один вопрос дочки меняет взгляд на случившееся. В последней фразе мы возвращаемся к коврику и понимаем заголовок.</p></aside></div><div class="sample" id="sample-3" hidden>
+<p class="note"><strong>Условная ситуация.</strong> Представим, что Анна решила предложить читателям свой планер. Это учебный пример с вымышленной ценой.</p>
+<div class="example"><div class="author"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#accent"/></svg><div>Анна | Домашние тренировки<b>Продающий пост</b></div></div><h3>Есть 15 минут для себя, а Вы всё ещё выбираете тренировку?</h3><p>Бывало, я открывала папку с сохранёнными видео и через четверть часа всё ещё листала её.</p><p>Я сделала печатный планер «Мои 15 минут». На одном листе помещается неделя. Для каждого дня есть три поля — время, выбранное занятие и запасной вариант.</p><p>Вот моя запись на среду. В 8 утра — видео на 15 минут. Если утро занято — короткая прогулка в обед. Теперь мне достаточно взглянуть на лист, чтобы вспомнить свой план.</p><p>Планер в PDF стоит 150 рублей. Чтобы получить его, напишите мне в личные сообщения слово «Планер».</p></div>
+<aside class="note"><b>Предложить следующий шаг</b><p>В начале читатель узнаёт затруднение. Затем видит устройство планера и заполненную строку. В финале указаны цена, формат и одно действие. Предложение и цена придуманы для разбора.</p></aside></div>
+<p class="small">Выбранный тип подставится в конструктор. Для каждого типа сохраняется свой черновик.</p><div class="actions"><a href="#builder" class="btn">Попробовать с моей темой ↓</a><a href="#types" class="btn alt">Вернуться к формуле ↑</a></div>
+</div></section>
+<section id="secrets" class="section-alt"><div class="wrap"><div class="label">04 / Редактура</div><h2>Секреты дорогого текста</h2><p>Олеся обращает внимание на детали, благодаря которым текст легко читать. Сначала проверьте начало и порядок мыслей. Затем перечитайте пост вслух и посмотрите, где Вам хочется сделать паузу. В конце проверьте оформление.</p>
+<div class="edit"><h3><span class="num">01</span>Начало, которое хочется дочитать</h3><p>Начните с вопроса, неожиданной детали или числа. Первые строки помогают читателю решить, открывать ли весь текст.</p><div class="grid"><article><div class="label">До</div>Сегодня расскажу о своих тренировках.</article><article class="good"><div class="label">После</div>Ваш коврик для йоги тоже иногда становится детской площадкой?</article></div></div><div class="edit"><h3><span class="num">02</span>Ритм и абзацы</h3><p>Чередуйте короткие и длинные предложения. Новую мысль начинайте с нового абзаца.</p><div class="grid"><article><div class="label">До</div>Я ждала свободного часа, но он всё не появлялся, поэтому вчера я решила попробовать заниматься по десять минут.</article><article class="good"><div class="label">После</div>Я ждала свободного часа. Он так и не появился.<br><br>Вчера я решила начать с десяти минут.</article></div></div><div class="edit"><h3><span class="num">03</span>Списки</h3><p>Если порядок важен, пронумеруйте шаги. Для простого перечисления подойдут маркеры.</p><div class="grid"><article><div class="label">До</div>Вечером я готовлю форму, выбираю тренировку и ставлю будильник.</article><article class="good"><div class="label">После</div>Вечером я успеваю сделать три вещи.<br>• Готовлю форму.<br>• Выбираю тренировку.<br>• Ставлю будильник.</article></div></div><div class="edit"><h3><span class="num">04</span>Кавычки, тире и дефис</h3><p>В русском тексте Олеся советует использовать «ёлочки». Внутри сложного слова ставьте дефис, между частями предложения — тире.</p><div class="grid"><article><div class="label">До</div>Мой "спортзал" - ярко розовый коврик.</article><article class="good"><div class="label">После</div>Мой «спортзал» — ярко-розовый коврик.</article></div></div><div class="edit"><h3><span class="num">05</span>Буква «ё»</h3><p>Проверьте, меняется ли смысл без точек над «ё».</p><div class="grid"><article><div class="label">До</div>После финиша я спросила «Все?»</article><article class="good"><div class="label">После</div>«Все?» — спрашиваю, все ли пришли. «Всё?» — уточняю, закончилась ли тренировка.</article></div></div><div class="edit"><h3><span class="num">06</span>Эмодзи как часть стиля</h3><p>Для постоянной рубрики можно выбрать один знакомый знак. Оставьте его, если по нему легче узнать такую публикацию.</p><div class="grid"><article><div class="label">До</div>🔥💪😍✨ Моя тренировка сегодня!!!</article><article class="good"><div class="label">После</div>⏱ Мои 15 минут на спорт</article></div></div><div class="edit"><h3><span class="num">07</span>Пробелы и пунктуация</h3><p>Перед запятой и точкой пробел не нужен. После них поставьте пробел.</p><div class="grid"><article><div class="label">До</div>Я начала ,хотя сомневалась.А Вы?</article><article class="good"><div class="label">После</div>Я начала, хотя сомневалась. А Вы?</article></div></div>
+<h3>Как оформление меняет один и тот же текст</h3><p>Попробуйте за несколько секунд найти три действия Анны в каждом варианте.</p>
+<div class="grid"><article><div class="label">Сплошной текст</div>Что я успеваю до завтрака? Раньше я искала форму и выбирала занятие прямо перед выходом. Теперь готовлюсь вечером. Кладу форму рядом с ковриком. Сохраняю видео. Ставлю будильник. Утром у меня остаётся 15 минут на тренировку.</article>
+<article class="good"><div class="label">С абзацами и списком</div><b>Что я успеваю до завтрака?</b><p>Раньше я искала форму и выбирала занятие прямо перед выходом. Теперь готовлюсь вечером.</p><ul><li>Кладу форму рядом с ковриком.</li><li>Сохраняю видео.</li><li>Ставлю будильник.</li></ul><p>Утром у меня остаётся 15 минут на тренировку.</p></article></div></div></section>
+<section id="services"><div class="wrap"><div class="label">05 / Сервисы</div><h2>Что поможет вычитать пост</h2><p>Когда долго работаешь с текстом, глаз начинает пропускать ошибки. Сервисы помогают заметить спорное место. Перечитайте предложение целиком и решите, нужна ли правка.</p>
+<aside class="note"><b>Как выбрать инструмент</b><p>Откройте только тот сервис, который отвечает на Ваш вопрос. Ниже собраны подсказки по каждому из пяти инструментов урока.</p></aside>
+<div class="row service"><h3>Упростить фразу · <a href="https://glvrd.ru/" target="_blank" rel="noopener noreferrer">Главред ↗</a></h3><p>Подсвечивает штампы и тяжёлые обороты. «Осуществляю подготовку к тренировке» можно заменить на «Готовлюсь к тренировке». Балл полезен как подсказка. Если правка меняет смысл или стирает Вашу интонацию, оставьте свой вариант.</p></div><div class="row service"><h3>Найти совпадения · <a href="https://text.ru/" target="_blank" rel="noopener noreferrer">Text.ru ↗</a></h3><p>Полезен, когда Вы работали с несколькими источниками и хотите проверить случайные заимствования. Откройте найденные совпадения и проверьте цитаты. Указывать источник важно и после пересказа. Личному дневнику процент уникальности обычно не нужен.</p></div><div class="row service"><h3>Убрать повтор · <a href="https://synonymonline.ru/" target="_blank" rel="noopener noreferrer">Словарь синонимов ↗</a></h3><p>Если трижды встречается слово «тренировка», проверьте, подойдёт ли «занятие». Иногда проще убрать повтор. «Выбрала тренировку и сохранила тренировку» превращается в «Выбрала тренировку и сохранила её».</p></div><div class="row service"><h3>Проверить одно слово или правило · <a href="https://gramota.ru/biblioteka" target="_blank" rel="noopener noreferrer">Грамота.ру ↗</a></h3><p>Например, Вы сомневаетесь, как пишется «всё-таки». Найдите слово в орфографическом словаре. Для вопроса о запятых откройте справочник по пунктуации.</p></div><div class="row service"><h3>Проверить готовый текст · <a href="https://orfogrammka.ru/" target="_blank" rel="noopener noreferrer">Орфограммка ↗</a></h3><p>Помогает заметить опечатки и ошибки в пунктуации. Есть ознакомительный доступ с ограничением объёма. Для регулярных проверок предусмотрены платные тарифы.</p></div>
+<p class="next"><strong>Если используете ИИ</strong>, можно попросить его отметить повторы или показать, где потерялась главная мысль. Сравните варианты с оригиналом. О работе с текстами поговорим в бонусном модуле «ИИ как инструмент для ведения блога».</p></div></section>
+<section id="builder" class="section-alt"><div class="wrap"><div class="label">06 / Практика</div><h2><span class="section-title-hl">Соберите свой пост</span></h2>
+<p>Сначала выберите тип поста. Затем возьмите тему из прошлого урока или введите свою. Отвечайте на вопросы так, как если бы Вы уже обращались к читателю.</p>
+<article><label for="kind">Тип поста</label><select id="kind"><option value="0">Вовлекающий</option><option value="1">Полезный</option><option value="2">Личный</option><option value="3">Продающий</option></select>
+<p class="hint">У каждого типа свой черновик и свои отметки. Переключение меняет также примеры выше. Счётчик в прошлом уроке остаётся прежним.</p><label for="source">Тема из банка 20 публикаций</label><select id="source"><option value="">Выберите тему или напишите свою ниже</option></select>
+<div class="actions"><button class="btn alt" id="use">Взять тему</button><button class="btn alt" id="refresh">Загрузить мои идеи из урока 2.1</button></div>
+<p class="hint" id="bankInfo" role="status">Все 20 тем доступны сразу. Чтобы увидеть свои записи, откройте конспекты в одном браузере на одном сайте и нажмите «Загрузить мои идеи».</p>
+
+<details><summary>Как начать новый пост того же типа?</summary><p>Скопируйте предыдущий текст в свои заметки. Нажмите «Очистить текущий черновик и отметки» в конце конструктора. Затем выберите новую тему. При простой замене темы прежний текст и отметки сохраняются.</p></details><label for="topic">Моя тема для ориентира</label><textarea rows="2" id="topic" placeholder="Например, как найти время для себя"></textarea>
+<p class="hint">В готовый пост попадут заголовок и текст из четырёх полей ниже.</p></article>
+<div id="scheme" class="formula"></div>
+<div class="grid"><div id="fields"><div class="q"><label for="title">Заголовок, если нужен</label><textarea rows="2" id="title" placeholder="Можно оставить пустым"></textarea></div><div class="q"><label for="step0"><span class="num">01</span><span id="prompt0"></span></label><textarea rows="3" id="step0"></textarea></div><div class="q"><label for="step1"><span class="num">02</span><span id="prompt1"></span></label><textarea rows="3" id="step1"></textarea></div><div class="q"><label for="step2"><span class="num">03</span><span id="prompt2"></span></label><textarea rows="3" id="step2"></textarea></div><div class="q"><label for="step3"><span class="num">04</span><span id="prompt3"></span></label><textarea rows="3" id="step3"></textarea></div></div>
+<div><label for="post">Готовый пост</label><textarea id="post" rows="13" placeholder="Здесь появится Ваш текст. Можно сразу писать в этом поле."></textarea>
+<p id="sync" class="hint" role="status"></p><div class="actions"><button id="copy" class="btn">Скопировать пост</button><button id="combine" class="btn alt">Собрать заново из полей</button></div><p role="status" id="status"></p>
+<p>Этот черновик видите только Вы и те, кто пользуется этим браузером на том же устройстве. Конспект ничего не публикует.</p><a href="#checklist"><b>Перейти к проверке ↓</b></a></div></div>
+<aside class="note"><span id="storage" role="status">Черновики и отметки сохраняются в этом браузере. Перед сменой устройства скопируйте текст.</span><div class="actions"><button class="btn alt" id="wipe">Очистить текущий черновик и отметки</button></div><span id="wipeStatus" role="status"></span></aside></div></section>
+<section id="checklist"><div class="wrap"><div class="label">07 / Чек-лист</div><h2>Проверьте пост перед публикацией</h2>
+<label for="checkKind">Какой пост проверяем?</label><select id="checkKind"><option value="0">Вовлекающий</option><option value="1">Полезный</option><option value="2">Личный</option><option value="3">Продающий</option></select><p class="small">Выбор переключает и черновик в конструкторе. Если какое-то правило оформления к Вашему тексту не относится, отметьте его после проверки.</p>
+<div class="formula"><b id="progress-label" role="status">0 из 12</b><progress id="progress-fill" max="12" value="0" aria-label="Проверено пунктов"></progress><span id="extraCount"></span></div>
+<div id="checklist-items"><h3>Задача и структура</h3><label class="check"><input type="checkbox" id="c0">Я могу назвать тип своего поста.</label><label class="check"><input type="checkbox" id="c1">В тексте одна главная задача.</label><label class="check"><input type="checkbox" id="c2">Первые строки дают повод читать дальше.</label><label class="check"><input type="checkbox" id="c3">Я понимаю, какого отклика жду от читателя.</label><h3>Ритм и читаемость</h3><label class="check"><input type="checkbox" id="c4">Каждый абзац раскрывает одну мысль.</label><label class="check"><input type="checkbox" id="c5">Короткие и длинные предложения чередуются. Текст легко читать вслух.</label><label class="check"><input type="checkbox" id="c6">Я убрал(а) лишние штампы и канцелярские обороты.</label><label class="check"><input type="checkbox" id="c7">Есть конкретная деталь, пример, число или шаг.</label><h3>Оформление</h3><label class="check"><input type="checkbox" id="c8">Кавычки оформлены единообразно — «вот так».</label><label class="check"><input type="checkbox" id="c9">Я различаю тире в предложении и дефис внутри слова.</label><label class="check"><input type="checkbox" id="c10">Поставил(а) «ё» там, где она меняет смысл.</label><label class="check"><input type="checkbox" id="c11">Проверил(а) пробелы после знаков препинания.</label></div>
+<aside class="note"><h3 id="specific"></h3><label class="check"><input type="checkbox" id="c12"><span id="extra0"></span></label><label class="check"><input type="checkbox" id="c13"><span id="extra1"></span></label></aside>
+<div class="actions"><a href="#builder" class="btn">Вернуться к черновику ↑</a><button id="reset" class="btn alt">Сбросить отметки этого типа</button></div><p role="status" id="resetStatus"></p></div></section>
+<section id="faq" class="section-alt"><div class="wrap"><div class="label">08 / Вопросы</div><h2>Если остались сомнения</h2><details><summary>Как понять, какой тип поста мне нужен?</summary><p>Представьте один ответ читателя, который Вас обрадует. «У меня тоже так было!» — повод начать разговор. «Попробую сегодня» — Вы дали полезный шаг. «Теперь понимаю, почему это для Вас важно» — сработала личная история. «Как записаться?» — заинтересовало предложение.</p></details><details><summary>Можно ли сочетать личную историю и пользу?</summary><p>Да. Если рассказываете, как ошиблись, а затем даёте инструкцию, история помогает понять совет. Оставьте в ней те детали, без которых читателю трудно разобраться в решении.</p></details><details><summary>Что писать, если я пока учусь?</summary><p>Расскажите о первой попытке. Что Вы ожидали, что получилось, какой вопрос остался? Прямо обозначьте границы своего опыта.</p></details><details><summary>Обязательно заканчивать каждый пост вопросом?</summary><p>Вовлекающему посту вопрос помогает начать разговор. В личной истории иногда сильнее звучит последняя деталь. В продающем посте укажите, как воспользоваться предложением.</p></details><details><summary>Какой длины должен быть пост?</summary><p>Проверьте, есть ли ответ на обещание заголовка. Прочитайте текст на телефоне. Если новый абзац повторяет предыдущий, попробуйте его убрать. Если пропущен важный шаг, допишите его.</p></details><details><summary>Что делать, если мне пока нечего продавать?</summary><p>Выберите личный, полезный или вовлекающий пост. В задании достаточно одного типа. Продающую формулу можно разобрать на учебном примере.</p></details><details><summary>Можно ли использовать ИИ при написании поста?</summary><p>Да. Сначала запишите свой опыт, цель и факты. Затем попросите помочь со структурой. Перед публикацией проверьте цифры, примеры и каждое обещание. Не отправляйте в сервис чужую личную переписку.</p></details><details><summary>Нужно ли проверять каждый пост на уникальность?</summary><p>Для личной истории достаточно убедиться, что Вы не присвоили слова другого человека. Если работали с источниками, проверьте совпадения, оформите цитаты и укажите, откуда взяли факты.</p></details></div></section>
+<section id="glossary"><div class="wrap"><div class="label">09 / Словарь</div><h2>Слова из урока</h2><dl><dt>Тип поста</dt><dd>Способ построить публикацию под одну главную задачу.</dd><dt>Вовлечённость</dt><dd>Отклик читателей на публикацию — реакции, комментарии, пересылки и сохранения.</dd><dt>Зацепка, или крючок</dt><dd>Первые строки, по которым читатель решает, стоит ли продолжить чтение.</dd><dt>Призыв к действию (CTA)</dt><dd>Предложение сделать конкретный шаг. Например, ответить на вопрос или записаться на встречу.</dd><dt>Смешение задач</dt><dd>Ситуация, когда автор просит читателя сделать сразу несколько разных вещей и непонятно, что важнее.</dd><dt>Уникальность текста</dt><dd>Показатель совпадений с другими текстами по оценке сервиса. Сам по себе не подтверждает достоверность или качество материала.</dd><dt>Канцелярит</dt><dd>Официальные обороты, которые утяжеляют обычную речь. Например, «осуществлять покупку» вместо «купить».</dd></dl>
+<aside class="note"><h3>Что важно запомнить</h3><p><strong>Начните с цели.</strong> Какого отклика Вы ждёте от читателя?</p><p><strong>Выберите формулу.</strong> Для обсуждения оставьте вопрос, для пользы дайте решение, в личной истории покажите, что изменилось для Вас, в продающей публикации объясните ценность и следующий шаг.</p><p><strong>Перечитайте текст глазами читателя.</strong> Проверьте, выполнили ли Вы обещание первых строк и удобно ли читать пост на телефоне.</p></aside></div></section>
+<section id="task"><div class="wrap"><div class="label">10 / Домашнее задание</div><h2>Напишите и опубликуйте один пост</h2>
+<p>Выберите любой из четырёх типов. Подготовьте черновик, перечитайте его и отведите на редактуру до 15 минут. Скопируйте текст в свой блог, проверьте, от чьего имени выйдет запись и кто её увидит. Опубликуйте пост.</p>
+<h3>Что отметить в GetCourse</h3>
+<p><span class="num">01</span>Я написал(а) пост одного из четырёх типов — вовлекающий, полезный, личный или продающий.</p>
+<p><span class="num">02</span>Я опубликовал(а) его (не редактируя дольше 15 минут).</p>
+<p><strong>Сохраните ссылку или скриншот</strong> для итогового задания модуля. Публикацию можно засчитать в челлендж первых 20 постов. Для этого вернитесь в банк тем прошлого урока и отметьте подходящую карточку вручную.</p>
+<div class="actions"><a class="btn" href="#builder">К конструктору ↑</a><a href="#top">В начало ↑</a></div></div></section></main>
+<dialog id="manual"><h3>Скопируйте текст вручную</h3><label for="export">Ваш пост</label><textarea id="export" rows="10" readonly></textarea><button class="btn" id="close">Закрыть</button></dialog>
 <script>
-  function showType(idx) {
-    document.querySelectorAll('.type-tab').forEach((t, i) => {
-      t.classList.toggle('active', i === idx);
-    });
-    document.querySelectorAll('.type-panel').forEach((p, i) => {
-      p.classList.toggle('active', i === idx);
-    });
-  }
-
-  function navTo(id) {
-    const el = document.getElementById(id);
-    if (el) {
-      window.scrollTo({ top: el.offsetTop - 60, behavior: 'smooth' });
-    }
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    const sections = ['intro','types','secrets','services','checklist','glossary'];
-    const idx = sections.indexOf(id);
-    if (idx > -1) document.querySelectorAll('.nav-btn')[idx].classList.add('active');
-  }
-
-  function toggleCheck(item) {
-    item.classList.toggle('checked');
-    updateProgress();
-  }
-
-  function updateProgress() {
-    const all = document.querySelectorAll('.checklist-item');
-    const done = document.querySelectorAll('.checklist-item.checked');
-    const pct = all.length ? Math.round((done.length / all.length) * 100) : 0;
-    document.getElementById('progress-fill').style.width = pct + '%';
-    document.getElementById('progress-label').textContent = done.length + ' / ' + all.length;
-  }
-
-  updateProgress();
-
-  window.addEventListener('scroll', () => {
-    const sections = ['intro','types','secrets','services','checklist','glossary','task'];
-    const offset = 120;
-    let current = 0;
-    sections.forEach((id, i) => {
-      const el = document.getElementById(id);
-      if (el && window.scrollY + offset >= el.offsetTop) current = i;
-    });
-    document.querySelectorAll('.nav-btn').forEach((b, i) => {
-      b.classList.toggle('active', i === Math.min(current, 5));
-    });
-  });
-</script>
-
-</body>
-</html>
+(()=>{
+const types=[{"n":"Вовлекающий","steps":["Зацепка","Узнавание","Поворот","Вопрос"],"questions":["Какая деталь сразу привлечёт внимание?","В какой ситуации читатель узнает себя?","Что неожиданно изменилось?","На какой вопрос легко ответить из своего опыта?"],"notes":["Назовите конкретную трудность или задайте вопрос.","Опишите привычную сцену и свои ощущения.","Покажите, что пошло иначе, чем Вы ожидали.","Дайте читателю повод рассказать свою историю."],"checks":["У читателя есть повод узнать себя или поделиться мнением?","На мой вопрос можно ответить конкретной историей?"]},{"n":"Полезный","steps":["Вопрос","Мой опыт","Решение","Первый шаг"],"questions":["Какую задачу хочет решить читатель?","Что Вы пробовали и где возникла трудность?","Какие конкретные шаги помогли Вам?","Что читатель может попробовать сегодня?"],"notes":["Обозначьте понятную читателю проблему.","Расскажите о попытке и о том, что мешало.","Дайте действия в том порядке, в котором их можно повторить.","Предложите простой способ применить совет."],"checks":["В тексте есть все шаги, которые я обещаю в заголовке?","Понятно, с чего читатель может начать?"]},{"n":"Личный","steps":["Сцена","Конфликт","Поворот","Честный вывод"],"questions":["Где Вы были и что произошло?","Что Вы почувствовали и почему это задело?","Какая мысль или деталь изменила Ваш взгляд?","Что Вы поняли о себе?"],"notes":["Поместите читателя в конкретный момент.","Покажите разницу между ожиданием и тем, что случилось.","Найдите момент, когда изменилось Ваше отношение.","Закончите одной важной для Вас мыслью."],"checks":["Через конкретную сцену видно, что я почувствовал(а)?","Понятно, что в этой истории изменилось для меня?"]},{"n":"Продающий","steps":["Attention · Внимание","Interest · Интерес","Desire · Желание","Action · Действие"],"questions":["Какую ситуацию узнает Ваш читатель?","Что Вы предлагаете и как это устроено?","Какая деталь поможет представить пользу и проверить обещание?","Каковы условия и какой один шаг нужно сделать?"],"notes":["Начните с задачи или желания читателя.","Покажите, как именно работает предложение.","Помогите представить результат. Подкрепите его примером.","Объясните, как купить, записаться или запросить подробности."],"checks":["Условия понятны, а обещания можно подтвердить?","Оставил(а) один следующий шаг и проверил(а) возможность размещения на своей площадке?"]}],topics=["Знакомство","Ваша история","Заблуждение в начале пути","Один совет","День из жизни","Вопрос читателям","Ошибка","Рекомендация","Маленькая хитрость","Наблюдение","За кадром","Разбор мифа","Подборка","До и после","Частый вопрос","Ваша позиция","Пошаговая инструкция","Что бы я изменила","Благодарность","Планы"];
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],say=(id,s)=>$(id).textContent=s;
+const fields=['topic','title','step0','step1','step2','step3','post'],checks=Array.from({length:14},(_,i)=>$('c'+i));
+const key='fitstars-m2-lesson2-v1',other='fitstars-m2-lesson1-v1';
+const blank=()=>({manual:false,checks:[]});
+let drafts=types.map(blank),idx=0,ideas=topics.slice();
+function warn(){say('storage','Автосохранение недоступно. Скопируйте пост до закрытия страницы.')}
+try{
+ const saved=JSON.parse(localStorage.getItem(key)||'{}');
+ if(Array.isArray(saved.drafts))drafts=drafts.map((d,i)=>{
+ const s=saved.drafts[i];if(!s)return d;
+ fields.forEach(f=>{if(typeof s[f]==='string')d[f]=s[f]});
+ d.checks=checks.map((_,j)=>s.checks?.[j]===true);d.manual=s.manual===true;return d});
+ if(Number.isInteger(saved.idx)&&types[saved.idx])idx=saved.idx
+}catch{warn()}
+function save(){try{localStorage.setItem(key,JSON.stringify({drafts,idx}))}catch{warn()}}
+const join=()=>fields.slice(1,-1).map(id=>$(id).value.trim()).filter(Boolean).join('\n\n');
+function sync(){
+ const d=drafts[idx];
+ if(!d.manual)d.post=$('post').value=join();
+ say('sync',d.manual?'Сохранена ручная редакция. Чтобы заменить её текстом из полей, нажмите «Собрать заново из полей».':'Текст собирается автоматически. Можно отредактировать готовый пост вручную.')
+}
+function progress(){
+ const n=checks.slice(0,12).filter(c=>c.checked).length;
+ $('progress-fill').value=n;say('progress-label','Проверено '+n+' из 12');
+ say('extraCount','Вопросы по типу поста — '+checks.slice(12).filter(c=>c.checked).length+' из 2')
+}
+function clean(){for(const id of ['status','wipeStatus','resetStatus'])say(id,'')}
+function render(i){
+ idx=i;clean();const t=types[i],d=drafts[i];
+ $('kind').value=$('checkKind').value=String(i);
+ all('[data-type]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.type===i)));
+ types.forEach((_,k)=>{ $('panel-'+k).hidden=$('sample-'+k).hidden=k!==i });
+ fields.forEach(id=>$(id).value=d[id]||'');
+ say('scheme',t.steps.map(s=>s.split(' · ').pop()).join(' → '));
+ t.questions.forEach((q,j)=>{say('prompt'+j,q);$('step'+j).placeholder=t.notes[j]});
+ say('specific',t.n+' пост · Два дополнительных вопроса');
+ t.checks.forEach((q,j)=>say('extra'+j,q));
+ checks.forEach((c,j)=>c.checked=d.checks[j]===true);
+ sync();progress()
+}
+const toggle=document.querySelector('.navToggle');
+toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+all('#sections a').forEach(a=>a.onclick=()=>toggle.setAttribute('aria-expanded','false'));
+toggle.parentElement.onkeydown=ev=>{if(ev.key==='Escape'){toggle.setAttribute('aria-expanded','false');toggle.focus()}};
+function switchTo(i,section){
+ if(idx!==i){say('bankInfo','Выберите тему для нового типа или продолжите свой черновик ниже.');$('source').value='';}
+ const before=section?$(section).getBoundingClientRect().top:0;
+ render(i);save();
+ if(section){const diff=$(section).getBoundingClientRect().top-before;if(Math.abs(diff)>1)window.scrollBy({top:diff,behavior:'instant'})}
+}
+all('[data-type]').forEach(b=>b.onclick=()=>switchTo(+b.dataset.type,b.closest('section').id));
+all('[data-next]').forEach(b=>b.onclick=()=>{switchTo(+b.dataset.next);const dest=$('types').querySelector('.tabs');dest.querySelector('[aria-pressed=true]').focus({preventScroll:true});dest.scrollIntoView({block:'start'})});
+for(const id of ['kind','checkKind'])$(id).onchange=()=>switchTo(+$(id).value,$(id).closest('section').id);
+for(const id of fields)$(id).oninput=()=>{
+ const d=drafts[idx];d[id]=$(id).value;if(id==='post')d.manual=d.post!==join();
+ clean();sync();save()
+};
+checks.forEach((c,j)=>c.onchange=()=>{drafts[idx].checks[j]=c.checked;clean();progress();save()});
+$('combine').onclick=()=>{
+ if(!join()){say('status','Сначала заполните заголовок или один из четырёх шагов.');return}
+ if(drafts[idx].manual&&$('post').value.trim()&&!confirm('Заменить Вашу ручную редакцию текстом из полей?'))return;
+ drafts[idx].manual=false;clean();sync();save()
+};
+function bank(importing){
+ const old=$('source').value;
+ let prev={},n=0;
+ if(importing)try{prev=JSON.parse(localStorage.getItem(other)||'{}')||{}}catch{say('bankInfo','Нет доступа к ответам. Выберите одну из 20 тем или напишите свою.');return}
+ $('source').options.length=1;
+ topics.forEach((name,i)=>{
+ const idea=typeof prev['idea'+i]==='string'?prev['idea'+i].trim():'';
+ const status=prev['done'+i]?'Опубликовано':prev['pick'+i]?'Выбрано':'';
+ if(idea||status)n++;
+ ideas[i]=idea||name;
+ const option=new Option((i+1)+'. '+name+(status?' · '+status:'')+(idea?' · '+idea:''),String(i));$('source').add(option)
+ });
+ $('source').value=old;
+ if(importing)say('bankInfo',n?'Найдены Ваши записи или отметки в карточках — '+n+'. Выберите одну и нажмите «Взять тему».':'Здесь пока нет записей из урока 2.1. Сохранённые ответы видны только на том же сайте в том же браузере. Все 20 тем можно выбрать и без записей.')
+}
+$('refresh').onclick=()=>bank(true);
+$('use').onclick=()=>{
+ if(!$('source').value){say('bankInfo','Выберите тему в списке выше.');return}
+ const v=ideas[+$('source').value];
+ if($('topic').value.trim()&&$('topic').value!==v&&!confirm('Заменить тему? Текст и отметки сохранятся.'))return;
+ $('topic').value=drafts[idx].topic=v;save();say('bankInfo','Тема добавлена для текущего типа. Теперь заполните поля ниже.');$('topic').focus()
+};
+$('reset').onclick=()=>{
+ if(checks.some(c=>c.checked)&&!confirm('Сбросить отметки только для этого типа поста? Черновик сохранится.'))return;
+ drafts[idx].checks=[];checks.forEach(c=>c.checked=false);progress();save();say('resetStatus','Отметки сброшены. Черновик сохранён.')
+};
+$('wipe').onclick=()=>{
+ if(!confirm('Удалить текст и отметки только для типа «'+types[idx].n+'»? Остальные черновики сохранятся.'))return;
+ drafts[idx]=blank();$('source').value='';say('bankInfo','Выберите тему для нового поста.');render(idx);save();say('wipeStatus','Текущий черновик и отметки очищены.')
+};
+$('copy').onclick=async()=>{
+ const s=$('post').value.trim();if(!s){say('status','Сначала напишите пост.');return}
+ try{await navigator.clipboard.writeText(s);say('status','Пост скопирован. Вставьте его в своём блоге.')}
+ catch{$('export').value=s;$('manual').showModal();$('export').select()}
+};
+$('close').onclick=()=>$('manual').close();$('manual').onclose=()=>{$('export').value=''};
+function hash(){const m=location.hash.match(/^#(?:panel|sample)-([0-3])$/);if(m){render(+m[1]);$(location.hash.slice(1)).scrollIntoView()}}
+bank(false);render(idx);hash();window.addEventListener('hashchange',hash)
+})();
+</script></body></html>
