@@ -205,7 +205,7 @@ body { font-family: var(--font-body); color: var(--ink); background: var(--bg); 
   .main { padding: 32px 20px 80px; }
   .intro-callout { grid-template-columns: 1fr; }
 }
-</style>
+.fb-body p,.rep{line-height:1.65;font-size:16px;margin:12px 0}.rep{border-left:4px solid #b3dc39;padding:12px 16px;background:#f7f9f2;border-radius:4px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.jump a{border:1px solid #ddd;border-radius:18px;padding:7px 13px;text-decoration:none;color:inherit;background:white;font-size:14px}.main a:not(.jump a){color:inherit;text-decoration:underline;text-underline-offset:3px}.src{font-size:14px;margin-top:16px}.fb-name{overflow-wrap:anywhere}.platform-section,.format-block{scroll-margin-top:20px}@media(max-width:540px){.fb-head,.fb-body,.platform-summary{padding:16px}.main{padding:24px 14px}.intro h1{font-size:34px}.ph-name{font-size:24px}}</style>
 </head>
 <body>
 <div class="layout">
@@ -222,7 +222,7 @@ body { font-family: var(--font-body); color: var(--ink); background: var(--bg); 
   <a class="sidebar-platform" href="#vk" onclick="toggle(this)">
     <div class="sp-icon" style="background:#E8F0FE;">🔵</div>
     <span class="sp-name">ВКонтакте</span>
-    <span class="sp-badge badge-ok">РФ ✓</span>
+    
   </a>
   <div class="sidebar-formats" id="sf-vk">
     <a href="#vk-text">Текст и фото</a>
@@ -234,7 +234,7 @@ body { font-family: var(--font-body); color: var(--ink); background: var(--bg); 
   <a class="sidebar-platform" href="#tg" onclick="toggle(this)">
     <div class="sp-icon" style="background:#E8F4FF;">✈️</div>
     <span class="sp-name">Telegram</span>
-    <span class="sp-badge badge-ok">РФ ✓</span>
+    
   </a>
   <div class="sidebar-formats" id="sf-tg">
     <a href="#tg-text">Текст и фото</a>
@@ -246,7 +246,7 @@ body { font-family: var(--font-body); color: var(--ink); background: var(--bg); 
   <a class="sidebar-platform" href="#max" onclick="toggle(this)">
     <div class="sp-icon" style="background:#FFF0E8;">🟠</div>
     <span class="sp-name">MAX</span>
-    <span class="sp-badge badge-ok">РФ ✓</span>
+    
   </a>
   <div class="sidebar-formats" id="sf-max">
     <a href="#max-text">Текст и фото</a>
@@ -257,7 +257,7 @@ body { font-family: var(--font-body); color: var(--ink); background: var(--bg); 
   <a class="sidebar-platform" href="#tiktok" onclick="toggle(this)">
     <div class="sp-icon" style="background:#F0F0F0;">🎵</div>
     <span class="sp-name">TikTok</span>
-    <span class="sp-badge badge-ok">РФ ✓</span>
+    
   </a>
   <div class="sidebar-formats" id="sf-tiktok">
     <a href="#tiktok-video">Видео</a>
@@ -268,7 +268,7 @@ body { font-family: var(--font-body); color: var(--ink); background: var(--bg); 
   <a class="sidebar-platform" href="#dzen" onclick="toggle(this)">
     <div class="sp-icon" style="background:#F0F0FF;">🔮</div>
     <span class="sp-name">Дзен</span>
-    <span class="sp-badge badge-ok">РФ ✓</span>
+    
   </a>
   <div class="sidebar-formats" id="sf-dzen">
     <a href="#dzen-article">Статья</a>
@@ -279,7 +279,7 @@ body { font-family: var(--font-body); color: var(--ink); background: var(--bg); 
   <a class="sidebar-platform" href="#instagram" onclick="toggle(this)">
     <div class="sp-icon" style="background:#FFF0F5;">📸</div>
     <span class="sp-name">Instagram*</span>
-    <span class="sp-badge badge-warn">Ограничен</span>
+    
   </a>
   <div class="sidebar-formats" id="sf-instagram">
     <a href="#ig-post">Пост / карусель</a>
@@ -290,7 +290,7 @@ body { font-family: var(--font-body); color: var(--ink); background: var(--bg); 
   <a class="sidebar-platform" href="#youtube" onclick="toggle(this)">
     <div class="sp-icon" style="background:#FFF0F0;">▶️</div>
     <span class="sp-name">YouTube</span>
-    <span class="sp-badge badge-slow">Замедлен</span>
+    
   </a>
   <div class="sidebar-formats" id="sf-youtube">
     <a href="#yt-shorts">Shorts</a>
@@ -300,871 +300,48 @@ body { font-family: var(--font-body); color: var(--ink); background: var(--bg); 
 </aside>
 
 <!-- ═══════════════════════════════ MAIN ═══════════════════════════════ -->
-<main class="main">
-
-  <!-- INTRO -->
-  <div class="intro">
-    <div class="eyebrow">Бонусный гайд · Модуль 2 · Блогер с нуля</div>
-    <h1>Виды контента<br>на каждой <em>платформе</em></h1>
-    <p class="intro-lead">Текст, видео, сторис — эти форматы одинаковы везде. Разница только в технических требованиях и нюансах каждой площадки. Как писать и снимать — в уроках модуля. Здесь — что и как работает на конкретной платформе.</p>
-
-    <div class="intro-callout">
-      <div class="ic-card">
-        <div class="ic-num">→</div>
-        <div class="ic-text"><strong>Выберите свою платформу</strong> в меню слева и смотрите только её раздел</div>
-      </div>
-      <div class="ic-card">
-        <div class="ic-num">↓</div>
-        <div class="ic-text"><strong>В конце каждой платформы</strong> — тёмная плашка с главным и первым шагом</div>
-      </div>
-    </div>
-
-    <div class="intro-note">
-      <span>⚠️</span>
-      <span>Алгоритмы и лимиты платформ меняются. Данные актуальны на начало 2026 года — всегда проверяйте в официальной справке перед важными решениями.</span>
-    </div>
-  </div>
-
-  <!-- HOW TO USE -->
-  <div class="how-to-use">
-    <div class="htu-eyebrow">Как работать с этим гайдом</div>
-    <div class="htu-title">Главная идея модуля</div>
-    <div class="htu-steps">
-      <div class="htu-step">
-        <div class="htu-step-n">1</div>
-        <p><strong>Виды контента везде одинаковые:</strong> текст, видео, сторис, аудио. Научитесь делать их хорошо — и сможете работать на любой платформе.</p>
-      </div>
-      <div class="htu-step">
-        <div class="htu-step-n">2</div>
-        <p><strong>Начните с одной платформы.</strong> Наработайте навык. Потом один и тот же материал можно выложить на других площадках с минимальной адаптацией.</p>
-      </div>
-      <div class="htu-step">
-        <div class="htu-step-n">3</div>
-        <p><strong>Этот гайд — справочник, не учебник.</strong> Не читайте подряд. Открывайте свою платформу, смотрите форматы и требования — и идите делать.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════ ВКОНТАКТЕ ═══════════════ -->
-  <div class="platform-section" id="vk">
-    <div class="platform-header">
-      <div class="ph-icon" style="background:#E8F0FE;">🔵</div>
-      <div class="ph-info">
-        <div class="ph-name">ВКонтакте</div>
-        <div class="ph-sub">Публичная страница · 100+ млн пользователей в РФ</div>
-      </div>
-      <span class="ph-badge badge-ok-light">Доступен в РФ</span>
-    </div>
-    <p class="platform-intro">Главная российская соцсеть. Алгоритм хорошо продвигает посты с комментариями — вопрос в конце поста реально влияет на охват. Работают все форматы: от длинных статей до коротких клипов.</p>
-
-    <!-- VK: Текст и фото -->
-    <div class="format-block" id="vk-text">
-      <div class="fb-head">
-        <div class="fb-icon">✍️</div>
-        <div class="fb-name">Текст и фото</div>
-        <div class="fb-tags">
-          <span class="fb-tag hot">Основной формат</span>
-          <span class="fb-tag">До 16 384 зн.</span>
-        </div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как писать тексты — Урок 2.2</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Текст поста</div><div class="spec-val">до 16 384 зн.</div><div class="spec-note">В ленте видно ~250 зн., дальше «показать полностью»</div></div>
-          <div class="spec"><div class="spec-label">Фото в посте</div><div class="spec-val">до 10 фото</div><div class="spec-note">1080×1080 px, можно карусель</div></div>
-          <div class="spec"><div class="spec-label">Статья</div><div class="spec-val">без лимита</div><div class="spec-note">Отдельный редактор для длинных текстов</div></div>
-          <div class="spec"><div class="spec-label">Хэштеги</div><div class="spec-val">до 10 шт.</div><div class="spec-note">Больше — риск снижения охвата</div></div>
-        </div>
-        <div class="ex-label">Примеры</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Короткий пост (~250 зн.)</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>Маша | спорт для мам</div>
-              <div class="ex-text">Сегодня встала в 5:30 — пока все спали.<br><br>Не потому что люблю рано вставать. А потому что это единственные 20 минут в день которые точно мои.<br><br>А вы как находите время на себя?</div>
-              <div class="ex-meta">Виден полностью без клика · вопрос = комментарии = охват</div>
-            </div>
-          </div>
-          <div class="ex-card">
-            <div class="ex-type">Опрос</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>Маша | спорт для мам</div>
-              <div class="ex-text"><strong>Когда вы занимаетесь спортом?</strong><br><br>🌅 До 6:00 — жаворонок<br>☀️ 7:00–8:00 — норма<br>😴 После 9:00 — сова<br><br><em>[встроенный опрос]</em></div>
-              <div class="ex-meta">Вовлечённость без написания текста · результаты → тема следующего поста</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> первые 250 символов решают, откроют ли пост. Начинайте с крючка, заканчивайте вопросом — комментарии сильно влияют на продвижение в ленте.</div>
-      </div>
-    </div>
-
-    <!-- VK: Клипы -->
-    <div class="format-block" id="vk-clips">
-      <div class="fb-head">
-        <div class="fb-icon">🎬</div>
-        <div class="fb-name">Клипы (вертикальное видео)</div>
-        <div class="fb-tags">
-          <span class="fb-tag hot">Рекомендации</span>
-          <span class="fb-tag">9:16</span>
-        </div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как снимать видео — Урок 2.4</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">до 60 мин</div><div class="spec-note">Оптимально: 15–60 сек</div></div>
-          <div class="spec"><div class="spec-label">Формат</div><div class="spec-val">вертикальный</div><div class="spec-note">9:16, 1080×1920 px</div></div>
-          <div class="spec"><div class="spec-label">Размер файла</div><div class="spec-val">до 5 ГБ</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Клип 30–45 сек</div>
-            <div class="ex-inner">
-              <div class="ex-text"><em>Видео: будильник 5:30, коврик у окна, рассвет</em><br><br><strong>Текст в кадре:</strong> «Мои 20 минут пока все спят»<br><br><strong>Подпись:</strong> Не зал и не марафон. Просто коврик 🧘‍♀️</div>
-              <div class="ex-meta">Тот же файл — можно выложить в TikTok и MAX</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> клипы живут в отдельной ленте рекомендаций — алгоритм хорошо продвигает новых авторов. Крючок в первую секунду обязателен.</div>
-      </div>
-    </div>
-
-    <!-- VK: Истории -->
-    <div class="format-block" id="vk-stories">
-      <div class="fb-head">
-        <div class="fb-icon">📱</div>
-        <div class="fb-name">Истории (сторис)</div>
-        <div class="fb-tags"><span class="fb-tag">24 часа</span><span class="fb-tag">До 60 сек</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как делать сторис — Урок 2.5</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">до 60 сек</div></div>
-          <div class="spec"><div class="spec-label">Время жизни</div><div class="spec-val">24 часа</div><div class="spec-note">Лучшие можно сохранить в «Актуальное»</div></div>
-          <div class="spec"><div class="spec-label">Интерактив</div><div class="spec-val">опросы, реакции</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Сторис с опросом</div>
-            <div class="ex-inner">
-              <div class="ex-text"><em>Фото: коврик у окна, рассвет</em><br><br>«Мои 20 минут до того как всё началось 🌅»<br><br><strong>[Опрос]</strong> Вы рано встаёте? 🌙 Сова / 🌅 Жаворонок</div>
-              <div class="ex-meta">Фото + интерактив = вовлечение</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> сторис — для тех кто уже на вас подписан. Посты привлекают новых, сторис удерживают тёплых. Именно из сторис часто приходят первые покупатели.</div>
-      </div>
-    </div>
-
-    <!-- VK: Подкасты -->
-    <div class="format-block" id="vk-podcast">
-      <div class="fb-head">
-        <div class="fb-icon">🎙️</div>
-        <div class="fb-name">Подкасты и аудио</div>
-        <div class="fb-tags"><span class="fb-tag">Отдельный раздел</span><span class="fb-tag">MP3</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Подкасты</div><div class="spec-val">отдельный раздел</div><div class="spec-note">Шоу с эпизодами, есть поиск</div></div>
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">без ограничений</div></div>
-          <div class="spec"><div class="spec-label">Формат</div><div class="spec-val">MP3</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Эпизод подкаста</div>
-            <div class="ex-inner">
-              <div class="ex-text"><strong>Название:</strong> «Почему марафоны не работают — и что вместо них»<br><br><strong>Описание:</strong> 12 минут честного разговора о том как найти 20 минут на спорт если ты мама</div>
-              <div class="ex-meta">Индексируется поиском ВКонтакте — дополнительный охват</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> подкасты ВКонтакте индексируются в поиске — люди находят вас через запросы, а не только через ленту. Можно начать с простого: запишите монолог по теме поста.</div>
-      </div>
-    </div>
-
-    <div class="platform-summary">
-      <div class="ps-eyebrow">Итог · ВКонтакте</div>
-      <div class="ps-title">Что главное на этой платформе</div>
-      <div class="ps-tips">
-        <div class="ps-tip">Первые <strong>250 символов</strong> поста — это всё что видят в ленте. Крючок должен быть сразу.</div>
-        <div class="ps-tip"><strong>Комментарии = охват.</strong> Вопрос в конце каждого поста — не вежливость, а стратегия.</div>
-        <div class="ps-tip"><strong>Клипы</strong> живут отдельно от основной ленты — хороший способ найти новую аудиторию.</div>
-        <div class="ps-tip"><strong>Подкасты</strong> индексируются в поиске. Аудио-формат — недооценённый инструмент.</div>
-      </div>
-      <div class="ps-action"><strong>Первый шаг:</strong> напишите пост до 250 символов — так, чтобы он целиком был виден без клика. Закончите вопросом. Выложите.</div>
-    </div>
-  </div>
-
-  <!-- ═══════════════ TELEGRAM ═══════════════ -->
-  <div class="platform-section" id="tg">
-    <div class="platform-header">
-      <div class="ph-icon" style="background:#E8F4FF;">✈️</div>
-      <div class="ph-info">
-        <div class="ph-name">Telegram</div>
-        <div class="ph-sub">Каналы и чаты · По духу — мессенджер</div>
-      </div>
-      <span class="ph-badge badge-ok-light">Доступен в РФ</span>
-    </div>
-    <p class="platform-intro">Telegram — платформа для осознанных читателей. Люди подписываются намеренно, поэтому здесь читают внимательнее чем в других соцсетях. Можно писать глубже и длиннее. Весь текст виден без кнопки «читать далее».</p>
-
-    <!-- TG: Текст -->
-    <div class="format-block" id="tg-text">
-      <div class="fb-head">
-        <div class="fb-icon">✍️</div>
-        <div class="fb-name">Текст и фото</div>
-        <div class="fb-tags"><span class="fb-tag hot">Основной формат</span><span class="fb-tag">Текст виден целиком</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как писать тексты — Урок 2.2</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Текст без фото</div><div class="spec-val">до 4 096 зн.</div><div class="spec-note">Весь текст виден без «читать далее»</div></div>
-          <div class="spec"><div class="spec-label">Текст с фото</div><div class="spec-val">до 1 024 зн.</div><div class="spec-note">При добавлении фото лимит меньше</div></div>
-          <div class="spec"><div class="spec-label">Медиа</div><div class="spec-val">до 10 файлов</div><div class="spec-note">Фото, видео или документы</div></div>
-          <div class="spec"><div class="spec-label">Telegraph</div><div class="spec-val">без лимита</div><div class="spec-note">Для лонгридов — публикуется как ссылка</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Пост в канале</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>Маша | спорт для мам</div>
-              <div class="ex-text">Встала в 5:30. Пока все спали.<br><br>Не потому что люблю рано вставать — а потому что это единственные 20 минут в день, которые точно мои.<br><br>Первый месяц тяжело, второй стало привычкой.<br><br>А вы как находите время на себя? 👇</div>
-              <div class="ex-meta">Весь текст виден без клика · комментарии через отдельную группу</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> комментарии в Telegram нужно подключать отдельно — через группу-обсуждение. Зато аудитория здесь самая лояльная: подписываются осознанно.</div>
-      </div>
-    </div>
-
-    <!-- TG: Кружок -->
-    <div class="format-block" id="tg-kruzhok">
-      <div class="fb-head">
-        <div class="fb-icon">⭕</div>
-        <div class="fb-name">Кружок (video note)</div>
-        <div class="fb-tags"><span class="fb-tag hot">Личный контакт</span><span class="fb-tag">До 60 сек</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как снимать видео — Урок 2.4</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">до 60 сек</div></div>
-          <div class="spec"><div class="spec-label">Формат</div><div class="spec-val">круглое видео</div><div class="spec-note">Снимается вертикально, отображается кружком</div></div>
-          <div class="spec"><div class="spec-label">Как снять</div><div class="spec-val">прямо в приложении</div><div class="spec-note">Кнопка в поле сообщения</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Кружок 30–45 сек</div>
-            <div class="ex-inner">
-              <div class="ex-text"><em>[лицо в кадре, говорит без монтажа]</em><br><br>«Доброе утро. Сегодня 5:30, коврик, рассвет за окном — и мысль, которую хочу с вами поделиться. Вчера кто-то написал что у мам нет времени на спорт. Расскажу почему это не так...»</div>
-              <div class="ex-meta">Воспринимается как личное сообщение · высокий отклик</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> кружок — самый «личный» формат в Telegram. Люди воспринимают его как сообщение от друга. Не нужен монтаж — просто запишите мысль с лицом в кадре.</div>
-      </div>
-    </div>
-
-    <!-- TG: Голосовое -->
-    <div class="format-block" id="tg-voice">
-      <div class="fb-head">
-        <div class="fb-icon">🎙️</div>
-        <div class="fb-name">Голосовое сообщение</div>
-        <div class="fb-tags"><span class="fb-tag">Без монтажа</span><span class="fb-tag">Слушают на ходу</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">до 2 ГБ</div><div class="spec-note">Практически без ограничений</div></div>
-          <div class="spec"><div class="spec-label">Форматы</div><div class="spec-val">OGG, MP3, M4A</div><div class="spec-note">Можно записать в приложении или загрузить файл</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Голосовое 3–5 мин</div>
-            <div class="ex-inner">
-              <div class="ex-text"><em>[аудио]</em><br><br>«Сегодня хочу просто поговорить — без картинок и схем. Расскажу как у меня появилась привычка вставать на 20 минут раньше ребёнка...»</div>
-              <div class="ex-meta">Слушают по дороге · доверие выше чем у текста</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> голосовые в Telegram слушают охотнее чем длинные тексты. Хорошо работает формат «мысль дня» на 2–3 минуты. Не нужно монтировать.</div>
-      </div>
-    </div>
-
-    <!-- TG: Истории -->
-    <div class="format-block" id="tg-stories">
-      <div class="fb-head">
-        <div class="fb-icon">📱</div>
-        <div class="fb-name">Истории (сторис)</div>
-        <div class="fb-tags"><span class="fb-tag">Только Premium</span><span class="fb-tag">До 60 сек</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Доступ</div><div class="spec-val">Telegram Premium</div><div class="spec-note">Платная подписка</div></div>
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">до 60 сек</div></div>
-          <div class="spec"><div class="spec-label">Время жизни</div><div class="spec-val">6/12/24/48 ч</div><div class="spec-note">На выбор</div></div>
-          <div class="spec"><div class="spec-label">Подпись</div><div class="spec-val">до 200 зн.</div><div class="spec-note">Реакций нет</div></div>
-        </div>
-        <div class="tip">Истории в Telegram работают слабее чем в Instagram или ВКонтакте — нет богатого интерактива. Если нет Premium, сфокусируйтесь на кружках — они дают похожий эффект личного контакта.</div>
-      </div>
-    </div>
-
-    <div class="platform-summary">
-      <div class="ps-eyebrow">Итог · Telegram</div>
-      <div class="ps-title">Что главное на этой платформе</div>
-      <div class="ps-tips">
-        <div class="ps-tip">Здесь <strong>читают внимательнее</strong> — аудитория пришла осознанно. Можно писать глубже и длиннее.</div>
-        <div class="ps-tip"><strong>Кружок</strong> — самый личный формат. Воспринимается как сообщение от друга, не требует монтажа.</div>
-        <div class="ps-tip"><strong>Голосовые</strong> слушают на ходу. Хороший способ выйти за рамки текста без камеры.</div>
-        <div class="ps-tip">Комментарии нужно подключать <strong>отдельно</strong> через группу-обсуждение — без этого подписчики не смогут ответить.</div>
-      </div>
-      <div class="ps-action"><strong>Первый шаг:</strong> запишите кружок прямо сейчас — 30–60 секунд, лицо в кадре, одна мысль. Не монтируйте. Просто выложите и посмотрите на реакцию.</div>
-    </div>
-  </div>
-
-  <!-- ═══════════════ MAX ═══════════════ -->
-  <div class="platform-section" id="max">
-    <div class="platform-header">
-      <div class="ph-icon" style="background:#FFF0E8;">🟠</div>
-      <div class="ph-info">
-        <div class="ph-name">MAX</div>
-        <div class="ph-sub">От VK · 85+ млн пользователей · По структуре — как Telegram</div>
-      </div>
-      <span class="ph-badge badge-ok-light">Доступен в РФ</span>
-    </div>
-    <p class="platform-intro">MAX — мессенджер от VK, по духу и структуре очень похожий на Telegram. Те же форматы, похожие лимиты. Ключевое отличие: <strong>официальная монетизация доступна бизнес-каналам с 1000 подписчиков.</strong> Если у вас частный канал — официальная программа недоступна, но монетизироваться можно другими способами: реклама, продажа продуктов, донаты.</p>
-
-    <!-- MAX: Текст -->
-    <div class="format-block" id="max-text">
-      <div class="fb-head">
-        <div class="fb-icon">✍️</div>
-        <div class="fb-name">Текст и фото / карусель</div>
-        <div class="fb-tags"><span class="fb-tag hot">Основной формат</span><span class="fb-tag">До 10 фото</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как писать тексты — Урок 2.2</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Текст поста</div><div class="spec-val">до 4 096 зн.</div><div class="spec-note">Видно ~300 зн., дальше «читать далее»</div></div>
-          <div class="spec"><div class="spec-label">Фото / карусель</div><div class="spec-val">до 10 фото</div><div class="spec-note">1080×1080 px</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Пост ~300 зн.</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>Маша | спорт для мам</div>
-              <div class="ex-text">5:30 утра. Все спят.<br><br>Это мои 20 минут — единственные в день которые точно мои.<br><br>Не марафон. Не зал. Просто коврик и тишина.<br><br>Расскажите — вы вообще находите время на себя?</div>
-              <div class="ex-meta">~300 зн. видны без клика</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Связь с Telegram:</strong> текст для Telegram подходит в MAX практически без правок — лимиты и логика идентичны.</div>
-      </div>
-    </div>
-
-    <!-- MAX: Видео и кружок -->
-    <div class="format-block" id="max-video">
-      <div class="fb-head">
-        <div class="fb-icon">🎬</div>
-        <div class="fb-name">Видео и кружок</div>
-        <div class="fb-tags"><span class="fb-tag hot">Основной формат</span><span class="fb-tag">До 4 ГБ</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как снимать видео — Урок 2.4</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Видео</div><div class="spec-val">до 4 ГБ</div><div class="spec-note">Вертикальный или горизонтальный</div></div>
-          <div class="spec"><div class="spec-label">Оптимум</div><div class="spec-val">до 60 сек</div><div class="spec-note">Для коротких форматов</div></div>
-          <div class="spec"><div class="spec-label">Кружок</div><div class="spec-val">до 60 сек</div><div class="spec-note">Круглое видео, как в Telegram</div></div>
-        </div>
-        <div class="ex-label">Примеры</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Короткое видео</div>
-            <div class="ex-inner">
-              <div class="ex-text"><em>Видео: будильник 5:30, коврик, рассвет</em><br><br><strong>Текст в кадре:</strong> «Мои 20 минут пока все спят»<br><br><strong>Подпись:</strong> Не зал и не марафон. Просто коврик 🧘‍♀️</div>
-              <div class="ex-meta">Тот же файл что TikTok / Клипы ВКонтакте — без переснятия</div>
-            </div>
-          </div>
-          <div class="ex-card">
-            <div class="ex-type">Кружок</div>
-            <div class="ex-inner">
-              <div class="ex-text"><em>[лицо в кадре, 30–45 сек]</em><br><br>«Привет! Сегодня попробовала новую растяжку — 10 минут, и спина совсем другая. Покажу в следующем посте, а пока — есть вопросы? Напишите 👇»</div>
-              <div class="ex-meta">Личный контакт · хорошо работает как анонс</div>
-            </div>
-          </div>
-        </div>
-        <div class="cross-box">
-          <div class="cross-box-title">📲 Один материал — несколько площадок</div>
-          <div class="cross-items">
-            <div class="cross-item"><strong>TikTok / Reels → MAX:</strong> скачайте своё видео без водяного знака (SnapTik, SaveFrom) и выложите тот же файл. Ноль дополнительной работы.</div>
-            <div class="cross-item"><strong>Кружок из Telegram → MAX:</strong> форматы идентичны. Один файл, две площадки.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- MAX: Интерактив -->
-    <div class="format-block" id="max-interactive">
-      <div class="fb-head">
-        <div class="fb-icon">🗳️</div>
-        <div class="fb-name">Опрос и голосовое</div>
-        <div class="fb-tags"><span class="fb-tag">Вовлечённость</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="ex-label">Примеры</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Опрос</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>Маша | спорт для мам</div>
-              <div class="ex-text"><strong>Когда вы занимаетесь спортом?</strong><br><br>🌅 Рано утром<br>🌞 Днём<br>🌆 Вечером<br>😅 Когда получается</div>
-              <div class="ex-meta">Вовлечённость без текста · результаты → тема следующего поста</div>
-            </div>
-          </div>
-          <div class="ex-card">
-            <div class="ex-type">Голосовое сообщение</div>
-            <div class="ex-inner">
-              <div class="ex-text"><em>[аудио ~1–2 мин]</em><br><br>«Сегодня хочу просто поговорить — расскажу как появилась привычка вставать на 20 минут раньше ребёнка...»</div>
-              <div class="ex-meta">Слушают на ходу · доверие выше чем у текста</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="platform-summary">
-      <div class="ps-eyebrow">Итог · MAX</div>
-      <div class="ps-title">Что главное на этой платформе</div>
-      <div class="ps-tips">
-        <div class="ps-tip"><strong>7 форматов:</strong> текст, фото, карусель, видео, кружок, опрос, голосовое. Миксуйте — разнообразие форматов удерживает аудиторию.</div>
-        <div class="ps-tip"><strong>Первые 20 постов</strong> — входной билет в рекомендации. Публикуйте стабильно даже если охваты пока маленькие.</div>
-        <div class="ps-tip"><strong>Монетизация:</strong> официальная программа доступна только бизнес-каналам от 1000 подписчиков. Для частных каналов — реклама, продажа продуктов, донаты.</div>
-        <div class="ps-tip">MAX очень похож на Telegram — <strong>тот же контент подходит для обеих площадок</strong> практически без изменений.</div>
-      </div>
-      <div class="ps-action"><strong>Первый шаг:</strong> если у вас есть Telegram-канал — выложите один пост в MAX. Скопируйте текст, добавьте фото или кружок. Посмотрите как работает новая аудитория.</div>
-    </div>
-  </div>
-
-  <!-- ═══════════════ TIKTOK ═══════════════ -->
-  <div class="platform-section" id="tiktok">
-    <div class="platform-header">
-      <div class="ph-icon" style="background:#F0F0F0;">🎵</div>
-      <div class="ph-info">
-        <div class="ph-name">TikTok</div>
-        <div class="ph-sub">Видео-платформа · Самый высокий вирусный потенциал</div>
-      </div>
-      <span class="ph-badge badge-ok-light">Доступен в РФ</span>
-    </div>
-    <p class="platform-intro">TikTok — прежде всего видео. Алгоритм показывает контент незнакомым пользователям даже у новых авторов с нулём подписчиков. Первая секунда видео решает всё — палец уже движется к пролистыванию.</p>
-
-    <!-- TikTok: Видео -->
-    <div class="format-block" id="tiktok-video">
-      <div class="fb-head">
-        <div class="fb-icon">🎬</div>
-        <div class="fb-name">Видео</div>
-        <div class="fb-tags"><span class="fb-tag hot">Главный формат</span><span class="fb-tag">9:16</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как снимать видео — Урок 2.4</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">15 сек — 10 мин</div><div class="spec-note">Оптимально: 30–60 сек</div></div>
-          <div class="spec"><div class="spec-label">Формат</div><div class="spec-val">вертикальный</div><div class="spec-note">9:16, 1080×1920 px</div></div>
-          <div class="spec"><div class="spec-label">Размер</div><div class="spec-val">до 287 МБ (iOS)</div><div class="spec-note">До 72 МБ на Android</div></div>
-          <div class="spec"><div class="spec-label">Хэштеги</div><div class="spec-val">3–5 шт.</div><div class="spec-note">Точные по теме, не 20 случайных</div></div>
-        </div>
-        <div class="ex-label">Примеры</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Видео 30–45 сек</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>@masha.sport.mama</div>
-              <div class="ex-text"><em>Будильник, коврик, рассвет за окном</em><br><br><strong>Крючок в кадре:</strong> «Как мама находит время на спорт 🤱»<br><br><strong>Подпись:</strong> 20 минут пока все спят. Без зала. #спортдлямам</div>
-              <div class="ex-meta">Первая секунда — крючок · текст в кадре важнее голоса</div>
-            </div>
-          </div>
-          <div class="ex-card">
-            <div class="ex-type">Ответ на чужое видео</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>@masha.sport.mama</div>
-              <div class="ex-text"><em>Отвечает на видео: «мамам некогда заниматься»</em><br><br><strong>В кадре:</strong> «Поспорю с этим 👇» → своё видео на коврике в 5:30<br><br><strong>Подпись:</strong> #спортдлямам #отвечаю</div>
-              <div class="ex-meta">Алгоритм показывает обеим аудиториям сразу</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> ответ на чужое видео («Duet» или «Stitch») — алгоритм показывает ваш ответ аудитории исходного ролика. Хороший способ найти новых подписчиков.</div>
-      </div>
-    </div>
-
-    <!-- TikTok: Карусель -->
-    <div class="format-block" id="tiktok-carousel">
-      <div class="fb-head">
-        <div class="fb-icon">🖼️</div>
-        <div class="fb-name">Фото-карусель</div>
-        <div class="fb-tags"><span class="fb-tag hot">Работает для текста</span><span class="fb-tag">До 35 слайдов</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Слайды</div><div class="spec-val">до 35 шт.</div></div>
-          <div class="spec"><div class="spec-label">Подпись</div><div class="spec-val">до 2 200 зн.</div><div class="spec-note">В ленте видны первые ~100 зн.</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Карусель 5 слайдов</div>
-            <div class="ex-inner">
-              <div class="ex-text"><strong>Слайд 1:</strong> «Как найти 20 минут на спорт когда ты мама»<br><strong>Слайд 2:</strong> Да, вставать в 5:30 тяжело<br><strong>Слайд 3:</strong> Но это время точно моё<br><strong>Слайд 4:</strong> Месяц — усилие. Два — привычка<br><strong>Слайд 5:</strong> А вы пробовали?</div>
-              <div class="ex-meta">Каждый слайд = одна мысль</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> карусель в TikTok хорошо работает для образовательного и списочного контента — там где текст важнее движения.</div>
-      </div>
-    </div>
-
-    <!-- TikTok: Истории -->
-    <div class="format-block" id="tiktok-stories">
-      <div class="fb-head">
-        <div class="fb-icon">📱</div>
-        <div class="fb-name">Истории (сторис)</div>
-        <div class="fb-tags"><span class="fb-tag">24 часа</span><span class="fb-tag">Слабый охват</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">до 60 сек</div></div>
-          <div class="spec"><div class="spec-label">Время жизни</div><div class="spec-val">24 часа</div></div>
-        </div>
-        <div class="tip">Истории в TikTok работают значительно слабее чем видео и карусели. Если ограничены временем — фокусируйтесь на основных форматах.</div>
-      </div>
-    </div>
-
-    <div class="platform-summary">
-      <div class="ps-eyebrow">Итог · TikTok</div>
-      <div class="ps-title">Что главное на этой платформе</div>
-      <div class="ps-tips">
-        <div class="ps-tip"><strong>Первая секунда — всё.</strong> Крючок должен быть в кадре сразу. Нет крючка — нет просмотров.</div>
-        <div class="ps-tip">Алгоритм показывает контент <strong>незнакомым людям</strong> — даже у нового автора с нулём подписчиков видео может набрать тысячи просмотров.</div>
-        <div class="ps-tip"><strong>Ответ на чужое видео</strong> — один из лучших способов быстро найти аудиторию. Алгоритм показывает ваш ответ фанатам исходного ролика.</div>
-        <div class="ps-tip">Снятое видео для TikTok <strong>можно выложить без переснятия</strong> в ВКонтакте Клипы, MAX и YouTube Shorts.</div>
-      </div>
-      <div class="ps-action"><strong>Первый шаг:</strong> снимите одно видео 30–45 секунд. Первые 3 секунды — крючок в кадре. Выложите и сравните охват с другими платформами.</div>
-    </div>
-  </div>
-
-  <!-- ═══════════════ ДЗЕН ═══════════════ -->
-  <div class="platform-section" id="dzen">
-    <div class="platform-header">
-      <div class="ph-icon" style="background:#F0F0FF;">🔮</div>
-      <div class="ph-info">
-        <div class="ph-name">Дзен</div>
-        <div class="ph-sub">Статьи и видео · 74 млн пользователей/мес · Трафик из поиска</div>
-      </div>
-      <span class="ph-badge badge-ok-light">Доступен в РФ</span>
-    </div>
-    <p class="platform-intro">Дзен работает как поисковик — люди приходят с конкретным запросом. Здесь не листают ленту ради развлечения, а ищут ответ на вопрос. Заголовок статьи должен звучать как реальный запрос из поиска.</p>
-
-    <!-- Дзен: Статья -->
-    <div class="format-block" id="dzen-article">
-      <div class="fb-head">
-        <div class="fb-icon">📝</div>
-        <div class="fb-name">Статья</div>
-        <div class="fb-tags"><span class="fb-tag hot">Главный формат</span><span class="fb-tag">SEO-трафик</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как писать тексты — Урок 2.2</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длина статьи</div><div class="spec-val">до 100 000 зн.</div><div class="spec-note">Оптимально: 3000–6000 зн. (3–5 мин чтения)</div></div>
-          <div class="spec"><div class="spec-label">Заголовок</div><div class="spec-val">до 128 зн.</div><div class="spec-note">15–25 слов, без кликбейта</div></div>
-          <div class="spec"><div class="spec-label">Обложка</div><div class="spec-val">горизонтальная</div><div class="spec-note">Без текста — алгоритм штрафует</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Статья</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>Маша | Спорт для мам</div>
-              <div class="ex-text"><strong>Как найти время на спорт молодой маме: мой опыт без зала и марафонов</strong><br><br>Год назад я думала что мамы не могут нормально заниматься. Сейчас — каждое утро по 20 минут.<br><br>→ Почему марафоны не работают<br>→ Система 20 минут<br>→ Что изменилось за год</div>
-              <div class="ex-meta">Заголовок = запрос из поиска · структура обязательна</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Важно:</strong> ИИ-контент Дзен режет алгоритмом. Пишите своим голосом — это не просто стиль, это влияет на показы.</div>
-      </div>
-    </div>
-
-    <!-- Дзен: Пост -->
-    <div class="format-block" id="dzen-post">
-      <div class="fb-head">
-        <div class="fb-icon">✍️</div>
-        <div class="fb-name">Короткий пост и нарратив</div>
-        <div class="fb-tags"><span class="fb-tag">Для подписчиков</span><span class="fb-tag">До 4096 зн.</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Пост</div><div class="spec-val">до 4 096 зн.</div><div class="spec-note">Виден подписчикам, не поиску</div></div>
-          <div class="spec"><div class="spec-label">Нарратив</div><div class="spec-val">карточки-слайды</div><div class="spec-note">Листается как карусель</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Нарратив (карточки)</div>
-            <div class="ex-inner">
-              <div class="ex-text"><strong>Карточка 1:</strong> «Миф: у мамы нет времени на спорт»<br><strong>Карточка 2:</strong> «Реальность: 20 минут есть у каждой»<br><strong>Карточка 3:</strong> «Секрет: встать до ребёнка»<br><strong>Карточка 4:</strong> «Результат: 2 месяца — привычка»</div>
-              <div class="ex-meta">Листается на телефоне · хорошо для коротких списков</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Дзен: Видео -->
-    <div class="format-block" id="dzen-video">
-      <div class="fb-head">
-        <div class="fb-icon">🎬</div>
-        <div class="fb-name">Видео и короткие ролики</div>
-        <div class="fb-tags"><span class="fb-tag">Горизонтальный</span><span class="fb-tag">До 10 ГБ</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длинное видео</div><div class="spec-val">до 15 мин</div><div class="spec-note">Горизонтальный формат</div></div>
-          <div class="spec"><div class="spec-label">Короткий ролик</div><div class="spec-val">вертикальный</div><div class="spec-note">Как TikTok, отдельная лента</div></div>
-          <div class="spec"><div class="spec-label">Размер</div><div class="spec-val">до 10 ГБ</div></div>
-        </div>
-        <div class="tip">Горизонтальный формат предпочтительнее для Дзена — алгоритм смотрит на процент досмотров. Хорошо работают обзоры и экспертный контент.</div>
-      </div>
-    </div>
-
-    <div class="platform-summary">
-      <div class="ps-eyebrow">Итог · Дзен</div>
-      <div class="ps-title">Что главное на этой платформе</div>
-      <div class="ps-tips">
-        <div class="ps-tip"><strong>Заголовок = поисковый запрос.</strong> Люди ищут «как похудеть маме», «спорт после родов» — заголовок должен отвечать на реальный вопрос.</div>
-        <div class="ps-tip">Дзен даёт <strong>поисковый трафик</strong> — люди находят вас не через ленту, а через Яндекс и поиск внутри платформы.</div>
-        <div class="ps-tip"><strong>ИИ-текст режется</strong> алгоритмом. Пишите своим голосом — это влияет на показы, не только на стиль.</div>
-        <div class="ps-tip">Обложка <strong>без текста</strong> — требование алгоритма. Текст на картинке снижает показы.</div>
-      </div>
-      <div class="ps-action"><strong>Первый шаг:</strong> возьмите тему из вашей ниши и сформулируйте её как вопрос из поиска — «как [сделать X] если [ваша ситуация]». Напишите статью-ответ на 3000–4000 знаков.</div>
-    </div>
-  </div>
-
-  <!-- ═══════════════ INSTAGRAM ═══════════════ -->
-  <div class="platform-section" id="instagram">
-    <div class="platform-header">
-      <div class="ph-icon" style="background:#FFF0F5;">📸</div>
-      <div class="ph-info">
-        <div class="ph-name">Instagram*</div>
-        <div class="ph-sub">Meta · Ограничен в РФ · Нужен VPN</div>
-      </div>
-      <span class="ph-badge badge-warn-light">Ограничен в РФ</span>
-    </div>
-    <p class="platform-intro">Instagram остаётся одной из крупнейших площадок мира. Несмотря на ограничения в РФ, многие блогеры продолжают вести его через VPN — особенно если аудитория международная или активна вне России. Лучший формат для охвата — Reels и карусели.</p>
-
-    <!-- IG: Пост -->
-    <div class="format-block" id="ig-post">
-      <div class="fb-head">
-        <div class="fb-icon">🖼️</div>
-        <div class="fb-name">Пост и карусель</div>
-        <div class="fb-tags"><span class="fb-tag hot">Карусель × 2 охвата</span><span class="fb-tag">До 20 слайдов</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как писать тексты — Урок 2.2</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Подпись</div><div class="spec-val">до 2 200 зн.</div><div class="spec-note">В ленте видны первые ~125 зн.</div></div>
-          <div class="spec"><div class="spec-label">Карусель</div><div class="spec-val">до 20 слайдов</div><div class="spec-note">Алгоритм показывает повторно тем кто не долистал</div></div>
-          <div class="spec"><div class="spec-label">Хэштеги</div><div class="spec-val">3–10 шт.</div><div class="spec-note">Точные по теме работают лучше массовых</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Карусель 7 слайдов</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>masha.sport.mama</div>
-              <div class="ex-text"><strong>Обложка:</strong> «Как я нашла время на спорт с маленьким ребёнком»<br><br>2 — Раньше думала: некогда<br>3 — Потом: 20 минут есть у всех<br>4 — Просто надо встать раньше<br>5 — Первый месяц тяжело<br>6 — Второй — привычка<br>7 — Попробуйте?</div>
-              <div class="ex-meta">Обложка = крючок · алгоритм показывает дважды</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> карусели алгоритм показывает дважды — сначала тем кто не долистал, потом снова. Один из самых выгодных форматов по охвату.</div>
-      </div>
-    </div>
-
-    <!-- IG: Reels -->
-    <div class="format-block" id="ig-reels">
-      <div class="fb-head">
-        <div class="fb-icon">🎬</div>
-        <div class="fb-name">Reels</div>
-        <div class="fb-tags"><span class="fb-tag hot">Охват новой аудитории</span><span class="fb-tag">До 3 мин</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как снимать видео — Урок 2.4</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">до 3 мин</div><div class="spec-note">Длиннее 3 мин — алгоритм не рекомендует новым</div></div>
-          <div class="spec"><div class="spec-label">Формат</div><div class="spec-val">вертикальный</div><div class="spec-note">9:16, 1080×1920 px</div></div>
-          <div class="spec"><div class="spec-label">Оптимум</div><div class="spec-val">15–60 сек</div><div class="spec-note">Короткие рилсы алгоритм продвигает активнее</div></div>
-          <div class="spec"><div class="spec-label">Размер</div><div class="spec-val">до 650 МБ</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Reel 30–45 сек</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>masha.sport.mama</div>
-              <div class="ex-text"><em>Утро, коврик, рассвет</em><br><br><strong>Текст в кадре:</strong> «POV: нашла 20 минут до того как проснётся ребёнок»<br><br><strong>Подпись:</strong> Не зал. Не марафон. Просто коврик ✨</div>
-              <div class="ex-meta">Текст в кадре важнее голоса · многие смотрят без звука</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> тот же файл что для TikTok — просто уберите водяной знак TikTok перед загрузкой (алгоритм Instagram снижает охват видео с логотипом конкурента).</div>
-      </div>
-    </div>
-
-    <!-- IG: Истории -->
-    <div class="format-block" id="ig-stories">
-      <div class="fb-head">
-        <div class="fb-icon">📱</div>
-        <div class="fb-name">Истории (Stories)</div>
-        <div class="fb-tags"><span class="fb-tag hot">Для тёплой аудитории</span><span class="fb-tag">24 часа</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как делать сторис — Урок 2.5</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">до 60 сек</div></div>
-          <div class="spec"><div class="spec-label">Время жизни</div><div class="spec-val">24 часа</div><div class="spec-note">Лучшие — в «Актуальное» (Highlights)</div></div>
-          <div class="spec"><div class="spec-label">Интерактив</div><div class="spec-val">опросы, вопросы, ссылки, реакции</div></div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> первая сторис за день — самая важная. Если её закрыли — остальные алгоритм может не показать. Начинайте с вовлекающего: вопрос, интрига, необычное фото.</div>
-      </div>
-    </div>
-
-    <div class="platform-summary">
-      <div class="ps-eyebrow">Итог · Instagram*</div>
-      <div class="ps-title">Что главное на этой платформе</div>
-      <div class="ps-tips">
-        <div class="ps-tip"><strong>Карусель показывается дважды</strong> — тем кто не долистал и снова. Один из самых выгодных форматов по охвату.</div>
-        <div class="ps-tip"><strong>Reels до 60 сек</strong> продвигаются активнее длинных. Тот же файл что TikTok — без водяного знака.</div>
-        <div class="ps-tip"><strong>Сторис</strong> — для тёплой аудитории. Посты и Reels привлекают новых, сторис удерживают своих.</div>
-        <div class="ps-tip">Нужен <strong>VPN</strong> для работы в РФ. Учитывайте это при планировании публикаций.</div>
-      </div>
-      <div class="ps-action"><strong>Первый шаг:</strong> сделайте карусель из 5–7 слайдов на тему вашего блога. Обложка — крючок. Каждый слайд — одна мысль. Это самый высококонверсионный формат на старте.</div>
-    </div>
-  </div>
-
-  <!-- ═══════════════ YOUTUBE ═══════════════ -->
-  <div class="platform-section" id="youtube">
-    <div class="platform-header">
-      <div class="ph-icon" style="background:#FFF0F0;">▶️</div>
-      <div class="ph-info">
-        <div class="ph-name">YouTube</div>
-        <div class="ph-sub">65 млн пользователей в России · Замедлен с 2024 года</div>
-      </div>
-      <span class="ph-badge badge-slow-light">Замедлен в РФ</span>
-    </div>
-    <p class="platform-intro">YouTube остаётся крупнейшей видео-платформой в мире. Из-за замедления в РФ охваты у российской аудитории снизились, но платформа по-прежнему работает — особенно через VPN и мобильное приложение. Сильная сторона: поиск и долгая жизнь контента.</p>
-
-    <!-- YT: Shorts -->
-    <div class="format-block" id="yt-shorts">
-      <div class="fb-head">
-        <div class="fb-icon">⚡</div>
-        <div class="fb-name">Shorts</div>
-        <div class="fb-tags"><span class="fb-tag hot">Отдельная лента</span><span class="fb-tag">До 3 мин</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="lesson-ref">→ Как снимать видео — Урок 2.4</div>
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">до 3 мин</div><div class="spec-note">Оптимально: до 60 сек</div></div>
-          <div class="spec"><div class="spec-label">Формат</div><div class="spec-val">вертикальный</div><div class="spec-note">9:16, отдельная лента рекомендаций</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Short до 60 сек</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>Маша | Спорт для мам</div>
-              <div class="ex-text"><em>Будильник, коврик, рассвет</em><br><br><strong>Название:</strong> Мои 20 минут пока не проснулись дети 🌅<br><br><strong>Крючок в кадре:</strong> «Как мама 2 детей находит время на спорт»</div>
-              <div class="ex-meta">Тот же файл что TikTok — без водяного знака</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> Shorts живут в отдельной ленте — алгоритм может показать видео сотням тысяч людей даже у нового канала.</div>
-      </div>
-    </div>
-
-    <!-- YT: Длинное видео -->
-    <div class="format-block" id="yt-long">
-      <div class="fb-head">
-        <div class="fb-icon">🎥</div>
-        <div class="fb-name">Длинное видео</div>
-        <div class="fb-tags"><span class="fb-tag">Живёт годами</span><span class="fb-tag">Поисковый трафик</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Длина</div><div class="spec-val">до 12 часов</div><div class="spec-note">После верификации аккаунта</div></div>
-          <div class="spec"><div class="spec-label">Формат</div><div class="spec-val">горизонтальный</div><div class="spec-note">16:9</div></div>
-          <div class="spec"><div class="spec-label">Превью</div><div class="spec-val">1280×720 px</div><div class="spec-note">Решает кликнут или нет — важнее названия</div></div>
-          <div class="spec"><div class="spec-label">Описание</div><div class="spec-val">до 5000 зн.</div><div class="spec-note">Влияет на поиск — важны ключевые слова</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Видео 10–15 мин</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>Маша | Спорт для мам</div>
-              <div class="ex-text"><strong>Название:</strong> Как я вернулась к спорту после родов | Честно о том что работает<br><br>0:00 Вступление<br>1:30 Почему марафоны не работают<br>4:00 Моя система на 20 минут<br>8:00 Что изменилось за год</div>
-              <div class="ex-meta">Превью + название = клик · таймкоды обязательны</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip"><strong>Фишка:</strong> вложите 20% усилий в контент и 80% в превью и название. Видео на YouTube живёт годами — хорошее название будет приносить просмотры ещё долго после публикации.</div>
-      </div>
-    </div>
-
-    <!-- YT: Сообщество -->
-    <div class="format-block" id="yt-community">
-      <div class="fb-head">
-        <div class="fb-icon">💬</div>
-        <div class="fb-name">Сообщество (Community)</div>
-        <div class="fb-tags"><span class="fb-tag">От 500 подписчиков</span><span class="fb-tag">Как соцсеть</span></div>
-      </div>
-      <div class="fb-body">
-        <div class="specs">
-          <div class="spec"><div class="spec-label">Доступ</div><div class="spec-val">от 500 подписчиков</div></div>
-          <div class="spec"><div class="spec-label">Форматы</div><div class="spec-val">текст, фото, опрос</div><div class="spec-note">Как пост в соцсети</div></div>
-        </div>
-        <div class="ex-label">Пример</div>
-        <div class="ex-cards">
-          <div class="ex-card">
-            <div class="ex-type">Пост с опросом</div>
-            <div class="ex-inner">
-              <div class="author-row"><div class="ava">М</div>Маша | Спорт для мам</div>
-              <div class="ex-text">«Снимаю новое видео о спорте после родов. Что вам интереснее?»<br><br>📌 Как встать раньше без стресса<br>📌 Упражнения на 15 минут дома<br><br><em>[опрос]</em></div>
-              <div class="ex-meta">Вовлекает аудиторию до выхода видео</div>
-            </div>
-          </div>
-        </div>
-        <div class="tip">Вкладка «Сообщество» — способ общаться с аудиторией между видео. Хорошо работает для анонсов и опросов о будущем контенте.</div>
-      </div>
-    </div>
-
-    <div class="platform-summary">
-      <div class="ps-eyebrow">Итог · YouTube</div>
-      <div class="ps-title">Что главное на этой платформе</div>
-      <div class="ps-tips">
-        <div class="ps-tip"><strong>Превью и название</strong> важнее самого видео. Именно их видит человек до клика — от них зависит 80% результата.</div>
-        <div class="ps-tip"><strong>Shorts</strong> живут в отдельной ленте и могут дать большой охват новому каналу — тот же файл что TikTok.</div>
-        <div class="ps-tip">Видео на YouTube <strong>живёт годами</strong>. Хорошая статья или обзор будут приносить просмотры ещё долго.</div>
-        <div class="ps-tip">Из-за <strong>замедления в РФ</strong> часть аудитории использует VPN. Учитывайте это — охваты могут быть ниже чем раньше.</div>
-      </div>
-      <div class="ps-action"><strong>Первый шаг:</strong> снимите короткое видео до 60 секунд и выложите как Short. Потратьте столько же времени на название и превью — это важнее монтажа.</div>
-    </div>
-  </div>
-
-  <!-- FOOTNOTE -->
-  <div class="footnote">
-    * <strong>Instagram и Threads</strong> принадлежат компании Meta Platforms Inc., деятельность которой признана экстремистской и запрещена на территории Российской Федерации. Использование этих платформ в РФ осуществляется на усмотрение пользователя и может быть сопряжено с правовыми рисками. Информация приведена исключительно в образовательных целях.
-  </div>
-
-</main>
+<main class="main"><div class="intro"><div class="eyebrow">Бонусный гайд · Модуль 2 · Блогер с нуля</div><h1>Виды контента<br>на каждой <em>платформе</em></h1><p class="intro-lead">Вы уже выбрали тему блога. Теперь решите, что читателю важнее увидеть, прочитать или обсудить. Выберите свою площадку и посмотрите, как подать одну идею в разных форматах.</p>
+<nav class="jump"><a href="#vk">ВКонтакте</a><a href="#tg">Telegram</a><a href="#max">MAX</a><a href="#tiktok">TikTok</a><a href="#dzen">Дзен</a><a href="#instagram">Instagram*</a><a href="#youtube">YouTube</a><a href="#finish">Что сдать</a></nav>
+<div class="intro-callout"><div class="ic-card"><div class="ic-num">01</div><div class="ic-text"><strong>Начните с идеи.</strong> В уроке 1 Вы собираете темы. Возьмём одну из них — как найти время на движение в рабочий день.</div></div><div class="ic-card"><div class="ic-num">02</div><div class="ic-text"><strong>Выберите формат.</strong> В посте расскажите, что мешало. В ролике покажите, что помогло. В истории спросите о привычках читателей.</div></div></div>
+<div class="intro-note">Интерфейсы и функции приложений могут меняться. Перед публикацией проверьте, какие возможности есть в Вашем аккаунте.</div>
+<p class="rep"><b>Ориентиры для съёмки и оформления</b><br>Для вертикального видео или истории удобно взять кадр 9:16 (1080 × 1920). Для квадратной карточки — 1080 × 1080. Оставьте поля под кнопки и подписи. Проверьте, как выглядит публикация на телефоне. <a href="carousel.html">Гайд по каруселям</a> · <a href="screencasts.html">Скринкасты по обработке фото и видео</a></p></div><div class="platform-section" id="vk"><div class="platform-header"><div class="ph-icon">🔵</div><div class="ph-info"><div class="ph-name">ВКонтакте</div><div class="ph-sub">Пост, клип или история</div></div></div><p class="platform-intro">Во ВКонтакте можно рассказать одну историю в нескольких форматах. Для начала выберите тот, в котором легче передать главную мысль. В рекомендациях учитывается оригинальность материала. Сам по себе вопрос в конце поста не гарантирует охват.</p>
+<div class="format-block" id="vk-text"><div class="fb-head"><div class="fb-icon">01</div><div class="fb-name">Текст и фото</div></div><div class="fb-body"><div class="lesson-ref">Урок 2 · Посты</div><p>Начните с конкретной ситуации. Добавьте фото, которое помогает её представить. Если снимков несколько, проверьте, как они расположились в ленте и читается ли текст на каждом.</p><div class="rep"><strong>Пример</strong><br>«Планировала часовую тренировку, а успела только размяться. Раньше я бы даже не начала». На фото — коврик у рабочего стола.</div></div></div>
+<div class="format-block" id="vk-clips"><div class="fb-head"><div class="fb-icon">02</div><div class="fb-name">Клипы</div></div><div class="fb-body"><div class="lesson-ref">Урок 4 · Практикум по съёмке</div><p>Снимите вертикально. В первом кадре покажите действие, затем два-три этапа и результат. Если говорите в кадре, проверьте субтитры без звука.</p><div class="rep"><strong>Пример</strong><br>Таймер на десять минут → два упражнения → звонок будильника. В финале спросите, что зритель успевает за такой перерыв.</div></div></div>
+<div class="format-block" id="vk-stories"><div class="fb-head"><div class="fb-icon">03</div><div class="fb-name">Истории</div></div><div class="fb-body"><div class="lesson-ref">Урок 5 · Истории</div><p>Оставьте на кадре короткую фразу. Для ответа выберите доступную наклейку или предложите зрителям оставить реакцию.</p><div class="rep"><strong>Пример</strong><br>Фото кроссовок и вопрос «Кто сегодня тоже идёт пешком хотя бы одну остановку?»</div></div></div>
+<div class="format-block" id="vk-podcast"><div class="fb-head"><div class="fb-icon">04</div><div class="fb-name">Подкасты</div></div><div class="fb-body"><div class="lesson-ref">Урок 2 · Посты</div><p>Если в сообществе доступен раздел подкастов, разверните личный пост в аудиорассказ. Назовите тему в начале, опишите один эпизод и подведите итог.</p><div class="rep"><strong>Пример</strong><br>«Почему я перестала ждать свободного часа» — рассказ о первой короткой тренировке. В описании укажите, что слушатель сможет попробовать сам.</div></div></div>
+<div class="platform-summary"><div class="ps-eyebrow">ВКонтакте</div><div class="ps-title">Перед публикацией</div><div class="ps-action">Начните с одного снимка и подписи. Если по фото сложно понять движение, снимите его для клипа.</div></div><p class="src"><a href="https://vk.company.ru/ru/press/releases/12318/">ВКонтакте об оригинальном контенте</a></p></div>
+<div class="platform-section" id="tg"><div class="platform-header"><div class="ph-icon">✈️</div><div class="ph-info"><div class="ph-name">Telegram</div><div class="ph-sub">Канал, лента и общение с читателями</div></div></div><p class="platform-intro">Пост могут увидеть в канале, пересылке или ленте каналов, если она доступна читателю. В разделе «Для вас» могут встречаться и незнакомые каналы. Поэтому дайте контекст в первых строках. Отдельно Telegram подбирает похожие публичные каналы по пересечению аудиторий.</p>
+<div class="format-block" id="tg-text"><div class="fb-head"><div class="fb-icon">01</div><div class="fb-name">Текст и фото</div></div><div class="fb-body"><div class="lesson-ref">Урок 2 · Посты</div><p>Для короткой истории подойдёт фото с подписью. Несколько снимков можно отправить альбомом. Если в расширенном редакторе статьи доступна карусель, проверьте перелистывание в предпросмотре.</p><div class="rep"><strong>Пример</strong><br>«Пробую неделю ходить пешком после обеда. На третий день выяснилось, что сложнее всего отойти от компьютера». Дальше покажите три фото маршрута.</div></div></div>
+<div class="format-block" id="tg-kruzhok"><div class="fb-head"><div class="fb-icon">02</div><div class="fb-name">Кружок</div></div><div class="fb-body"><div class="lesson-ref">Урок 3 · Мобильная съёмка</div><p>Запишите короткое видеосообщение. Держите лицо ближе к центру, у краёв круг обрежет часть кадра. Важные слова можно повторить отдельной строкой.</p><div class="rep"><strong>Пример</strong><br>Покажите, что Вы уже на улице, и расскажите, какая маленькая хитрость помогла сегодня выйти.</div></div></div>
+<div class="format-block" id="tg-voice"><div class="fb-head"><div class="fb-icon">03</div><div class="fb-name">Голосовое сообщение</div></div><div class="fb-body"><div class="lesson-ref">Урок 2 · Посты</div><p>Когда важны интонация и эмоция, запишите одну мысль голосом. Рядом напишите тему, чтобы читатель мог решить, когда послушать.</p><div class="rep"><strong>Пример</strong><br>«За минуту расскажу, как я договорилась с коллегой о прогулках в обед».</div></div></div>
+<div class="format-block" id="tg-stories"><div class="fb-head"><div class="fb-icon">04</div><div class="fb-name">Истории</div></div><div class="fb-body"><div class="lesson-ref">Урок 5 · Истории</div><p>У личного профиля и канала разные условия публикации. Для канала проверьте уровень, голоса и права администратора. Если публикация недоступна, задайте тот же вопрос в посте с опросом.</p><div class="rep"><strong>Пример</strong><br>«Что Вам помогает выйти на прогулку?» Варианты — компания, музыка, привычный маршрут.</div></div></div>
+<div class="platform-summary"><div class="ps-eyebrow">Telegram</div><div class="ps-title">Перед публикацией</div><div class="ps-action">Перечитайте начало поста глазами человека, который впервые увидел Вас в ленте. Понятно ли, о каком опыте Вы рассказываете?</div></div><p class="src"><a href="https://telegram.org/blog/similar-channels/ru">Telegram о похожих каналах</a> · <a href="https://telegram.org/blog/channel-stories/ru">Истории каналов</a></p></div>
+<div class="platform-section" id="max"><div class="platform-header"><div class="ph-icon">🟠</div><div class="ph-info"><div class="ph-name">MAX</div><div class="ph-sub">Публикации в канале</div></div></div><p class="platform-intro">Проверьте, кому виден Ваш канал. В приватный канал читатели попадают по приглашению или с одобрения администратора. Для проверки задания из закрытого канала удобно сохранить скриншот. План из 20 публикаций помогает выработать привычку. Попадание в рекомендации он не гарантирует.</p>
+<div class="format-block" id="max-text"><div class="fb-head"><div class="fb-icon">01</div><div class="fb-name">Текст и фото</div></div><div class="fb-body"><div class="lesson-ref">Урок 2 · Посты</div><p>Объясните в первой строке, что видно на снимке и почему Вы его выбрали. Разделите длинную подпись на короткие абзацы.</p><div class="rep"><strong>Пример</strong><br>«Эта сумка три дня простояла у двери. Сегодня я всё-таки взяла её с собой». Дальше расскажите, что помогло.</div></div></div>
+<div class="format-block" id="max-video"><div class="fb-head"><div class="fb-icon">02</div><div class="fb-name">Видео и кружок</div></div><div class="fb-body"><div class="lesson-ref">Урок 3 · Мобильная съёмка</div><p>Если в канале доступен кружок, используйте его для короткого обращения. Для движения в полный рост удобнее обычное видео. Проверьте, не обрезаны ли руки и ноги.</p><div class="rep"><strong>Пример</strong><br>Покажите, как освобождаете место для тренировки в маленькой комнате.</div></div></div>
+<div class="format-block" id="max-interactive"><div class="fb-head"><div class="fb-icon">03</div><div class="fb-name">Опрос или голосовое сообщение</div></div><div class="fb-body"><div class="lesson-ref">Урок 5 · Истории</div><p>Выберите доступный способ ответа. Если кнопки опроса нет, предложите проголосовать реакцией. Голосовое сообщение сопроводите коротким пояснением.</p><div class="rep"><strong>Пример</strong><br>«Что показать завтра? 👍 — разминку за столом, ❤️ — прогулку в обед».</div></div></div>
+<div class="platform-summary"><div class="ps-eyebrow">MAX</div><div class="ps-title">Перед публикацией</div><div class="ps-action">Проверьте, сможет ли читатель выполнить Вашу просьбу. Если предлагаете оставить реакцию, убедитесь, что она включена.</div></div><p class="src"><a href="https://help.max.ru/help/channels/sozdanie_kanala/kak_sozdat_privatnyi_kanal_v_max?from=navigation">Справка MAX о приватных каналах</a></p></div>
+<div class="platform-section" id="tiktok"><div class="platform-header"><div class="ph-icon">🎵</div><div class="ph-info"><div class="ph-name">TikTok</div><div class="ph-sub">Короткие сюжеты и фотоподборки</div></div></div><p class="platform-intro">Если в Вашем аккаунте доступна публикация, выберите подходящий формат. TikTok учитывает, среди прочего, время просмотра, досмотры, пропуски и реакции. Даже ответ на популярное видео не гарантирует показ его аудитории.</p>
+<div class="format-block" id="tiktok-video"><div class="fb-head"><div class="fb-icon">01</div><div class="fb-name">Видео</div></div><div class="fb-body"><div class="lesson-ref">Урок 4 · Практикум по съёмке</div><p>Начните с наглядной детали. Оставьте кадры, которые помогают понять, как Вы получили результат.</p><div class="rep"><strong>Пример</strong><br>Покажите свободную полку у двери, затем сложите на неё всё, что понадобится утром для пробежки.</div></div></div>
+<div class="format-block" id="tiktok-carousel"><div class="fb-head"><div class="fb-icon">02</div><div class="fb-name">Карусель</div></div><div class="fb-body"><div class="lesson-ref">Урок 2 · Посты</div><p>Если хочется дать читателю время рассмотреть детали, соберите фото по порядку. Проверьте, не перекрывают ли кнопки подписи.</p><div class="rep"><strong>Пример</strong><br>Первое фото — «Что беру на прогулку в дождь». Дальше по одному предмету с объяснением, чем он выручает.</div></div></div>
+<div class="format-block" id="tiktok-stories"><div class="fb-head"><div class="fb-icon">03</div><div class="fb-name">Истории</div></div><div class="fb-body"><div class="lesson-ref">Урок 5 · Истории</div><p>Если доступны истории, покажите продолжение основного сюжета и предложите зрителям ответить.</p><div class="rep"><strong>Пример</strong><br>После подборки покажите мокрую дорожку и спросите, что читатели берут с собой в дождь.</div></div></div>
+<div class="platform-summary"><div class="ps-eyebrow">TikTok</div><div class="ps-title">Перед публикацией</div><div class="ps-action">Посмотрите ролик без звука. Если сюжет потерялся, добавьте короткую подпись к ключевому моменту.</div></div><p class="src"><a href="https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content">TikTok о рекомендациях</a></p></div>
+<div class="platform-section" id="dzen"><div class="platform-header"><div class="ph-icon">🔮</div><div class="ph-info"><div class="ph-name">Дзен</div><div class="ph-sub">Статьи, посты и видео</div></div></div><p class="platform-intro">Подберите формат по объёму истории. Для подробного опыта с несколькими этапами подойдёт статья. Для одной мысли или наблюдения хватит поста. Заголовок и обложка должны точно передавать содержание.</p>
+<div class="format-block" id="dzen-article"><div class="fb-head"><div class="fb-icon">01</div><div class="fb-name">Статья</div></div><div class="fb-body"><div class="lesson-ref">Урок 2 · Посты</div><p>Вынесите в заголовок задачу читателя. Разделите опыт на этапы с подзаголовками. Если использовали ИИ для черновика, проверьте факты и добавьте свои наблюдения.</p><div class="rep"><strong>Пример</strong><br>«Как я нашла время на прогулку в рабочий день». Что мешало → какие три варианта я попробовала → какой прижился и почему.</div></div></div>
+<div class="format-block" id="dzen-post"><div class="fb-head"><div class="fb-icon">02</div><div class="fb-name">Короткий пост</div></div><div class="fb-body"><div class="lesson-ref">Урок 2 · Посты</div><p>Возьмите один эпизод из будущей статьи. Добавьте фото и закончите конкретным вопросом.</p><div class="rep"><strong>Пример</strong><br>«Стоило перенести прогулку на обед, и я впервые вышла три дня подряд. А в какое время Вам проще выбраться из дома?»</div></div></div>
+<div class="format-block" id="dzen-video"><div class="fb-head"><div class="fb-icon">03</div><div class="fb-name">Видео и ролики</div></div><div class="fb-body"><div class="lesson-ref">Урок 4 · Практикум по съёмке</div><p>Выберите кадр под сюжет. Для обзора комнаты удобно снимать горизонтально, для короткой демонстрации на телефоне — вертикально.</p><div class="rep"><strong>Пример</strong><br>Покажите место для занятий до и после перестановки. Расскажите, что пришлось убрать и сколько времени это заняло.</div></div></div>
+<div class="platform-summary"><div class="ps-eyebrow">Дзен</div><div class="ps-title">Перед публикацией</div><div class="ps-action">Проверьте заголовок. Если обещали показать три способа, читатель должен найти в материале все три.</div></div></div>
+<div class="platform-section" id="instagram"><div class="platform-header"><div class="ph-icon">📸</div><div class="ph-info"><div class="ph-name">Instagram*</div><div class="ph-sub">Посты, Reels и истории</div></div></div><p class="platform-intro">В ленте, рекомендациях и историях публикации отбираются по-разному. Система оценивает, что может заинтересовать конкретного человека, учитывая в том числе его прошлые взаимодействия. Универсальной формулы охвата нет.</p>
+<div class="format-block" id="ig-post"><div class="fb-head"><div class="fb-icon">01</div><div class="fb-name">Пост или карусель</div></div><div class="fb-body"><div class="lesson-ref">Урок 2 · Посты</div><p>Одна фотография с подписью подойдёт для короткого наблюдения. Для длинной истории, подборки или пошагового разбора удобна карусель. Если человек не стал листать, Instagram* может снова показать публикацию с другой карточки. Повторный показ и удвоение охвата не гарантированы.</p><div class="rep"><strong>Пример</strong><br>Обложка — «Почему я бросала бег три раза». Вторая карточка — «Каждый раз начинала с пяти километров». Дальше покажите, что изменили и как это помогло.</div></div></div>
+<div class="format-block" id="ig-reels"><div class="fb-head"><div class="fb-icon">02</div><div class="fb-name">Reels</div></div><div class="fb-body"><div class="lesson-ref">Урок 4 · Практикум по съёмке</div><p>В первом кадре покажите, ради чего стоит досмотреть ролик. Выберите длительность по сюжету. Сохраните чистый исходник, чтобы адаптировать подписи для разных площадок.</p><div class="rep"><strong>Пример</strong><br>«Как я перешла от нуля к первой пробежке». Чередуйте кадры ходьбы и бега, в конце покажите, как Вы себя чувствовали.</div></div></div>
+<div class="format-block" id="ig-stories"><div class="fb-head"><div class="fb-icon">03</div><div class="fb-name">Истории</div></div><div class="fb-body"><div class="lesson-ref">Урок 5 · Истории</div><p>Для одного вопроса хватит одного кадра. Если показываете процесс, разбейте его на несколько понятных эпизодов.</p><div class="rep"><strong>Пример</strong><br>Фото после пробежки и опрос «С чего Вам проще начать — с ходьбы или короткого бега?»</div></div></div>
+<div class="platform-summary"><div class="ps-eyebrow">Instagram*</div><div class="ps-title">Перед публикацией</div><div class="ps-action">Проверьте, понятна ли вторая карточка сама по себе. Уберите фразы вроде «А вот и причина», если без обложки теряется смысл.</div></div><p class="src"><a href="https://about.fb.com/news/2023/06/how-ai-ranks-content-on-facebook-and-instagram/">Как формируются рекомендации Instagram*</a> · <a href="https://www.socialmediatoday.com/news/ig-chief-recommends-posting-carousels-improve-reach/730232/">Разъяснение о повторном показе каруселей</a></p></div>
+<div class="platform-section" id="youtube"><div class="platform-header"><div class="ph-icon">▶️</div><div class="ph-info"><div class="ph-name">YouTube</div><div class="ph-sub">Shorts, длинное видео и записи</div></div></div><p class="platform-intro">В рекомендациях Shorts учитывается, выбирают ли зрители просмотр, как долго смотрят и как оценивают видео. Сравнивайте похожие ролики между собой. Удачный результат одного ролика не обещает такого же результата следующему.</p>
+<div class="format-block" id="yt-shorts"><div class="fb-head"><div class="fb-icon">01</div><div class="fb-name">Shorts</div></div><div class="fb-body"><div class="lesson-ref">Урок 4 · Практикум по съёмке</div><p>Для короткого вертикального ролика выберите одно действие. Покажите результат в начале и объясните, как его повторить.</p><div class="rep"><strong>Пример</strong><br>В кадре готовый уголок для занятий. Дальше за три шага покажите, как разместили всё на одном квадратном метре.</div></div></div>
+<div class="format-block" id="yt-long"><div class="fb-head"><div class="fb-icon">02</div><div class="fb-name">Длинное видео</div></div><div class="fb-body"><div class="lesson-ref">Урок 4 · Практикум по съёмке</div><p>Если нужно объяснить выбор, разобрать ошибки и ответить на вопросы, составьте план по главам. Отметьте время начала каждой части в описании.</p><div class="rep"><strong>Пример</strong><br>«Неделя тренировок дома». Что подготовила, как меняла расписание, что получилось и что решила оставить.</div></div></div>
+<div class="format-block" id="yt-community"><div class="fb-head"><div class="fb-icon">03</div><div class="fb-name">Записи сообщества</div></div><div class="fb-body"><div class="lesson-ref">Урок 5 · Истории</div><p>Если доступна вкладка с записями, опубликуйте фото или опрос. Свяжите его с темой следующего выпуска.</p><div class="rep"><strong>Пример</strong><br>«Что разобрать подробнее — как найти время или как подобрать место для занятий?»</div></div></div>
+<div class="platform-summary"><div class="ps-eyebrow">YouTube</div><div class="ps-title">Перед публикацией</div><div class="ps-action">Сформулируйте один вопрос зрителя, на который отвечает Ваш ролик. Проверьте, получает ли он ответ к финалу.</div></div><p class="src"><a href="https://support.google.com/youtube/answer/11914225?hl=ru">YouTube о подборе Shorts</a></p></div><div class="cross-box" id="finish"><h2>Что сдать в конце модуля</h2><div class="rep"><b>1. Текстовый пост.</b> Ссылка или скриншот одного опубликованного поста.</div><div class="rep"><b>2. Фото, видео или история.</b> Ссылка или скриншот одной публикации. Сохраните скриншот истории до её исчезновения.</div><div class="rep"><b>3. Короткий вывод.</b> Что далось легче, чем Вы ожидали? Что оказалось сложным?</div><p>Отправьте ответ в GetCourse под итоговым заданием модуля 2. По желанию соберите материалы в рабочей тетради и пришлите туда же ссылку на заполненную копию. Проверьте, что куратор может её открыть.</p></div>
+<div class="footnote">* Instagram принадлежит компании Meta Platforms Inc., признанной экстремистской организацией, деятельность которой запрещена на территории Российской Федерации.</div></main>
 </div>
 
 <script>
@@ -1210,3 +387,4 @@ sections.forEach(s => observer.observe(s));
 </script>
 </body>
 </html>
+
