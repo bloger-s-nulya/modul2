@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="yandex" content="noindex, nofollow, noarchive">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как сделать карусель · Блогер с нуля</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:            #FFFFFF;
+    --bg-soft:       #F5F6F7;
+    --bg-muted:      #EDEEF0;
+    --ink:           #1A1A1A;
+    --ink-2:         #4A4D52;
+    --ink-3:         #8A8E94;
+    --line:          #E4E6E9;
+    --accent:        #C4F542;
+    --accent-strong: #B8E83D;
+    --accent-ink:    #0F1A00;
+    --font-display:  'Unbounded', ui-sans-serif, system-ui, sans-serif;
+    --font-body:     'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-mono:     'JetBrains Mono', ui-monospace, monospace;
+    --radius-sm:     10px;
+    --radius-md:     16px;
+    --radius-lg:     24px;
+    --radius-pill:   999px;
+    --shadow-sm:     0 1px 2px rgba(16,18,20,.04), 0 1px 1px rgba(16,18,20,.03);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+body{font: 18px/1.68 var(--font-body);color:var(--ink);overflow-wrap:anywhere}
+.wrap{max-width:880px;margin:auto}
+section,header,footer{padding:clamp(36px,5vw,68px) max(5vw,20px)}
+header,#task{background:var(--ink);color:white}
+header{background:radial-gradient(ellipse at 92% -55%,#47572a,transparent 63%),#171917}
+.label{display:block;font:600 13px/1.6 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+header .label,#task .label{color:var(--accent)}
+h1,h2{font:600 clamp(24px,3.5vw,36px)/1.29 var(--font-display);letter-spacing:-.035em;text-wrap:balance;margin-bottom:24px}
+h1 span{color:var(--accent);white-space:nowrap}
+h3,summary{font:700 21px/1.4 var(--font-body);text-wrap:pretty}
+p{margin:12px 0}p:last-child{margin-bottom:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover{ text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #5078d1;outline-offset:3px}
+nav{padding:12px;border-bottom:1px solid var(--line);background:white}
+nav .wrap{display:flex;flex-wrap:wrap;gap:2px;justify-content:space-between}
+nav a,.btn{padding:9px 8px;display:inline-block;text-decoration:none;font-weight:700;border-radius:var(--radius-sm)}
+nav a{font-size:17px}nav a:hover,.btn,nav a:last-child{color:var(--ink);background:var(--accent)}
+.btn{margin-top:20px;padding:12px 18px}
+.section-alt,footer{background:var(--bg-soft)}
+.section-title-hl{background:linear-gradient(transparent 76%,var(--accent) 76%,var(--accent) 95%,transparent 95%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{padding:20px;background:var(--bg-soft);border-radius:var(--radius-md);margin-top:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+article{background:white;border:1px solid var(--line);border-radius:var(--radius-md);padding:22px}
+article p+p,.row,details,label{border-top:1px solid #daddde;padding-top:16px}
+.row,details{padding:20px 0}
+.num{display:inline-block;margin-right:12px;font:500 15px/2 var(--font-mono);background:var(--accent);color:var(--ink);border-radius:9px;padding:1px 9px;vertical-align:2px}
+summary,label{cursor:pointer}
+label{display:flex;align-items:flex-start;gap:14px;padding:15px 0}
+input[type=checkbox]{flex:none;width:23px;height:23px;accent-color:#456209;margin-top:4px}
+progress{display:block;width:100%;height:12px;accent-color:#597715;margin:12px 0 24px}
+dt{font-weight:700;margin-top:18px}dd{margin-top:4px}
+#task h3{margin-top:24px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}body{font-size:17px}nav .wrap{justify-content:flex-start}nav a{padding:8px}article,.note{padding:17px}h3,summary{font-size:20px}}
+@media print{body{font-size:12pt}header,section,footer{padding:16pt 0}nav,.btn{display:none}article,.row,details,label,.note{break-inside:avoid}*{color:black!important;background:white!important}}
+.next{background:#f0f2f4;border-radius:12px;padding:14px 18px;margin-top:16px}.section-alt .next{background:white}#summary{padding-bottom:42px}
+
+h1 span{white-space:normal}
+section,article,.jump{scroll-margin-top:18px}
+h3{margin-top:22px}article h3,.note h3{margin-top:0}
+nav .wrap{justify-content:center;column-gap:8px}
+nav a{font-size:16px}
+.grid>*{min-width:0}
+.section-alt .note{background:white}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.pick{cursor:pointer;max-width:100%}
+button{border:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.actions>*{margin:0}
+.btn{font-weight:700;line-height:1.4}
+.btn:hover{background:#b8e83d}
+.alt{background:white;box-shadow:inset 0 0 0 1px #aab1ac}
+label:not(.check){display:block;padding:0;border:0;font-weight:700;margin:14px 0 6px}
+input:not([type=checkbox]),textarea,select{background:white;width:100%;border:1px solid #808680;padding:11px 13px;border-radius:10px;min-width:0;display:block;color:var(--ink);line-height:1.45}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#636965;opacity:1}
+/* Списки и словари модуля 1 */
+main dl{margin:20px 0;display:block}
+main dl dt{position:relative;padding:18px 0 0 27px;margin:0;font-weight:800;line-height:1.35;break-after:avoid;overflow-wrap:anywhere}
+main dl dt::before,main ul>li::before{content:"";position:absolute;left:2px;top:calc(18px + .675em - 6px);width:12px;height:12px;border-radius:50%;background:#d4f659;border:2px solid #252b20;box-sizing:border-box}
+main dl dd{margin:5px 0 0;padding:0 0 18px 27px;line-height:1.55}
+main dl dd+dt{border-top:1px solid #cbd0c8}
+main dl dt:first-child{padding-top:0}
+main dl dt:first-child::before{top:calc(.675em - 6px)}
+main dl dd:last-child{padding-bottom:0}
+main ul,main #answer ul{list-style:none;padding-left:0}
+main ul>li{position:relative;padding-left:27px;margin:12px 0;line-height:1.5}
+main ul>li::before{top:calc(.75em - 6px)}
+@media print{main dl dt::before,main ul>li::before{print-color-adjust:exact}}
+h1{font-size:clamp(25px,4vw,46px)}
+h1 span{display:block}h3{margin-bottom:10px}
+#hints{white-space:pre-line}.intro{max-width:740px}.small,footer{font-size:16px}
+.example{max-width:710px;margin:26px auto;background:white;border-radius:20px;padding:clamp(18px,4vw,36px);border:1px solid var(--line)}
+.author{display:flex;align-items:center;gap:14px;font-weight:800;margin-bottom:22px}
+.author svg{width:55px;flex:none;border-radius:50%}
+.example .author b{display:block;font:500 13px var(--font-mono);color:#576150;margin-top:4px}
+dialog{margin:auto;padding:24px;width:min(90%,600px);border:0;border-radius:16px}dialog::backdrop{background:#0007}
+#post{min-height:390px;line-height:1.6}
+
+[hidden]{display:none!important}
+
+[hidden]{display:none!important}
+nav{padding:12px 24px}
+nav .wrap{max-width:1080px;display:block}
+#sections{display:flex;gap:4px;justify-content:space-between;align-items:center;flex-wrap:nowrap}
+#sections a{white-space:nowrap;flex-shrink:0}
+.navToggle{display:none}
+@media(max-width:1030px){
+nav{padding:10px max(5vw,20px)}
+nav .wrap{max-width:880px}
+.navToggle{display:flex;align-items:center;justify-content:space-between;font-weight:800;width:100%;background:white;padding:5px 0;min-height:46px;line-height:1.4}
+.navToggle span:last-child{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:24px;line-height:1;padding-bottom:6px;background:var(--accent)}
+.navToggle[aria-expanded=true] span:last-child{transform:rotate(180deg)}
+#sections{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;border-top:1px solid var(--line);padding:10px 0 3px;margin-top:7px}
+#sections a{white-space:normal}
+.navToggle[aria-expanded=false]+#sections{display:none}
+}
+@media(max-width:340px){#sections{grid-template-columns:1fr}}
+
+.hint{font-size:16px;color:#495050}
+article p+p{padding:0;border:0}
+#task a{color:var(--accent)}
+#task a.btn{color:var(--ink)}
+.note a{font-weight:700}
+.row h3{margin:0 0 10px}
+button:disabled{opacity:.55}
+header h1{letter-spacing:-.04em}
+@media(max-width:600px){.actions .btn{width:100%;text-align:center}.actions{margin-top:18px}}
+
+h1 span{display:block}.series{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.series button{padding:9px 16px;border-radius:10px;background:#fff;border:1px solid #bbb}.series [aria-pressed=true]{background:var(--accent);border-color:transparent}canvas{display:block;width:100%;height:auto;border-radius:17px;max-width:435px;margin:auto}ol{padding-left:1.6em}li{margin:12px 0;padding-left:5px}li::marker{font-weight:800;color:#527000}textarea{resize:vertical}#editor .grid{align-items:start}#editor .grid label:first-child{margin-top:0}#editor .btn{margin-top:10px}#error{color:#982113}#upload{font-size:15px}#task li::marker{color:var(--accent)}#task{background:#1a1a1a}#task a:not(.btn){color:white}footer a{display:inline-block;margin:5px 12px 5px 0}
+.quick{margin-top:22px;display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center}.sample{container-type:inline-size}.slide{display:flex;flex-direction:column;justify-content:end;position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;padding:7%;background:url(images/anna-feed.jpg) center/300% 300%;font-size:5.4cqw;line-height:1.4}.slide b{font-size:7.2cqw;line-height:1.2}.p1 b{background:#101610dd;color:white;border-radius:9px;padding:5%}.memo{background:#f6f6f2;justify-content:center;color:#191919}.memo:before{content:"ЗАМЕТКИ";font-size:4cqw;color:#896419;letter-spacing:.1em;margin-bottom:7%}.paper{background:#d0bb9f;justify-content:center}.paper b{display:grid;place-items:center;text-align:center;padding:10%;aspect-ratio:1;background:#fff8bf;transform:rotate(-4deg);box-shadow:0 6px 15px #20160535;font:italic 700 8cqw/1.3 Georgia,serif}.flip{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:16px}.flip button{background:var(--accent);font-size:23px;width:48px;height:44px;border-radius:12px}.flip button:disabled{background:#eee;cursor:auto}@media(max-width:740px){.quick{grid-template-columns:1fr}.quick>div{min-width:0}}
+</style></head><body><header id="top"><div class="wrap"><div class="label">FitStars · Блогер с нуля · Модуль 2 · Гайд</div><h1>Как сделать карусель<span>От текста до готовых карточек</span></h1><p>У Вас есть пост с несколькими советами, короткая история или фотографии процесса? Разложите их на карточки, которые читатель сможет перелистывать в своём темпе.</p></div></header>
+<nav><div class="wrap"><div id="sections"><a href="#story">Сюжет</a><a href="#quick">Без макета</a><a href="#design">Дизайн</a><a href="#editor">Редактор</a><a href="#tg">Telegram</a><a href="#vk">ВК</a><a href="#inst">Instagram*</a><a href="#task">Проверка</a></div></div></nav>
+<main><section id="story"><div class="wrap"><div class="label">01 · Сюжет</div><h2>Одна мысль на карточку</h2><p>Карточка — отдельная картинка с текстом или фотографией. Когда читатель листает несколько таких картинок внутри публикации, получается карусель.</p>
+<p><b>Что читатель сможет сделать после Вашего поста?</b> Анна хочет помочь тем, кто собирается тренироваться с утра, но каждый раз откладывает. Вот её черновик.</p>
+<div class="note">«Пока я двигала стол, искала тренировку и прикидывала, успею ли до пробуждения сына, утро заканчивалось. Теперь у меня с вечера свободно место, открыто занятие в телефоне, а на утро есть договор с собой — хотя бы пять минут».</div>
+<h3>Как получились пять карточек</h3><dl><dt>Обложка · Как я вернула тренировки в своё утро</dt><dd>Три решения для тех, кто вечно спешит</dd><dt>Первое действие · Освободила место</dt><dd>Раньше я начинала с уборки. Теперь с вечера сдвигаю стол и оставляю место под коврик.</dd><dt>Второе действие · Выбрала занятие с вечера</dt><dd>Утром открываю сохранённое видео и сразу начинаю.</dd><dt>Третье действие · Договорилась с собой о пяти минутах</dt><dd>Если сын проснулся раньше, я всё равно успела начать. А завтра попробую снова.</dd><dt>Вопрос читателю · Что больше всего мешает Вам начать?</dt><dd>Мало места, трудно выбрать тренировку или не хватает времени?</dd></dl>
+<p>Для подписи оставьте личную деталь, которая дополнит серию. Например, «Сегодня на шестой минуте сын принёс паровозик, и коврик стал железной дорогой. Раньше я бы решила, что тренировка сорвалась».</p></div></section>
+<section id="quick"><div class="wrap"><div class="label">Три идеи для телефона</div><h2>Как собрать карусель без макета</h2><p>Для этих вариантов хватит камеры, заметок и галереи. Полистайте примеры стрелками. Для каждой серии можно выбрать своё количество кадров.</p>
+<article class="quick"><div><h3><span class="num">01</span>Фотообложка и скриншоты заметок</h3><p><b>Подойдёт, когда уже есть текст с советами.</b></p><p>Откройте фото в галерее, выберите «Изменить» и найдите разметку или инструмент «Текст». Напишите короткий заголовок на свободном участке. Сохраните копию.</p><p>В «Заметках» сделайте по одной записи на каждый совет. Первую строку выделите жирным. Увеличьте шрифт, спрячьте клавиатуру и сделайте скриншот. Обрежьте панель телефона, названия папок и всё личное. Проверьте, чтобы у всех скриншотов были одинаковые поля.</p></div><div><div class="sample"><div class="slide p1"  style="background-position:50% 0%" role="img" aria-label="Как я освободила утро для тренировки"><b>Как я освободила утро для тренировки</b></div><div class="slide memo" hidden ><b>1. Готовлю место</b><p>До того как лечь спать, сдвигаю стол. Утром мне остаётся только раскатать коврик.</p></div><div class="slide memo" hidden ><b>2. Выбираю занятие</b><p>Вечером решаю, что буду делать. Иначе все свободные минуты уходят на поиск.</p></div><div class="slide memo" hidden ><b>3. Начинаю с пяти минут</b><p>Если успею больше — отлично. А если нет, то я уже позанималась.</p></div></div><div class="flip"><button aria-label="Назад · Фотообложка и скриншоты заметок" disabled>←</button><span aria-live="polite">1 из 4</span><button aria-label="Дальше · Фотообложка и скриншоты заметок">→</button></div></div></article><article class="quick"><div><h3><span class="num">02</span>Фотоистория без надписей</h3><p><b>Подойдёт, когда перемены видны на снимках.</b></p><p>Снимите место, действие и деталь, которая меняет смысл истории. Оставьте фотографии чистыми. В галерее выберите их в том порядке, в котором хотите рассказать историю.</p><p>Всю историю напишите в подписи. «1. Освободила полкомнаты. 2. Зашнуровала кроссовки. 3. А у сына на коврик были другие планы. На каком фото Вы узнали своё утро?»</p></div><div><div class="sample"><div class="slide p4"  style="background-position:50% 50%" role="img" aria-label="Коврик в комнате"></div><div class="slide p3" hidden style="background-position:0% 50%" role="img" aria-label="Руки завязывают шнурки"></div><div class="slide p1" hidden style="background-position:50% 0%" role="img" aria-label="Паровозик на коврике"></div></div><div class="flip"><button aria-label="Назад · Фотоистория без надписей" disabled>←</button><span aria-live="polite">1 из 3</span><button aria-label="Дальше · Фотоистория без надписей">→</button></div></div></article><article class="quick"><div><h3><span class="num">03</span>От руки на бумаге</h3><p><b>Подойдёт для личной заметки, списка или короткого вопроса.</b></p><p>Возьмите три листка и тёмный маркер. На каждом крупно напишите одну фразу. Положите листок у окна и снимите сверху.</p><p>Меняйте только листки. Держите телефон на одной высоте, чтобы буквы оставались одного размера. Откройте снимки рядом в галерее и проверьте, что тень от руки не закрывает слова.</p></div><div><div class="sample"><div class="slide paper"  ><b>Что я говорила себе в понедельник?</b></div><div class="slide paper" hidden ><b>«У меня нет целого часа»</b></div><div class="slide paper" hidden ><b>А если начать с пяти минут?</b></div></div><div class="flip"><button aria-label="Назад · От руки на бумаге" disabled>←</button><span aria-live="polite">1 из 3</span><button aria-label="Дальше · От руки на бумаге">→</button></div></div></article>
+<p class="hint">Это учебные макеты. Фотографии созданы с помощью ИИ. Для записей от руки показаны примеры фраз.</p></div></section><section id="design" class="section-alt"><div class="wrap"><div class="label">02 · Дизайн</div><h2>На однотонном фоне или на фото?</h2><div class="grid"><article><h3>На однотонном фоне</h3><p>Для инструкции, списка или цитаты. Выберите спокойный фон и контрастный цвет букв. Вынесите действие в крупный заголовок. Ниже оставьте одну короткую фразу, которая объясняет, как это сделать.</p></article><article><h3>Поверх фотографии</h3><p>Для обложки или личной истории. Найдите свободное место в кадре. Оставьте лицо и важную деталь открытыми. Если буквы теряются, затемните участок под текстом или перенесите надпись на однотонную карточку.</p></article></div>
+<h3>Как собрать серию в любом редакторе</h3><ol><li>Создайте квадратный холст. Для примера возьмём 1080 × 1080 пикселей. Это удобный размер для нескольких площадок.</li><li>Оставьте от края около 80 пикселей. Начните с заголовка размером 80 пикселей и пояснения размером 48. Посмотрите на макет с телефона.</li><li>Сделайте копию первой карточки. Замените на ней текст, сохраните одинаковые отступы и добавьте номер. Повторите для остальных.</li><li>Сохраните каждую страницу отдельно в PNG или JPG. Назовите файлы по порядку — 01, 02, 03. Так их будет проще загрузить.</li></ol></div></section>
+<section id="editor"><div class="wrap"><div class="label">03 · Практика</div><h2>Соберите свои пять карточек</h2><p>Переключите оформление у первой карточки, чтобы сравнить два варианта. Замените текст Анны своим. Выбирайте карточки по номерам и сохраняйте каждую отдельно.</p>
+<div class="series" role="group" aria-label="Карточки"><button aria-label="Карточка 1">01</button><button aria-label="Карточка 2">02</button><button aria-label="Карточка 3">03</button><button aria-label="Карточка 4">04</button><button aria-label="Карточка 5">05</button></div>
+<div class="grid"><div><canvas id="result" width="1080" height="1080" aria-label="Предпросмотр карточки"></canvas><p class="hint">Учебное фото создано с помощью ИИ. Для своего блога выберите собственный снимок.</p></div><div>
+<label for="layout">Оформление</label><select id="layout"><option>Светлый фон</option><option>Тёмный фон</option><option>Текст на фото</option></select>
+<div id="photoOptions"><label for="upload">Своя фотография</label><input id="upload" type="file" accept="image/jpeg,image/png,image/webp"><label for="side">Положение текста</label><select id="side"><option>Внизу</option><option>Вверху</option></select></div>
+<label for="title">Заголовок</label><textarea rows="2" id="title" maxlength="95"></textarea><label for="body">Пояснение</label><textarea rows="4" id="body" maxlength="190"></textarea><p id="error" role="alert"></p><button class="btn" id="save">Сохранить PNG</button></div></div>
+<p class="note">Фото обрабатывается в Вашем браузере. После перезагрузки страницы черновик исчезнет. Сохраните все пять картинок до закрытия вкладки. Если телефон открыл картинку, удерживайте её и выберите сохранение в фото.</p></div></section>
+<section class="section-alt" id="tg"><div class="wrap"><div class="label">04 · Публикация</div><h2>Telegram</h2><h3>Карусель внутри статьи · Premium</h3><ol><li>Откройте свой канал. Нажмите скрепку возле поля ввода и выберите «Статья». Откроется расширенный редактор.</li><li>Напишите короткое вступление. В месте, где должна появиться карусель, нажмите значок вложения внутри редактора. Выберите сразу две или больше карточек в нужном порядке.</li><li>В правом верхнем углу блока с изображениями нажмите значок плитки. Проверьте, что вместо нескольких отдельных картинок получился один блок, который можно листать.</li><li>Добавьте под каруселью вопрос, проверьте порядок и отправьте статью в канал.</li></ol>
+<div class="note"><h3>Альбом без подписки</h3><p>В обычном сообщении нажмите скрепку, выберите сразу все пять изображений, оставьте группировку в альбом и добавьте общую подпись. В ленте появится мозаика. Читатель сможет открыть первое изображение и листать дальше.</p><p>Для пробы отправьте альбом себе в «Избранное». Проверьте порядок по номерам и посмотрите, как обрезаются миниатюры.</p></div></div></section>
+<section id="vk"><div class="wrap"><h2>ВКонтакте</h2><ol><li>На личной странице или в сообществе начните новую запись. Прикрепите готовые картинки как фотографии, начиная с обложки.</li><li>Под фотографиями найдите переключатель вида. Если выбрана «Сетка», смените её на «Карусель».</li><li>Проверьте, целиком ли виден текст на каждой карточке. Добавьте подпись и опубликуйте запись.</li></ol><p class="hint">Если переключателя нет, проверьте, что Вы создаёте обычную запись на стене и прикрепили минимум два фото. Попробуйте открыть редактор записи в веб-версии ВК.</p></div></section>
+<section class="section-alt" id="inst"><div class="wrap"><h2>Instagram*</h2><ol><li>Нажмите «+» и выберите «Публикация». Откройте галерею и нажмите значок нескольких квадратов для выбора серии.</li><li>Коснитесь обложки первой, затем отметьте другие карточки по порядку. Сверьте номера на миниатюрах.</li><li>Нажмите «Далее», проверьте обрезку краёв на всех слайдах, добавьте общую подпись и нажмите «Поделиться».</li></ol></div></section>
+<section><div class="wrap"><h2>Где ещё пригодятся карточки</h2><dl><dt>Одна картинка к посту</dt><dd>Возьмите самый полезный совет и добавьте контекст в заголовок. Вместо «Освободила место» напишите «Как подготовить место для утренней тренировки с вечера».</dd><dt>Серия историй</dt><dd>Перенесите каждую мысль на вертикальный холст 9 × 16. Поднимите текст выше поля для ответа и оставьте место для опроса в конце.</dd><dt>Памятка для читателя</dt><dd>Соберите советы на одной странице в виде списка. Для Анны это три строки на вечер — освободить место, выбрать занятие, решить, сколько времени на него есть.</dd></dl></div></section>
+<section id="task"><div class="wrap"><h2>Перед публикацией</h2><ol><li>Видно ли с обложки, зачем листать дальше?</li><li>Можно ли прочитать каждую карточку без увеличения?</li><li>Нет ли текста поверх лица или важной детали?</li><li>Совпадает ли порядок картинок с номерами?</li><li>Понятно ли, что можно попробовать уже сегодня?</li></ol><a href="#editor" class="btn">Вернуться к редактору ↑</a></div></section></main>
+<footer><div class="wrap hint"><b>Подсказки по площадкам</b><p><a href="https://telegram.org/blog/communities-editor-invisible-messages/ru">Редактор Telegram</a> <a href="https://t-j.ru/telegram-editor-guide/">Карусель в статье</a> <a href="https://telegram.org/blog/albums-saved-messages">Альбомы</a> <a href="https://postium.ru/post-karusel-vkontakte/">Карусель в ВК</a> <a href="https://help.instagram.com/269314186824048/">Справка Instagram*</a></p>* Instagram принадлежит компании Meta, признанной экстремистской и запрещённой на территории Российской Федерации.</div></footer>
+<script>
+document.querySelectorAll('.quick').forEach(box=>{
+ let slides=[...box.querySelectorAll('.slide')],n=0,[prev,next]=box.querySelectorAll('button');
+ function move(d){n=Math.max(0,Math.min(slides.length-1,n+d));slides.forEach((s,j)=>s.hidden=n!==j);prev.disabled=n===0;next.disabled=n===slides.length-1;box.querySelector('.flip span').textContent=(n+1)+' из '+slides.length}
+ prev.onclick=()=>move(-1);next.onclick=()=>move(1)
+});
+const q=id=>document.getElementById(id),c=q('result'),g=c.getContext('2d'),tabs=[...document.querySelectorAll('.series button')],example=new Image();
+const cards=[["Как я вернула тренировки в своё утро","Три решения для тех, кто вечно спешит"],["Освободила место","Раньше я начинала с уборки. Теперь с вечера сдвигаю стол и оставляю место под коврик."],["Выбрала занятие с вечера","Утром открываю сохранённое видео и сразу начинаю."],["Договорилась с собой о пяти минутах","Если сын проснулся раньше, я всё равно успела начать. А завтра попробую снова."],["Что больше всего мешает Вам начать?","Мало места, трудно выбрать тренировку или не хватает времени?"]].map(([title,body],i)=>({title,body,layout:[2,0,1,0,1][i],side:0}));let index=0;
+function wrap(t,size,w){
+ g.font=w+' '+size+'px Arial';let lines=[],line='';
+ for(let word of t.trim().split(/\s+/)){let next=line?line+' '+word:word;if(g.measureText(next).width>920&&line){lines.push(line);line=''}for(let ch of word){if(g.measureText(word).width>920){if(g.measureText(line+ch).width>920){lines.push(line);line=''}line+=ch}}if(g.measureText(word).width<=920)line+=(line?' ':'')+word}
+ if(line)lines.push(line);return lines
+}
+function draw(){
+ let a=cards[index],photo=a.layout===2,fg=a.layout?'white':'#142618',accent=a.layout?'#c4f542':'#315523',im=a.img||example;
+ g.fillStyle=a.layout?'#17251e':'#eaf4d8';g.fillRect(0,0,1080,1080);
+ if(photo&&im.naturalWidth){let s=Math.min(im.width,im.height),x=(im.width-s)/2,y=(im.height-s)/2;if(im===example){s=im.width/3;x=s*[1,4%3,0,1,2][index];y=s*[0,1,2,2,2][index]}g.drawImage(im,x,y,s,s,0,0,1080,1080);
+ let shade=g.createLinearGradient(0,a.side?1080:0,0,a.side?0:1080);shade.addColorStop(0,'#06140944');shade.addColorStop(.48,'#061409ba');shade.addColorStop(1,'#061409f7');g.fillStyle=shade;g.fillRect(0,0,1080,1080)}
+ let ts=84,bs=50,T,B,h;
+ do{T=wrap(a.title,ts,700);B=wrap(a.body,bs,400);h=T.length*ts*1.1+B.length*bs*1.25+36;if(h<=785||ts<=64)break;ts-=4;bs-=2}while(true);
+ let error=!a.title.trim()?'Введите заголовок.':h>785?'Сократите текст или перенесите часть на следующую карточку.':photo&&!im.naturalWidth?'Подождите, пока загрузится фотография.':'';
+ q('save').disabled=!!error;q('error').textContent=error;
+ g.textBaseline='top';g.fillStyle=photo?'white':accent;g.font='bold 36px Arial';g.fillText('0'+(index+1)+'   /   05',80,64);
+ for(let j=0;j<5;j++){g.fillStyle=j===index?accent:(a.layout?'#ffffff90':'#365f3550');g.fillRect(671+68*j,75,53,10)}
+ let y=a.side?176:995-h;g.fillStyle=accent;g.fillRect(80,y-28,102,10);g.fillStyle=fg;
+ g.font='bold '+ts+'px Arial';for(let l of T){g.fillText(l,80,y);y+=ts*1.1}y+=36;g.font=bs+'px Arial';for(let l of B){g.fillText(l,80,y);y+=bs*1.25}
+ q('photoOptions').hidden=!photo;q('save').textContent='Сохранить 0'+(index+1)+' · PNG';c.setAttribute('aria-label',a.title+' '+a.body)
+}
+function select(i){index=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));for(let k of ['layout','side','title','body'])q(k)[k==='layout'||k==='side'?'selectedIndex':'value']=cards[i][k];q('upload').value='';draw()}
+tabs.forEach((b,i)=>b.onclick=()=>select(i));
+for(let k of ['layout','side','title','body'])q(k).oninput=e=>{cards[index][k]=e.target.tagName==='SELECT'?e.target.selectedIndex:e.target.value;draw()};
+q('upload').onchange=e=>{let f=e.target.files[0];if(!f)return;let img=new Image(),a=cards[index],url=URL.createObjectURL(f);img.onload=()=>{URL.revokeObjectURL(url);a.img=img;draw()};img.onerror=()=>{URL.revokeObjectURL(url);q('error').textContent='Попробуйте другое фото в JPG или PNG.'};img.src=url};
+q('save').onclick=()=>{let link=document.createElement('a');link.href=c.toDataURL('image/png');link.download='0'+(index+1)+'.png';link.click()};
+example.onload=draw;example.src='images/anna-feed.jpg';select(0);
+</script></body></html>
