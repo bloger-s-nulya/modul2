@@ -7,7 +7,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Модуль 2. Урок 4. Практикум по съёмке видео</title>
+<title>Практикум по съёмке видео · Модуль 2 · FitStars</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -35,685 +35,173 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 
-  .hero { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 56px 32px 48px; }
-  .hero-inner { max-width: 880px; margin: 0 auto; }
-  .eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 20px; display: block; }
-  .title-block { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; margin-bottom: 24px; }
-  .stamp { display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; background: var(--accent); color: var(--accent-ink); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; margin-top: 10px; }
-  .title-text { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 3.5vw, 38px); line-height: 1.15; letter-spacing: -0.02em; }
-  .hero-lead { font-size: 17px; font-weight: 500; line-height: 1.6; color: var(--ink-2); max-width: 620px; }
-  .meta-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; color: var(--ink-2); }
-  .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); flex-shrink: 0; }
-  .chip-dot.accent { background: var(--accent); }
-
-  .nav-bar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 32px; }
-  .nav-inner { max-width: 880px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2px; scrollbar-width: none; }
-  .nav-inner::-webkit-scrollbar { display: none; }
-  .nav-btn { display: inline-flex; align-items: center; gap: 7px; padding: 12px 12px; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--ink-2); border: none; background: transparent; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s, border-color .15s, background .15s; border-radius: 8px 8px 0 0; }
-  .nav-btn:hover { color: var(--ink); background: var(--bg-muted); }
-  .nav-btn.active { color: var(--ink); border-bottom-color: var(--accent); background: transparent; }
-  .nav-num { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--accent-ink); transition: background .15s, color .15s; }
-  .nav-btn.active .nav-num { background: var(--accent); color: var(--accent-ink); }
-
-  .page-wrap { max-width: 880px; margin: 0 auto; padding: 0 32px 100px; }
-
-  .section { padding-top: 60px; }
-  .section-alt { margin: 48px -32px 0; padding: 48px 32px 8px; background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .section-alt + .section { padding-top: 60px; }
-  @media (max-width: 640px) {
-    .section-alt { margin: 48px -20px 0; padding: 40px 20px 8px; }
-  }
-  .section-label { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; margin-bottom: 6px; }
-  .section-num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--ink-3); flex-shrink: 0; letter-spacing: 0; }
-  .section-title { font-family: var(--font-display); font-weight: 500; font-size: 26px; letter-spacing: -0.01em; margin-bottom: 4px; line-height: 1.2; }
-  .section-title-hl { background-image: linear-gradient(transparent 52%, var(--accent) 52%, var(--accent) 94%, transparent 94%); padding: 0 3px; }
-  .section-hr { height: 1px; background: var(--line); border: none; margin: 20px 0 28px; }
-
-  .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px 28px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
-  .card-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; }
-  .card h3 { font-family: var(--font-body); font-weight: 700; font-size: 18px; margin-bottom: 10px; line-height: 1.3; }
-  .card p, .card li { color: var(--ink-2); font-size: 15px; line-height: 1.65; }
-
-  .key-point { display: flex; gap: 16px; background: var(--bg-soft); border-radius: var(--radius-md); padding: 18px 22px; border-left: 3px solid var(--accent); margin-bottom: 16px; }
-  .key-point-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; padding-top: 3px; flex-shrink: 0; }
-  .key-point p { margin: 0; font-weight: 600; font-size: 15px; line-height: 1.55; color: var(--ink); }
-
-  .formula { background: var(--ink); color: #fff; border-radius: var(--radius-md); padding: 20px 24px; margin-bottom: 16px; }
-  .formula-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A8E94; margin-bottom: 10px; }
-  .formula-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
-  .formula-step { background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
-  .formula-arrow { color: var(--accent); font-family: var(--font-mono); font-size: 16px; }
-
-  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-  .compare-card { border-radius: var(--radius-md); padding: 20px; font-size: 14px; line-height: 1.6; }
-  .compare-bad { background: #FFF5F5; border: 1px solid #FCCACA; }
-  .compare-good { background: #F5FEE0; border: 1px solid #D4F097; }
-  .compare-header { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
-  .compare-bad .compare-header { color: #C03030; }
-  .compare-good .compare-header { color: #4A8000; }
-  .compare-card p { color: #444; margin-bottom: 8px; }
-  .compare-card p:last-child { margin-bottom: 0; }
-
-  .headlines-list { list-style: none; display: grid; gap: 8px; margin-bottom: 16px; }
-  .headlines-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; background: var(--bg-soft); border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; color: var(--ink); border: 1px solid var(--line); }
-  .headlines-list li::before { content: '—'; font-family: var(--font-mono); color: var(--accent-strong); font-weight: 700; flex-shrink: 0; }
-
-  .steps-list { list-style: none; counter-reset: step; display: grid; gap: 0; }
-  .steps-list li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; }
-  .steps-list li:last-child { border-bottom: none; }
-  .steps-list li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink-3); padding-top: 2px; }
-  .step-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
-  .step-desc { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
-
-  .callout-warn { background: #FFFBEB; border: 1px solid #F0D080; border-left: 3px solid #E0A000; border-radius: var(--radius-md); padding: 16px 20px; font-size: 14px; color: #5A4500; margin-bottom: 16px; line-height: 1.6; }
-  .callout-warn strong { color: #3A2E00; }
-
-  .secrets-grid { display: grid; gap: 12px; }
-  .secret-item { display: grid; grid-template-columns: 36px 1fr; gap: 14px; padding: 16px 20px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-md); align-items: start; }
-  .secret-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent-ink); background: var(--accent); border-radius: 8px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-  .secret-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-  .secret-desc { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
-
-  .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-  .service-card { padding: 18px 20px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); }
-  .service-name { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
-  .service-tag { display: inline-block; padding: 3px 10px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 600; margin-bottom: 10px; font-family: var(--font-mono); }
-  .tag-free { background: #E8F8D0; color: #3A6000; }
-  .tag-paid { background: #FFF0D0; color: #7A4000; }
-  .tag-freemium { background: #EEF0FF; color: #3A3080; }
-  .service-desc { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
-
-  .checklist-group { margin-bottom: 24px; }
-  .checklist-group-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
-  .checklist-items { list-style: none; display: grid; gap: 8px; }
-  .checklist-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); cursor: pointer; transition: background .12s; }
-  .checklist-item:hover { background: var(--bg-soft); }
-  .checklist-item.checked { background: #F5FEE0; border-color: #C8F090; }
-  .check-box { flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--ink-3); margin-top: 1px; position: relative; transition: background .12s, border-color .12s; }
-  .checklist-item.checked .check-box { background: var(--accent); border-color: var(--accent); }
-  .checklist-item.checked .check-box::after { content: ''; position: absolute; left: 5px; top: 1px; width: 6px; height: 10px; border-right: 2px solid var(--accent-ink); border-bottom: 2px solid var(--accent-ink); transform: rotate(45deg); }
-  .check-text { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--ink); }
-  .checklist-item.checked .check-text { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--ink-3); }
-
-  .checklist-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-  .progress-bar-wrap { flex: 1; height: 6px; background: var(--bg-muted); border-radius: var(--radius-pill); overflow: hidden; }
-  .progress-bar-fill { height: 100%; background: var(--accent); border-radius: var(--radius-pill); transition: width .3s ease; width: 0%; }
-  .progress-label { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
-
-  .task-dark { background: var(--ink); color: #fff; border-radius: var(--radius-lg); padding: 32px; margin-top: 24px; }
-  .task-dark h3 { font-family: var(--font-display); font-weight: 500; font-size: 22px; margin-bottom: 16px; letter-spacing: -0.01em; }
-  .task-dark p { color: #CCC; font-size: 15px; line-height: 1.65; margin-bottom: 12px; }
-  .task-dark p:last-of-type { margin-bottom: 20px; }
-  .task-steps { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; }
-  .task-steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #CCC; line-height: 1.55; }
-  .task-step-num { font-family: var(--font-mono); font-size: 11px; color: var(--accent); font-weight: 600; flex-shrink: 0; padding-top: 2px; }
-  .btn-accent { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; background: var(--accent); color: var(--accent-ink); font-family: var(--font-body); font-weight: 700; font-size: 14px; border-radius: var(--radius-pill); border: none; cursor: pointer; text-decoration: none; transition: background .15s; }
-  .btn-accent:hover { background: var(--accent-strong); }
-
-  .hl { background: var(--accent); color: var(--accent-ink); padding: 1px 7px; border-radius: 5px; font-weight: 600; }
-  .hl-line { display: inline; background-image: linear-gradient(transparent 55%, var(--accent) 55%, var(--accent) 92%, transparent 92%); padding: 0 2px; font-weight: 600; }
-
-  .glossary { display: grid; gap: 10px; }
-  .glossary-item { padding: 16px 20px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-md); }
-  .glossary-term { font-weight: 700; font-size: 15px; margin-bottom: 6px; color: var(--ink); }
-  .glossary-def { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
-
-  .divider { display: flex; align-items: center; gap: 14px; margin: 24px 0; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-
-  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-  .stat-card { padding: 18px 20px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); }
-  .stat-num { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--ink); }
-  .stat-label { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
-
-  .footnote { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.55; color: var(--ink-3); font-family: var(--font-body); }
-  .footnote p { margin: 0; }
-  .footnote-mark { color: var(--ink-2); font-weight: 700; margin-right: 4px; }
-
-  .section-alt .card,
-  .section-alt .service-card,
-  .section-alt .stat-card { background: var(--bg); }
-  .section-alt .secret-item { background: var(--bg); }
-  .section-alt .glossary-item { background: var(--bg); }
-  .section-alt .checklist-item { background: var(--bg); }
-
-  .service-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; font-size: 12px; font-weight: 600; font-family: var(--font-mono); color: var(--ink-2); text-decoration: none; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 4px 11px; transition: border-color .15s, color .15s; }
-  .service-link:hover { border-color: var(--ink); color: var(--ink); }
-
-  @media (max-width: 640px) {
-    .hero { padding: 36px 20px 32px; }
-    .page-wrap { padding: 0 20px 80px; }
-    .nav-bar { padding: 0 20px; }
-    .compare-grid { grid-template-columns: 1fr; }
-    .services-grid { grid-template-columns: 1fr; }
-    .stats-grid { grid-template-columns: 1fr; }
-    .title-block { grid-template-columns: 1fr; gap: 12px; }
-    .stamp { margin-top: 0; }
-    .formula-steps { flex-direction: column; align-items: flex-start; }
-  }
-</style>
-</head>
-<body>
-
-<header class="hero">
-  <div class="hero-inner">
-    <span class="eyebrow">Fitstars · Блогер с нуля</span>
-    <div class="title-block">
-      <span class="stamp">Модуль 2 / Урок 4</span>
-      <span class="title-text">Практикум по съёмке видео: от первого рилса до монтажа в CapCut</span>
-    </div>
-    <p class="hero-lead">Снять и выложить видео страшно — даже после ста публикаций. Учимся переступать страх, делать на 6 из 10, выстраивать рилс по структуре и собирать его в CapCut.</p>
-    <div class="meta-chips">
-      <span class="chip"><span class="chip-dot accent"></span>Анастасия Дробот — Блогер @istor.ichka</span>
-      <span class="chip"><span class="chip-dot"></span>4 барьера новичка</span>
-      <span class="chip"><span class="chip-dot"></span>Структура залетающего рилса</span>
-      <span class="chip"><span class="chip-dot"></span>Монтаж в CapCut пошагово</span>
-    </div>
-  </div>
-</header>
-
-<nav class="nav-bar">
-  <div class="nav-inner">
-    <button class="nav-btn active" onclick="navTo('intro')"><span class="nav-num">1</span> Главное</button>
-    <button class="nav-btn" onclick="navTo('barriers')"><span class="nav-num">2</span> Барьеры новичка</button>
-    <button class="nav-btn" onclick="navTo('video')"><span class="nav-num">3</span> Видео</button>
-    <button class="nav-btn" onclick="navTo('posts')"><span class="nav-num">4</span> Первый пост</button>
-    <button class="nav-btn" onclick="navTo('checklist')"><span class="nav-num">5</span> Чек-лист</button>
-    <button class="nav-btn" onclick="navTo('glossary')"><span class="nav-num">6</span> Глоссарий</button>
-  </div>
-</nav>
-
-<div class="page-wrap">
-
-  <!-- СЕКЦИЯ 01: ГЛАВНОЕ -->
-  <section class="section" id="intro">
-    <div class="section-label"><span class="section-num">01</span>Главное</div>
-    <h2 class="section-title"><span class="section-title-hl">Видео в черновиках не приносят подписчиков</span></h2>
-    <hr class="section-hr">
-
-    <div class="key-point">
-      <div class="key-point-label">Главное</div>
-      <p>Лучше сделать на 6 из 10 и опубликовать, чем сделать на 10 из 10 и оставить в папке. Ваши подписчики никогда не увидят то, что лежит в черновиках.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Зачем этот урок</div>
-      <h3>Теория без практики испаряется за неделю</h3>
-      <p>Вы можете пройти курс до конца, прочитать десять книг и накопить идей на год. Это не сделает вас блогером. Блогером делает <span class="hl-line">регулярная практика</span>: одно видео, потом следующее, потом ещё. Сегодня — ровно об этом.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Личный пример Анастасии</div>
-      <h3>Полтора года — и 80 тысяч подписчиков по «чуть-чуть»</h3>
-      <p>За полтора года ведения блога Анастасия выложила столько постов и рилсов, что уже не помнит точное количество. Из них вирусно «залетели» штук 15. Остальные просто были — стабильно, 3–4 раза в неделю. Аудитория собралась именно на этой регулярности.</p>
-      <p style="margin-top: 8px;">«Каждый день по чуть-чуть прирост, прирост, прирост. И к этому так привыкаешь, что не видишь разницы — когда был ноль, и когда стало 80 тысяч».</p>
-    </div>
-
-    <div class="formula">
-      <div class="formula-label">Формула регулярного блога</div>
-      <div class="formula-steps">
-        <span class="formula-step">Сделать на 6/10</span>
-        <span class="formula-arrow">→</span>
-        <span class="formula-step">Опубликовать</span>
-        <span class="formula-arrow">→</span>
-        <span class="formula-step">Сделать следующий</span>
-        <span class="formula-arrow">→</span>
-        <span class="formula-step" style="background: rgba(196,245,66,0.2); color: var(--accent);">прирост</span>
-      </div>
-    </div>
-
-    <div class="callout-warn">
-      <strong>Работайте по любви.</strong> Если вы не любите процесс — формат не тот. Анастасия рассказывает: пыталась переснять старое видео про плакаты, потому что «надо», а не потому что хочется. Видео месяц лежало в папке, было сделано без души и не набрало просмотров. Регулярность держится только на том процессе, который зажигает.
-    </div>
-  </section>
-
-  <!-- СЕКЦИЯ 02: БАРЬЕРЫ -->
-  <section class="section" id="barriers">
-    <div class="section-label"><span class="section-num">02</span>Барьеры новичка</div>
-    <h2 class="section-title"><span class="section-title-hl">Четыре страха, которые держат на старте</span></h2>
-    <hr class="section-hr">
-
-    <div class="key-point" style="margin-bottom: 24px;">
-      <div class="key-point-label">Важно</div>
-      <p>Эти страхи есть не только у новичков. Они есть и у тех, кто ведёт блог пять лет. Разница в одном: опытный знает, что делать с этим страхом.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Барьер 01 · «Подожду до идеального момента»</div>
-      <h3>Идеального момента не будет</h3>
-      <p>«Куплю камеру — тогда начну». «Куплю микрофон — тогда начну». «Закончу четвёртый модуль — точно начну». Так не бывает. Никогда не наступит день, когда вы поймёте: вот сегодня я становлюсь блогером. И не наступит того дня, когда накопленные знания вдруг дадут стопроцентный результат сами по себе.</p>
-      <p style="margin-top: 8px;">Теория и практика идут рядом. Получили дозу информации — отрабатывайте сразу же. Иначе всё откладывается куда-то далеко в голове и через неделю испаряется.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Барьер 02 · «Опубликовала — и тишина»</div>
-      <h3>На новом аккаунте даже хороший контент не набирает</h3>
-      <p>Алгоритмам соцсети нужно время, чтобы понять, кому вас показывать. Анастасия зашла в TikTok с уже популярными в других сетях видео — и они не зашли. Те же ролики на Instagram* и ВК набирали миллионы. Дело не в качестве — дело в том, что у нового аккаунта нет аудитории, которая «пушит» контент в первые часы.</p>
-      <p style="margin-top: 8px;"><span class="hl-line">Метафора:</span> представьте пустую комнату без мебели. В неё ещё не хочется заходить, потому что непонятно, какой там вайб. Подписчики так же смотрят на пустой профиль. Ваша задача в первые 10–20 публикаций — обставить комнату. Жилец придёт потом.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Барьер 03 · «У других лучше»</div>
-      <h3>Никто не знает, с чем вы это сравниваете</h3>
-      <p>Вы посмотрели результат и сравнили с тем, как видео выглядело у вас в голове до съёмки. Никто, кроме вас, этого «как должно было быть» не видит. Подписчик видит только то, что вы выложили — и ему не с чем сравнивать.</p>
-      <p style="margin-top: 8px;">Не каждый блогер каждый день работает на 10 из 10. Достаточно на 6, на 7. Если получилось «не так круто, как задумано» — это всё равно контент. Публикуем.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Барьер 04 · «Засмеют знакомые»</div>
-      <h3>Людям про вас всё равно через десять минут</h3>
-      <p>Знакомые могут пошутить, но через десять минут переключаются на себя или на следующего человека. Если уж кто-то критикует — чаще это про то, чего критикующий сам себе не разрешает.</p>
-      <p style="margin-top: 8px;"><strong>Метод весов от Анастасии:</strong> на одну чашу — ваша творческая реализация и заработок. На вторую — отсутствие разговоров о вас. Что важнее? Если первое — продолжайте. Даже на гору Эльбрус в Яндекс.Картах есть отзывы на одну звезду. Что уж говорить про блог.</p>
-    </div>
-
-    <div class="callout-warn">
-      <strong>Когда мнения разделились — это успех.</strong> Если на ваш блог появились разные точки зрения — поздравляем, вы вышли за пределы своего уютного комьюнити. Дотянулись до разных людей. Любое внимание — это популярность. Никак на это реагировать не нужно.
-    </div>
-  </section>
-
-  <!-- СЕКЦИЯ 03: ВИДЕО -->
-  <section class="section section-alt" id="video">
-    <div class="section-label"><span class="section-num">03</span>Видео</div>
-    <h2 class="section-title"><span class="section-title-hl">Залетающий рилс: технический минимум, структура, монтаж</span></h2>
-    <hr class="section-hr">
-
-    <div class="key-point" style="margin-bottom: 24px;">
-      <div class="key-point-label">Принцип</div>
-      <p>Никто не даёт чёткую инструкцию «сделай А, Б, В — и у тебя всё получится». Это соцсети, реакцию людей предугадать сложно. Но есть конкретные шаги, которые увеличивают вероятность попасть в рекомендации.</p>
-    </div>
-
-    <div class="divider">Технический минимум — три вещи</div>
-
-    <div class="card">
-      <div class="card-label">01 · Свет</div>
-      <h3>Окно, дневной свет или лампа за 1300 рублей</h3>
-      <p>Самое простое — встать перед окном с дневным светом. Если такой роскоши нет, на маркетплейсе можно заказать фотосвет на треноге за 1300 рублей: разные режимы, мягкое освещение в любое время суток. Для старта этого достаточно.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-label">02 · Звук</div>
-      <h3>Тишина важнее микрофона</h3>
-      <p>Когда вы записываете на фоне дороги, машин, пылесоса — даже самое интересное содержание теряется. Перед записью убедитесь, что вокруг тихо. Закройте окно, выключите технику.</p>
-      <p style="margin-top: 8px;">Микрофон необязателен. Анастасия озвучивает рилс без него. Если всё-таки берёте — простой петличный за 2000 рублей плюс <strong>пушистый ветрозащитный колпачок</strong> (он убирает резкие громкие звуки от прикосновений) — этого хватит.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-label">03 · Речь</div>
-      <h3>Без долгих «эээ» и пауз на тупняк</h3>
-      <p>Эпоха быстрая, всё пролистывают. Если чувствуете, что мысль идёт долго — отрепетируйте, перезапишите. Длинные паузы и «эээ» вырезаются на монтаже.</p>
-    </div>
-
-    <div class="divider">Структура залетающего рилса</div>
-
-    <div class="card">
-      <div class="card-label">Из чего состоит вертикальное видео</div>
-      <ul class="steps-list">
-        <li>
-          <div>
-            <div class="step-title">Крючок (первая секунда)</div>
-            <div class="step-desc">То, что задержит палец на видео. Может быть визуальным (необычный предмет, действие, внешность) или текстовым (кричащий заголовок, шокирующая фраза, фраза с двойным дном). Зритель приходит за эмоцией — крючок её даёт.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Основная часть (минута–полторы)</div>
-            <div class="step-desc">Сама суть. Не растягивать. Нарезка чёткая, ёмкая, динамичная. Если есть лишнее — режем.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Призыв к действию</div>
-            <div class="step-desc">«Подпишись, продолжение в профиле» уже надоело и раздражает часть зрителей. Лучше задать вопрос, на который аудитория захочет ответить — даже простой и «дурацкий». Анастасия после рилса про чашки в учительской спросила: «А у вас в кабинете есть посуда для учеников?» — и получила комментарии. Вопрос = актив.</div>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="formula">
-      <div class="formula-label">Формула рилса</div>
-      <div class="formula-steps">
-        <span class="formula-step">Крючок</span>
-        <span class="formula-arrow">→</span>
-        <span class="formula-step">Суть (1–1.5 мин)</span>
-        <span class="formula-arrow">→</span>
-        <span class="formula-step">Вопрос к зрителю</span>
-        <span class="formula-arrow">→</span>
-        <span class="formula-step" style="background: rgba(196,245,66,0.2); color: var(--accent);">отклик</span>
-      </div>
-    </div>
-
-    <div class="divider">Монтаж в CapCut — пошагово от Анастасии</div>
-
-    <div class="card">
-      <div class="card-label">Как Анастасия собирает 40-секундный рилс</div>
-      <ul class="steps-list">
-        <li>
-          <div>
-            <div class="step-title">Загрузить материал в новый проект</div>
-            <div class="step-desc">Анастасия снимает «огромными кусками» по 6–10 минут, неважно какой длины — всё равно режется. Сразу несколько таких кусков загружаются в новый проект CapCut.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Нарезать на короткие фрагменты по 1–2 секунды</div>
-            <div class="step-desc">Из больших кусков получается 20–30 коротких. Каждый фрагмент — секунда, полторы, две. Длиннее — зритель скучает.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Выбрать самые удачные</div>
-            <div class="step-desc">Из 20–30 — оставить 10–15 лучших. Где больше смысла или где автор «хорошо получился». Если три похожих фрагмента — оставляем один, самый динамичный.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Чередовать планы</div>
-            <div class="step-desc">Меняем фрагменты местами так, чтобы дальний план сменялся крупным и наоборот. Глаз не устаёт, темп держится.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Цветокоррекция</div>
-            <div class="step-desc">Анастасия затемняет светлое видео и добавляет жёлто-оранжевый оттенок — её узнаваемый стиль. Настройка применяется ко всем кадрам сразу (если свет одинаковый) или к каждому отдельно.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Заголовок: цепляющий, контрастный, с эмодзи</div>
-            <div class="step-desc">Один шрифт, но разный размер букв: первая строчка крупная, вторая мельче. Тени для контраста, яркий цвет на ключевую фразу, эмодзи вокруг текста, анимация для динамики.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Озвучка</div>
-            <div class="step-desc">Текст заранее набивается в Word, потом начитывается в CapCut. Голос помогает зрителю познакомиться с автором — внешность, голос, манера. Это растит подписку.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Субтитры — обязательно</div>
-            <div class="step-desc">Большая часть зрителей смотрит без звука. Субтитры генерируются автоматически по озвучке. Анастасия использует свой шрифт «Молоко», убирает обводку, оставляет только тени. Первые фразы убирает — их закрывает заголовок.</div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="step-title">Музыка на фон</div>
-            <div class="step-desc">Из библиотеки CapCut или загрузить свою. Голос — громче, музыка — тише, чтобы не глушила речь.</div>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="callout-warn">
-      <strong>Что в итоге.</strong> Из 6–10-минутного исходника получается 40 секунд готового рилса. Так Анастасия упаковала видео «Три вещи, которые нужны каждому учителю»: настольный календарь, запас шоколада для учеников, онлайн-таймер. Метод воспроизводимый.
-    </div>
-  </section>
-
-  <!-- СЕКЦИЯ 04: ПЕРВЫЙ ПОСТ -->
-  <section class="section" id="posts">
-    <div class="section-label"><span class="section-num">04</span>Первый пост</div>
-    <h2 class="section-title"><span class="section-title-hl">Как написать первый пост так, чтобы его прочитали</span></h2>
-    <hr class="section-hr">
-
-    <div class="key-point" style="margin-bottom: 24px;">
-      <div class="key-point-label">Главное</div>
-      <p>Люди не хотят читать «как профессор в университете». Пишите через «я-послание» — у меня есть опыт, я хочу им поделиться. Это вызывает в разы больше интереса.</p>
-    </div>
-
-    <div class="secrets-grid">
-      <div class="secret-item">
-        <div class="secret-num">01</div>
-        <div>
-          <div class="secret-title">Личная история</div>
-          <div class="secret-desc">«Почему я решила пойти в педагогику», «Почему я завела блог», «Почему я тренируюсь три раза в неделю». Конкретный мотив, конкретный момент решения. Не «потому что важно», а «потому что вот так получилось».</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">02</div>
-        <div>
-          <div class="secret-title">Разбор опыта</div>
-          <div class="secret-desc">«Пять фишек, которые я внедряю в свой блог», «Десять приёмов, которые помогают мне удерживать дисциплину на уроке». Структурированный список из вашей практики — сохраняют и пересылают.</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">03</div>
-        <div>
-          <div class="secret-title">Мнение</div>
-          <div class="secret-desc">«Как я отношусь к двойкам в журнале», «Как я отношусь к ученикам, которые не делают домашку», «Как я отношусь к публикации рилс каждый день». Спорные темы, но обязательно — ваша позиция, не общее «давайте подумаем».</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">04</div>
-        <div>
-          <div class="secret-title">Ответ на вопрос</div>
-          <div class="secret-desc">Классическое «Меня часто спрашивают…» уже звучит шаблонно — ему не верят. Замените на «Что бы я посоветовала себе пять лет назад» или «Если бы мне сейчас задали этот вопрос…». Та же логика — другая упаковка.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="divider">Как пишем — примеры</div>
-
-    <div class="compare-grid">
-      <div class="compare-card compare-bad">
-        <div class="compare-header">Слабый вариант</div>
-        <p><strong>«Как нужно снимать рилс»</strong></p>
-        <p>В современном мире рилс играет важную роль для блогеров. Следует отметить, что нужно соблюдать ряд правил. Снимайте при хорошем свете, используйте микрофон, добавляйте субтитры. Это позволит достичь хороших результатов.</p>
-        <p style="color:#C03030; font-size:12px; font-weight:600; margin-top:8px;">Канцелярит, общие слова, «как профессор». Никакой личной позиции.</p>
-      </div>
-      <div class="compare-card compare-good">
-        <div class="compare-header">Сильный вариант</div>
-        <p><strong>«Я мучилась с одним рилсом полтора месяца. Вот что поняла»</strong></p>
-        <p>Я переснимала видео про плакаты, которое уже снимала год назад. Месяц лежало в папке. Потом ещё месяц — после монтажа без озвучки. Сделала через силу — собрало ноль просмотров. Если процесс не заводит — это видно в кадре. Беритесь только за то, что зажигает.</p>
-        <p style="color:#4A8000; font-size:12px; font-weight:600; margin-top:8px;">Через «я», конкретный пример, личный вывод.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- СЕКЦИЯ 05: ЧЕК-ЛИСТ -->
-  <section class="section section-alt" id="checklist">
-    <div class="section-label"><span class="section-num">05</span>Чек-лист</div>
-    <h2 class="section-title"><span class="section-title-hl">Чек-лист перед публикацией видео или поста</span></h2>
-    <hr class="section-hr">
-
-    <div class="checklist-progress">
-      <div class="progress-bar-wrap">
-        <div class="progress-bar-fill" id="progress-fill"></div>
-      </div>
-      <span class="progress-label" id="progress-label">0 / 12</span>
-    </div>
-
-    <div class="checklist-group">
-      <div class="checklist-group-title">Перед съёмкой видео</div>
-      <ul class="checklist-items" id="checklist-items">
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Свет: окно, дневной или мягкий искусственный — есть</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Тишина — закрыто окно, выключена техника, нет посторонних звуков</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Я понимаю, какая мысль должна остаться у зрителя после видео</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Сценарий или хотя бы тезисы есть — не импровизирую вслепую</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="checklist-group">
-      <div class="checklist-group-title">После монтажа</div>
-      <ul class="checklist-items">
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">В первой секунде есть крючок — визуальный или текстовый</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Длина — до 1,5 минут, нет «провисаний»</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Планы чередуются — крупный и дальний идут попеременно</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">В конце есть вопрос или конкретный призыв, не «подпишись»</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="checklist-group">
-      <div class="checklist-group-title">Перед публикацией поста</div>
-      <ul class="checklist-items">
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Текст написан через «я», а не «как профессор»</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Это один из четырёх типов: история / разбор опыта / мнение / ответ</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Нет канцеляритов: «следует отметить», «играет важную роль», «таким образом»</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Я готова опубликовать пост на 6 из 10 вместо того, чтобы оставить «идеал» в черновиках</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- СЕКЦИЯ 06: ГЛОССАРИЙ -->
-  <section class="section section-alt" id="glossary">
-    <div class="section-label"><span class="section-num">06</span>Глоссарий</div>
-    <h2 class="section-title"><span class="section-title-hl">Глоссарий урока</span></h2>
-    <hr class="section-hr">
-
-    <div class="glossary">
-      <div class="glossary-item">
-        <div class="glossary-term">Барьер новичка</div>
-        <div class="glossary-def">Внутреннее препятствие, не связанное с реальным дефицитом ресурсов. Самые частые: ожидание идеального момента, ожидание быстрого результата, сравнение с чужой серединой пути и страх осуждения знакомых.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Принцип «6 из 10»</div>
-        <div class="glossary-def">Установка, по которой опубликованное «среднего качества» всегда лучше, чем неопубликованное «идеальное». Помогает не зависнуть на бесконечной правке. Видео в черновиках не приносят подписчиков.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Алгоритмы соцсети</div>
-        <div class="glossary-def">Механизм, который решает, кому показывать ваше видео. На новом аккаунте им нужно время «обучиться» — поэтому первые 10–20 публикаций обычно собирают мало просмотров, даже если контент качественный.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Крючок (hook)</div>
-        <div class="glossary-def">Первая секунда видео или первая фраза поста — то, что заставляет зрителя задержаться. Может быть визуальным (необычный предмет, действие) или текстовым (кричащий заголовок, шокирующая фраза). Без крючка дальше не смотрят.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Я-послание</div>
-        <div class="glossary-def">Способ подачи материала через личный опыт и позицию автора, а не через нейтральное «как делать правильно». Пост через «я» вызывает в разы больше интереса, чем абстрактный экспертный текст.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Метод весов</div>
-        <div class="glossary-def">Приём от Анастасии для борьбы со страхом осуждения. На одной чаше — творческая реализация и заработок, на другой — отсутствие разговоров о вас. Помогает увидеть, что важнее, и переступить через страх «что подумают».</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Цветокоррекция</div>
-        <div class="glossary-def">Изменение света, контраста и оттенков на видео в монтажном приложении. Делает все кадры узнаваемо «в одном стиле». В CapCut применяется к одному фрагменту, а потом растягивается на весь рилс.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Субтитры</div>
-        <div class="glossary-def">Текстовая дорожка под видео. Большая часть зрителей смотрит без звука, поэтому субтитры — обязательный элемент. В CapCut генерируются автоматически по озвучке, остаётся отредактировать шрифт и опечатки.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ЗАДАНИЕ -->
-  <section class="section section-alt" id="task">
-    <div class="task-dark">
-      <h3>Практическое задание</h3>
-      <p>Никаких «потом». Сегодня — снять и выложить. Цель — не идеальное видео, а пройденный круг от съёмки до публикации.</p>
-      <ul class="task-steps">
-        <li>
-          <span class="task-step-num">01</span>
-          <span>Снимите <strong style="color:#fff;">один большой кусок</strong> 5–10 минут на одну тему — без сценария, просто говорящая голова. Свет: окно или лампа. Тишина вокруг.</span>
-        </li>
-        <li>
-          <span class="task-step-num">02</span>
-          <span>Загрузите в CapCut и нарежьте на короткие фрагменты по 1–2 секунды. Из 20–30 кусочков выберите <strong style="color:#fff;">10–15 лучших</strong>.</span>
-        </li>
-        <li>
-          <span class="task-step-num">03</span>
-          <span>Соберите рилс по структуре: <strong style="color:#fff;">крючок → суть → вопрос</strong>. Добавьте заголовок, цветокоррекцию, субтитры, фоновую музыку.</span>
-        </li>
-        <li>
-          <span class="task-step-num">04</span>
-          <span>Опубликуйте — даже если «не дотянули» по своим ощущениям. <strong style="color:#fff;">Шесть из десяти — норма.</strong> Идём дальше.</span>
-        </li>
-        <li>
-          <span class="task-step-num">05</span>
-          <span>Параллельно напишите <strong style="color:#fff;">один пост через «я»</strong> — выберите один из четырёх типов (история / разбор / мнение / ответ).</span>
-        </li>
-      </ul>
-      <a class="btn-accent" onclick="navTo('checklist')" style="cursor:pointer;">
-        Открыть чек-лист ↑
-      </a>
-    </div>
-  </section>
-
-  <!-- СНОСКА -->
-  <footer class="footnote">
-    <p><span class="footnote-mark">*</span> Instagram принадлежит компании Meta, признанной экстремистской и запрещённой на территории Российской Федерации.</p>
-  </footer>
-
-</div>
-
+body{font: 18px/1.68 var(--font-body);color:var(--ink);overflow-wrap:anywhere}
+.wrap{max-width:880px;margin:auto}
+section,header,footer{padding:clamp(36px,5vw,68px) max(5vw,20px)}
+header,#task{background:var(--ink);color:white}
+header{background:radial-gradient(ellipse at 92% -55%,#47572a,transparent 63%),#171917}
+.label{display:block;font:600 13px/1.6 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+header .label,#task .label{color:var(--accent)}
+h1,h2{font:600 clamp(24px,3.5vw,36px)/1.29 var(--font-display);letter-spacing:-.035em;text-wrap:balance;margin-bottom:24px}
+h1 span{color:var(--accent);white-space:nowrap}
+h3,summary{font:700 21px/1.4 var(--font-body);text-wrap:pretty}
+p{margin:12px 0}p:last-child{margin-bottom:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover{ text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #5078d1;outline-offset:3px}
+nav{padding:12px;border-bottom:1px solid var(--line);background:white}
+nav .wrap{display:flex;flex-wrap:wrap;gap:2px;justify-content:space-between}
+nav a,.btn{padding:9px 8px;display:inline-block;text-decoration:none;font-weight:700;border-radius:var(--radius-sm)}
+nav a{font-size:17px}nav a:hover,.btn,nav a:last-child{color:var(--ink);background:var(--accent)}
+.btn{margin-top:20px;padding:12px 18px}
+.section-alt,footer{background:var(--bg-soft)}
+.section-title-hl{background:linear-gradient(transparent 76%,var(--accent) 76%,var(--accent) 95%,transparent 95%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{padding:20px;background:var(--bg-soft);border-radius:var(--radius-md);margin-top:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+article{background:white;border:1px solid var(--line);border-radius:var(--radius-md);padding:22px}
+article p+p,.row,details,label{border-top:1px solid #daddde;padding-top:16px}
+.row,details{padding:20px 0}
+.num{display:inline-block;margin-right:12px;font:500 15px/2 var(--font-mono);background:var(--accent);color:var(--ink);border-radius:9px;padding:1px 9px;vertical-align:2px}
+summary,label{cursor:pointer}
+label{display:flex;align-items:flex-start;gap:14px;padding:15px 0}
+input[type=checkbox]{flex:none;width:23px;height:23px;accent-color:#456209;margin-top:4px}
+progress{display:block;width:100%;height:12px;accent-color:#597715;margin:12px 0 24px}
+dt{font-weight:700;margin-top:18px}dd{margin-top:4px}
+#task h3{margin-top:24px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}body{font-size:17px}nav .wrap{justify-content:flex-start}nav a{padding:8px}article,.note{padding:17px}h3,summary{font-size:20px}}
+@media print{body{font-size:12pt}header,section,footer{padding:16pt 0}nav,.btn{display:none}article,.row,details,label,.note{break-inside:avoid}*{color:black!important;background:white!important}}
+.next{background:#f0f2f4;border-radius:12px;padding:14px 18px;margin-top:16px}.section-alt .next{background:white}#summary{padding-bottom:42px}
+
+h1 span{white-space:normal}
+section,article,.jump{scroll-margin-top:18px}
+h3{margin-top:22px}article h3,.note h3{margin-top:0}
+nav .wrap{justify-content:center;column-gap:8px}
+nav a{font-size:16px}
+.grid>*{min-width:0}
+.section-alt .note{background:white}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.pick{cursor:pointer;max-width:100%}
+button{border:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.actions>*{margin:0}
+.btn{font-weight:700;line-height:1.4}
+.btn:hover{background:#b8e83d}
+.alt{background:white;box-shadow:inset 0 0 0 1px #aab1ac}
+label:not(.check){display:block;padding:0;border:0;font-weight:700;margin:14px 0 6px}
+input:not([type=checkbox]),textarea,select{background:white;width:100%;border:1px solid #808680;padding:11px 13px;border-radius:10px;min-width:0;display:block;color:var(--ink);line-height:1.45}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#636965;opacity:1}
+/* Списки и словари модуля 1 */
+main dl{margin:20px 0;display:block}
+main dl dt{position:relative;padding:18px 0 0 27px;margin:0;font-weight:800;line-height:1.35;break-after:avoid;overflow-wrap:anywhere}
+main dl dt::before,main ul>li::before{content:"";position:absolute;left:2px;top:calc(18px + .675em - 6px);width:12px;height:12px;border-radius:50%;background:#d4f659;border:2px solid #252b20;box-sizing:border-box}
+main dl dd{margin:5px 0 0;padding:0 0 18px 27px;line-height:1.55}
+main dl dd+dt{border-top:1px solid #cbd0c8}
+main dl dt:first-child{padding-top:0}
+main dl dt:first-child::before{top:calc(.675em - 6px)}
+main dl dd:last-child{padding-bottom:0}
+main ul,main #answer ul{list-style:none;padding-left:0}
+main ul>li{position:relative;padding-left:27px;margin:12px 0;line-height:1.5}
+main ul>li::before{top:calc(.75em - 6px)}
+@media print{main dl dt::before,main ul>li::before{print-color-adjust:exact}}
+h1{font-size:clamp(25px,4vw,46px)}
+h1 span{display:block}h3{margin-bottom:10px}
+#hints{white-space:pre-line}.intro{max-width:740px}.small,footer{font-size:16px}
+.example{max-width:710px;margin:26px auto;background:white;border-radius:20px;padding:clamp(18px,4vw,36px);border:1px solid var(--line)}
+.author{display:flex;align-items:center;gap:14px;font-weight:800;margin-bottom:22px}
+.author svg{width:55px;flex:none;border-radius:50%}
+.example .author b{display:block;font:500 13px var(--font-mono);color:#576150;margin-top:4px}
+dialog{margin:auto;padding:24px;width:min(90%,600px);border:0;border-radius:16px}dialog::backdrop{background:#0007}
+#post{min-height:390px;line-height:1.6}
+
+[hidden]{display:none!important}
+
+[hidden]{display:none!important}
+nav{padding:12px 24px}
+nav .wrap{max-width:1080px;display:block}
+#sections{display:flex;gap:4px;justify-content:space-between;align-items:center;flex-wrap:nowrap}
+#sections a{white-space:nowrap;flex-shrink:0}
+.navToggle{display:none}
+@media(max-width:1030px){
+nav{padding:10px max(5vw,20px)}
+nav .wrap{max-width:880px}
+.navToggle{display:flex;align-items:center;justify-content:space-between;font-weight:800;width:100%;background:white;padding:5px 0;min-height:46px;line-height:1.4}
+.navToggle span:last-child{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:24px;line-height:1;padding-bottom:6px;background:var(--accent)}
+.navToggle[aria-expanded=true] span:last-child{transform:rotate(180deg)}
+#sections{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;border-top:1px solid var(--line);padding:10px 0 3px;margin-top:7px}
+#sections a{white-space:normal}
+.navToggle[aria-expanded=false]+#sections{display:none}
+}
+@media(max-width:340px){#sections{grid-template-columns:1fr}}
+
+.hint{font-size:16px;color:#495050}
+article p+p{padding:0;border:0}
+#task a{color:var(--accent)}
+#task a.btn{color:var(--ink)}
+.note a{font-weight:700}
+.row h3{margin:0 0 10px}
+button:disabled{opacity:.55}
+header h1{letter-spacing:-.04em}
+@media(max-width:600px){.actions .btn{width:100%;text-align:center}.actions{margin-top:18px}}
+
+h1 span{display:block}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.board i{display:block;aspect-ratio:1;background:url(images/anna-feed.jpg) center/300% 300%;border-radius:12px;margin-bottom:8px}figcaption{font-size:16px;line-height:1.45}.board b{display:block}blockquote{font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.5;border-left:5px solid var(--accent);padding-left:18px;margin:23px 0}
+.tracks{background:#1b1e1c;color:white;border-radius:16px;padding:18px;margin:18px 0}.track{display:flex;gap:4px;margin:5px 0}.track span{flex:1;border-radius:7px;padding:10px;background:#daeeb3;color:#162019;font-weight:700;font-size:15px}.track:nth-child(2) span{background:#c4ddff}.track:nth-child(3) span{background:#ecd7ff}.track:nth-child(4) span{background:#fee1b1}
+.phone{aspect-ratio:9/16;background:linear-gradient(#1113,#1118),url(images/window-light.jpg) 88% center/355.556% 100%;border:7px solid #222;border-radius:27px;width:min(245px,100%);margin:auto;display:flex;align-items:center;justify-content:center}.safe{border:2px dashed white;height:68%;width:72%;margin:0 11% 12% 0;display:flex;flex-direction:column;justify-content:space-between;padding:7px}.safe b{background:#171917;color:white;font-size:15px;line-height:1.3;padding:6px;border-radius:6px;text-align:center}.safe b:first-child{color:#c4f542}
+ol{padding-left:1.45em}li{padding-left:5px;margin:10px 0}li::marker{font-weight:800;color:#4e671b}.section-alt .row{border-color:#d0d4d6}
+@media(max-width:720px){.board{grid-template-columns:1fr 1fr}.track span{font-size:13px;padding:6px}.tracks{padding:10px}.board figcaption{font-size:15px}}@media print{.phone,.tracks,.board{break-inside:avoid;print-color-adjust:exact}}
+</style></head><body><header id="top"><div class="wrap"><div class="label">FitStars · Блогер с нуля · Модуль 2 · Урок 4</div>
+<h1>Практикум<span>по съёмке видео</span></h1><p>В голове ролик выглядел совсем иначе. Переснять ещё раз или уже выложить? В первой части Анастасия рассказывает, как решиться на первые публикации. Во второй показывает, как из длинной записи собрать короткое видео в CapCut.</p><p><b>Анастасия Дробот</b></p></div></header>
+<nav aria-label="Содержание"><div class="wrap"><button class="navToggle" aria-expanded="false" aria-controls="sections"><span>Содержание урока</span><span aria-hidden="true">⌄</span></button><div id="sections"><a href="#start">Старт</a><a href="#shoot">Съёмка</a><a href="#story">Сюжет</a><a href="#posts">Посты</a><a href="#edit">Монтаж</a><a href="#clips">Скринкасты</a><a href="#check">Чек-лист</a><a href="#terms">Словарь</a><a href="#task">Задание</a></div></div></nav><main>
+<section id="start"><div class="wrap"><div class="label">Видео 1 · Первые посты и ролики</div><h2>Что мешает начать</h2><p>Пожалуй, самый обидный момент — когда Вы уже сняли ролик, смонтировали его, посмотрели ещё раз и… оставили в черновиках. Анастасия предлагает в этот момент снизить планку.</p>
+<blockquote>Лучше сделать на 6 из 10 и опубликовать, чем сделать на 10 из 10 и оставить в папке.</blockquote>
+<div class="row"><h3><span class="num">01</span>«Вот куплю камеру и начну»</h3><p>А потом понадобится микрофон, захочется закончить курс и придумать сто тем про запас. Ожидание идеального момента легко затягивается. Попробуйте сразу применить хотя бы один приём, который только что узнали.</p></div>
+<div class="row"><h3><span class="num">02</span>«Я выложила, а в ответ тишина»</h3><p>Анастасия принесла в TikTok ролики, которые уже собрали много просмотров в Instagram* и ВК. На новой площадке реакция была совсем другой.</p><p>Она сравнивает пустой профиль с комнатой, в которой пока нет мебели. Первые 10–20 публикаций помогают её «обставить». По ним читателю проще понять, о чём Вы говорите и зачем к Вам возвращаться. У каждой страницы свой темп роста.</p></div>
+<div class="row"><h3><span class="num">03</span>«У других получается лучше»</h3><p>Вы видите разницу между замыслом и тем, что получилось. Зритель видит только готовый ролик. Он вполне может узнать в нём себя, даже если Вы хотели снять всё иначе.</p><p><strong>Если бы Вы впервые увидели этот ролик у другого автора, что бы Вам в нём понравилось?</strong></p></div>
+<h3>Как рос блог Анастасии</h3><p>За полтора года у Анастасии собралось 80 тысяч подписчиков. Она публиковала посты и ролики 3–4 раза в неделю. По её оценке, особенно много просмотров набрали около 15 роликов. А небольшие прибавки к числу подписчиков она замечала постоянно.</p><p>«Каждый день по чуть-чуть прирост, прирост, прирост. И к этому так привыкаешь, что не видишь разницы — когда был ноль, и когда стало 80 тысяч».</p>
+<p><b>Вести блог «по любви»</b> для Анастасии значит выбирать то, что ей самой интересно делать снова. Однажды она решила переснять удачный ролик про плакаты. Сама тема её уже не увлекала. Запись долго лежала без озвучки, а когда видео вышло, прежнего отклика не было.</p>
+<div class="row"><h3><span class="num">04</span>«А если знакомые посмеются?»</h3><p>По наблюдению Анастасии, знакомые могут обсудить публикацию, а через несколько минут переключиться на свои дела. Мы же порой прокручиваем этот разговор в голове ещё до съёмки.</p>
+<div class="note"><h3>Метод весов Анастасии</h3><p>На одну чашу весов положите возможность заниматься любимым делом, проявлять себя и зарабатывать. На другую — спокойствие от того, что Вас никто не обсуждает.</p><p><b>Что для Вас важнее?</b></p></div></div>
+<p>Анастасия вспоминает, что даже у Эльбруса на Яндекс Картах есть оценка в одну звезду. Когда Ваши ролики увидят люди за пределами привычного круга, мнения могут разойтись. Вы сами решаете, на какие комментарии отвечать.</p>
+<p>Иногда зритель сначала замечает один удачный ролик, переходит в профиль и смотрит предыдущие. Именно здесь пригодится та самая «обставленная комната».</p></div></section>
+<section class="section-alt" id="shoot"><div class="wrap"><div class="label">Перед съёмкой</div><h2>Достаточно ли хорошо видно и слышно?</h2>
+<p>Если снимаете вертикальный ролик, сразу держите телефон вертикально. Проверьте, что при движении руки и лицо остаются в кадре.</p><dl><dt>Свет</dt><dd>Встаньте лицом к окну или поставьте перед собой лампу с мягким светом. Посмотрите, нет ли резкой тени на половине лица. Как расположить себя в кадре по сетке, Вы уже видели в уроке 3 этого модуля.</dd>
+<dt>Звук</dt><dd>Закройте окно, если за ним шумит дорога. Выключите пылесос или другую шумную технику. Анастасия записывает озвучку и без микрофона. Если снимаете на улице с петличным микрофоном, ветрозащита поможет приглушить шум ветра.</dd>
+<dt>Речь</dt><dd>Произнесите первую фразу вслух. Если запнулись, сделайте паузу и повторите фразу целиком. При монтаже Вы сможете убрать первую попытку и затянувшиеся паузы.</dd></dl>
+<div class="note"><b>Попробуйте перед записью</b><p>Запишите десять секунд и послушайте в наушниках. Слышна ли каждая фраза? Что отвлекает от голоса? Если слышно гул, попробуйте подойти ближе к телефону и сравните две записи.</p></div></div></section>
+<section id="story"><div class="wrap"><div class="label">Сюжет ролика</div><h2>Как снять видео, которое хочется досмотреть и отправить другу</h2><p>Заранее угадать, сколько просмотров наберёт ролик, сложно. Анастасия предлагает подумать, что остановит человека в ленте, зачем ему смотреть дальше и чем он захочет поделиться.</p>
+<div class="row"><h3><span class="num">01</span>Крючок в первые секунды</h3><p>Начните с необычного предмета, жеста, действия или фразы, которая вызывает любопытство. Крючок может быть прямо в кадре. Если показать чашку в учительской и спросить, кому она принадлежит, зрителю уже интересно услышать ответ.</p></div>
+<div class="row"><h3><span class="num">02</span>Основная мысль · 1–1,5 минуты</h3><p>Сразу переходите к сути. Расскажите, что случилось, и покажите важные детали. Посмотрите запись ещё раз. Если две фразы говорят об одном и том же, оставьте ту, которая звучит живее.</p></div>
+<div class="row"><h3><span class="num">03</span>Вопрос к зрителю</h3><p>Анастасия предлагает завершить ролик вопросом, на который зрителю легко ответить из собственного опыта. В ролике про чашки в учительской она спросила <strong>«А у вас в кабинете есть посуда для учеников?»</strong> В комментариях люди стали рассказывать, как устроено у них.</p></div>
+<div class="note"><div class="label">Дополнительный пример · Блог Анны</div><h3>«Я три месяца ждала, когда у меня появится свободный час для тренировки»</h3><p>«Каждое утро я передвигала стол, выбирала занятие, потом просыпался сын. На этом моя тренировка заканчивалась. Однажды я посмотрела, сколько времени уходит только на выбор видео. За это время я бы уже размялась».</p><p>«Теперь я с вечера выбираю занятие и освобождаю место. А утром договариваюсь с собой всего о пяти минутах. Вчера на третьей минуте по коврику поехал паровоз. А сегодня сын дал мне целых шесть минут. И знаете что? Свои пять минут я уже позанималась».</p><p><b>«А что чаще всего съедает Ваше время перед тренировкой?»</b></p></div>
+<h3>Как показать эту историю в четырёх кадрах</h3>
+<div class="board"><figure><i style="background-position:50% 50%"></i><figcaption><b>Общий план</b>Где в комнате поместится коврик?</figcaption></figure><figure><i style="background-position:0% 50%"></i><figcaption><b>Крупный план</b>Анна затягивает шнурки.</figcaption></figure><figure><i style="background-position:50% 100%"></i><figcaption><b>Средний план</b>Анна раскладывает коврик.</figcaption></figure><figure><i style="background-position:50% 0%"></i><figcaption><b>Деталь</b>Появляется игрушечный поезд.</figcaption></figure></div>
+<p class="hint">Учебные иллюстрации созданы с помощью ИИ. Текст примера сокращён, чтобы показать последовательность кадров.</p>
+<div class="note"><h3>Что записать себе перед съёмкой</h3><p>Откройте заметки в телефоне. Достаточно пяти коротких строк.</p><ol><li>Какую одну мысль я хочу передать?</li><li>Что зритель увидит или услышит первым?</li><li>Какие два-три кадра помогут рассказать историю?</li><li>Чем она закончится?</li><li>Что я хочу спросить у зрителя?</li></ol></div></div></section>
+<section class="section-alt" id="posts"><div class="wrap"><div class="label">Продолжение первого видео</div><h2>Как писать первые посты</h2><p>Анастасия предлагает рассказывать через «я». За фразой «Я попробовала, и вот что получилось» читатель видит человека, которому можно задать вопрос или ответить своей историей.</p>
+<h3>Четыре способа начать с личного опыта</h3><dl><dt>Личная история</dt><dd>«Почему я решила пойти в педагогику». Вспомните момент, когда Вы приняли решение. Что тогда произошло?</dd><dt>Разбор опыта</dt><dd>«Пять приёмов, которые помогают мне удерживать внимание класса». Выберите привычки, которыми пользуетесь сами, и поясните, когда они выручают.</dd><dt>Мнение</dt><dd>«Как я отношусь к двойкам в журнале». Покажите ситуацию, в которой у Вас сложилось это мнение.</dd><dt>Ответ на вопрос</dt><dd>Вместо привычного «Меня часто спрашивают…» попробуйте «Что бы я посоветовала себе пять лет назад?» или «Если бы мне сейчас задали этот вопрос…».</dd></dl>
+<h3>Как меняется текст, когда появляется автор</h3><p class="hint">Два варианта начала поста по мотивам истории Анастасии о плакатах.</p><div class="grid"><article><h3>Общий совет</h3><p>«Чтобы регулярно снимать ролики, выбирайте интересные темы. Очень важно сохранять мотивацию».</p></article><article><h3>Через личную историю</h3><p>«Я решила переснять свой удачный ролик про плакаты. Казалось бы, всё готово. Почему же я целый месяц не могла заставить себя записать к нему голос?»</p></article></div>
+<p>Во втором варианте хочется узнать, что остановило автора. Дальше можно рассказать об изменившемся интересе к теме. Такой вход подойдёт и для подписи к ролику. Если нужна опора для всего текста, вспомните формулы постов из урока 2 этого модуля.</p>
+<div class="note"><b>Что взять из практикума</b><p>Попробуйте один приём и дайте зрителю увидеть результат. Следующая публикация даст ещё одну возможность потренироваться. Так и складывается регулярность.</p></div></div></section>
+<section id="edit"><div class="wrap"><div class="label">Видео 2 · Дополнительный урок по монтажу</div><h2>Как Анастасия собирает ролик в CapCut</h2><p>В дополнительной записи под кнопками урока Анастасия показывает монтаж ролика «Три вещи, которые нужны каждому учителю». В кадре появляются настольный календарь, запас шоколада для учеников и онлайн-таймер.</p><p>Готовый ролик длится <b>40 секунд</b>. На этом примере удобно проследить, как Анастасия отбирает кадры и соединяет их с голосом. Откройте запись и ставьте её на паузу после каждого этапа.</p>
+<div class="row"><h3><span class="num">01</span>Создать проект</h3><p>Анастасия снимает длинными фрагментами по 6–10 минут. Откройте CapCut, нажмите «Новый проект», отметьте нужные видео из галереи и нажмите «Добавить». Внизу появляется монтажная дорожка — полоска с кадрами в порядке воспроизведения.</p></div><div class="row"><h3><span class="num">02</span>Разделить запись на фрагменты</h3><p>Найдите начало нужного действия, выберите фрагмент и нажмите «Разделить». Повторите в конце действия. Теперь лишние части можно выделить и удалить. В динамичных фрагментах Анастасия оставляет по 1–2 секунды.</p></div><div class="row"><h3><span class="num">03</span>Отобрать удачные дубли</h3><p>Из 20–30 фрагментов Анастасия оставляет 10–15. Если одно действие снято трижды, выберите дубль, в котором лучше видно, что происходит. Для спокойного объяснения можно оставить больше времени.</p></div><div class="row"><h3><span class="num">04</span>Чередовать планы</h3><p>Поменяйте фрагменты местами. Зритель сначала видит, где Вы находитесь, а затем может рассмотреть предмет в Ваших руках. Просмотрите склейки. Успеваете ли Вы понять, что показано?</p></div><div class="row"><h3><span class="num">05</span>Выровнять цвет</h3><p>Анастасия немного затемняет светлую картинку и добавляет тёплый жёлто-оранжевый оттенок. Это её стиль. При одинаковом свете можно применить настройки ко всей серии. Если часть кадров снята в другом месте, сравните их по отдельности.</p></div><div class="row"><h3><span class="num">06</span>Поставить заголовок</h3><p>Анастасия использует один шрифт, меняет размер строк, выделяет ключевую фразу цветом. Тень помогает отделить буквы от фона. Эмодзи и анимацию можно добавить, если они помогают заметить главное.</p></div><div class="row"><h3><span class="num">07</span>Записать голос</h3><p>Анастасия заранее пишет текст в Word, затем начитывает его в CapCut. Поставьте указатель в начало нужного кадра. В разделе звука найдите «Запись аудио» или значок микрофона. Запустите запись и прочитайте первую фразу. Если звук исходного видео мешает, выберите сам фрагмент и уменьшите его «Громкость». Прослушайте, совпадает ли она с действием на экране.</p></div><div class="row"><h3><span class="num">08</span>Добавить субтитры</h3><p>Когда голос записан, создайте субтитры по речи. Анастасия выбирает шрифт «Молоко», убирает обводку и оставляет тень. В начале ролика часть текста уже есть в заголовке. Проверьте, чтобы надписи не перекрывали друг друга и смысл не терялся без звука.</p></div><div class="row"><h3><span class="num">09</span>Настроить музыку</h3><p>Прослушайте вместе голос и фоновую дорожку. Убавьте музыку до уровня, при котором каждое слово слышно без усилий. Для публикации выбирайте музыку, которую Вы вправе использовать.</p></div>
+<h3>Как читать монтажную дорожку</h3><p>Пример по мотивам ролика Анастасии. Читайте слева направо. Всё, что находится друг под другом, зритель увидит и услышит одновременно.</p>
+<div class="tracks"><div class="track"><span>Календарь</span><span>Шоколад</span><span>Таймер</span></div><div class="track"><span>Заголовок</span><span style="flex:2">Субтитры по речи</span></div><div class="track"><span>Голос автора</span></div><div class="track"><span>Фоновая музыка тише голоса</span></div></div><p class="hint">Это схема. Длина фрагментов и порядок дорожек в приложении могут отличаться.</p></div></section>
+<section class="section-alt" id="clips"><div class="wrap"><div class="label">Подсказки к монтажу</div><h2>Что проверить перед сохранением</h2>
+<div class="grid"><div class="phone" role="img" aria-label="Условная зона надписей в вертикальном ролике. Справа и внизу оставлено место для кнопок и описания."><div class="safe"><b>Как начать с пяти минут</b><b>Я выбираю занятие с вечера</b></div></div><div><h3>Где оставить место для кнопок</h3><p>В вертикальном видео кнопки площадки могут закрыть текст справа, а подпись — внизу. Пунктиром показана примерная область для текста. В верхней части стоит заголовок, чуть ниже лица — субтитры.</p><p>Откройте предпросмотр на своей площадке. Если кнопки закрывают слова, сдвиньте надпись ближе к центру. Расположение элементов зависит от приложения.</p></div></div>
+<dl><dt>Автоматические субтитры</dt><dd>В мобильном CapCut откройте «Субтитры», выберите автоматическое распознавание, укажите язык речи и запустите создание. Нажмите на фразу, чтобы поправить текст или время её появления. Особенно внимательно проверьте имена и цифры. <a href="https://www.capcut.com/help/how-to-recognise-subtitles" target="_blank" rel="noopener">Справка CapCut</a>.</dd>
+<dt>Если редактор предлагает оформить подписку</dt><dd>Посмотрите, какой эффект или шрифт отмечен значком Pro. Замените его доступным вариантом. Если распознавание речи недоступно, добавьте короткие надписи вручную через «Текст».</dd>
+<dt>Сохранение видео</dt><dd>Для вертикального ролика выберите формат 9 × 16. Просмотрите видео со звуком и без него. Нажмите кнопку экспорта вверху экрана и выберите 1080p, если этот вариант доступен. Дождитесь завершения и откройте готовый файл в галерее.</dd></dl>
+<div class="note"><h3>Скринкасты Екатерины Некрасовой</h3><p>Если хочется ещё раз увидеть отдельное действие на экране телефона, выберите нужную запись.</p><div class="actions"><a class="btn alt" href="screencasts.html#video" target="_blank" rel="noopener">Монтаж под музыку ↗</a><a class="btn alt" href="screencasts.html#captions" target="_blank" rel="noopener">Текст и субтитры ↗</a><a class="btn alt" href="screencasts.html#caption-color" target="_blank" rel="noopener">Цвет субтитров ↗</a><a class="btn alt" href="screencasts.html#retouch" target="_blank" rel="noopener">Ретушь по желанию ↗</a></div></div></div></section>
+<section id="check"><div class="wrap"><h2>Чек-лист первого ролика</h2><p>Это памятка для самопроверки. Можно пропустить то, что не относится к Вашему видео.</p><b id="count"></b><progress max="12" value="0" aria-label="Выполнено"></progress><h3>Перед съёмкой</h3><label class="check"><input type="checkbox"><span>Могу одной фразой объяснить, о чём ролик.</span></label><label class="check"><input type="checkbox"><span>Знаю, с какой фразы или действия начну.</span></label><label class="check"><input type="checkbox"><span>Главное в кадре хорошо освещено.</span></label><label class="check"><input type="checkbox"><span>В пробной записи отчётливо слышен голос.</span></label><h3>После монтажа</h3><label class="check"><input type="checkbox"><span>Начало помогает понять, зачем смотреть дальше.</span></label><label class="check"><input type="checkbox"><span>Повторы и лишние паузы убраны.</span></label><label class="check"><input type="checkbox"><span>Детали хорошо видны, смена планов помогает следить за историей.</span></label><label class="check"><input type="checkbox"><span>Музыка не заглушает речь.</span></label><h3>Перед публикацией</h3><label class="check"><input type="checkbox"><span>В субтитрах проверены слова, имена и цифры.</span></label><label class="check"><input type="checkbox"><span>Кнопки площадки не перекрывают важный текст.</span></label><label class="check"><input type="checkbox"><span>В конце есть вывод или вопрос зрителю.</span></label><label class="check"><input type="checkbox"><span>Готовое видео сохранилось и воспроизводится целиком.</span></label><button class="btn alt" id="reset">Снять отметки</button><p id="saved" class="hint">Отметки сохраняются в этом браузере.</p></div></section>
+<section class="section-alt" id="terms"><div class="wrap"><h2>Словарь урока</h2><dl><dt>Крючок</dt><dd>Первая фраза, действие или деталь, из-за которой хочется узнать продолжение.</dd><dt>Я-послание</dt><dd>Рассказ о том, что Вы сделали, заметили или поняли на собственном опыте.</dd><dt>План</dt><dd>То, насколько близко зритель видит героя или предмет. На общем плане видно пространство, на крупном — лицо или важную деталь.</dd><dt>Дубль</dt><dd>Одна попытка записать сцену или фразу.</dd><dt>Склейка</dt><dd>Момент перехода от одного фрагмента видео к другому.</dd><dt>Цветокоррекция</dt><dd>Настройка яркости, контраста и оттенков изображения.</dd><dt>Субтитры</dt><dd>Текст на экране, который появляется в такт речи.</dd><dt>Экспорт</dt><dd>Сохранение проекта в отдельный видеофайл, который можно опубликовать.</dd></dl></div></section>
+<section id="task"><div class="wrap"><div class="label">Задание урока</div><h2>Снимите и опубликуйте первое короткое видео</h2><p>Выберите одну тему из своего блога. Снимите несколько кадров, соберите их в CapCut и опубликуйте ролик на своей площадке.</p><h3>Что отметить в GetCourse</h3><p><span class="num">01</span>Я снял(а) и смонтировал(а) первое короткое видео в CapCut.</p><p><span class="num">02</span>Я опубликовал(а) его — даже если кажется, что не идеально.</p><p>Для этого задания достаточно одного видео. Сохраните ссылку на него или скриншот публикации для итогового задания модуля.</p><div class="actions"><a href="#check" class="btn">К чек-листу ↑</a><a href="#top">В начало</a></div></div></section></main><footer><div class="wrap hint">* Instagram принадлежит компании Meta, признанной экстремистской и запрещённой на территории Российской Федерации.</div></footer>
 <script>
-  function navTo(id) {
-    const el = document.getElementById(id);
-    if (el) {
-      window.scrollTo({ top: el.offsetTop - 60, behavior: 'smooth' });
-    }
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    const sections = ['intro','barriers','video','posts','checklist','glossary'];
-    const idx = sections.indexOf(id);
-    if (idx > -1) document.querySelectorAll('.nav-btn')[idx].classList.add('active');
-  }
-
-  function toggleCheck(item) {
-    item.classList.toggle('checked');
-    updateProgress();
-  }
-
-  function updateProgress() {
-    const all = document.querySelectorAll('.checklist-item');
-    const done = document.querySelectorAll('.checklist-item.checked');
-    const pct = all.length ? Math.round((done.length / all.length) * 100) : 0;
-    document.getElementById('progress-fill').style.width = pct + '%';
-    document.getElementById('progress-label').textContent = done.length + ' / ' + all.length;
-  }
-
-  updateProgress();
-
-  window.addEventListener('scroll', () => {
-    const sections = ['intro','barriers','video','posts','checklist','glossary','task'];
-    const offset = 120;
-    let current = 0;
-    sections.forEach((id, i) => {
-      const el = document.getElementById(id);
-      if (el && window.scrollY + offset >= el.offsetTop) current = i;
-    });
-    document.querySelectorAll('.nav-btn').forEach((b, i) => {
-      b.classList.toggle('active', i === Math.min(current, 5));
-    });
-  });
-</script>
-
-</body>
-</html>
+const q=s=>document.querySelector(s),nav=q('.navToggle');
+nav.onclick=()=>nav.setAttribute('aria-expanded',nav.getAttribute('aria-expanded')!=='true');
+q('#sections').onclick=()=>nav.setAttribute('aria-expanded','false');
+let checks=[...document.querySelectorAll('.check input')],key='fs.m2.u4.video.v1';
+function count(){let a=checks.map(b=>b.checked),n=a.filter(Boolean).length;q('progress').value=n;q('#count').textContent=n+' из 12';try{localStorage.setItem(key,JSON.stringify(a))}catch{q('#saved').textContent='Отметки доступны до закрытия страницы.'}}
+try{let a=JSON.parse(localStorage.getItem(key)||'[]');checks.forEach((b,i)=>b.checked=!!a[i])}catch{}
+checks.forEach(b=>b.onchange=count);q('#reset').onclick=()=>{checks.forEach(b=>b.checked=false);count()};count();
+</script></body></html>
